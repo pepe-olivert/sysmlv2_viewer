@@ -1171,7 +1171,7 @@
         "Succession:Beh::Fly:start->Beh::Fly::takeoff",
         "Succession:Beh::Fly:Beh::Fly::takeoff->Beh::Fly::cruise"
       ],
-      "resolution": "unresolved",
+      "resolution": "resolved",
       "derived": {
         "effectiveFeatures": [
           {
@@ -1783,6 +1783,10 @@
         "endColumn": 36
       },
       "keyword": "verify",
+      "details": {
+        "effectiveName": "massReq",
+        "effectiveNameSource": "referencedFeature"
+      },
       "owningPackage": "Reqs",
       "relationships": [
         "ReferenceSubsetting:Reqs::MassTest::@ObjectiveRequirementUsage[1]::@RequirementVerificationUsage[1]->massReq",
@@ -2454,9 +2458,9 @@
       "id": "InitialSuccession:Beh::Fly->start",
       "type": "InitialSuccession",
       "source": "Beh::Fly",
-      "target": null,
+      "target": "Actions::Action::start",
       "owner": "Beh::Fly",
-      "status": "unresolved",
+      "status": "resolved",
       "location": {
         "file": "d_behavior.sysml",
         "line": 3,
@@ -2470,8 +2474,7 @@
           "start"
         ]
       },
-      "targetStatus": "unresolved",
-      "message": "Cannot resolve 'start' in this scope or any enclosing/imported namespace",
+      "targetStatus": "resolved",
       "attributes": {
         "keyword": "first"
       }
@@ -2479,10 +2482,10 @@
     {
       "id": "Succession:Beh::Fly:start->Beh::Fly::takeoff",
       "type": "Succession",
-      "source": null,
+      "source": "Actions::Action::start",
       "target": "Beh::Fly::takeoff",
       "owner": "Beh::Fly",
-      "status": "unresolved",
+      "status": "resolved",
       "location": {
         "file": "d_behavior.sysml",
         "line": 4,
@@ -2496,8 +2499,7 @@
           "start"
         ]
       },
-      "sourceStatus": "unresolved",
-      "message": "source: Cannot resolve 'start' in this scope or any enclosing/imported namespace",
+      "sourceStatus": "resolved",
       "attributes": {
         "keyword": "then"
       }
@@ -2920,28 +2922,6 @@
       "column": 14,
       "elementId": "User::d",
       "relationshipId": "FeatureTyping:User::d->Dup"
-    },
-    {
-      "severity": "error",
-      "code": "UNRESOLVED_REFERENCE",
-      "stage": "resolution",
-      "message": "InitialSuccession: Cannot resolve 'start' in this scope or any enclosing/imported namespace",
-      "file": "d_behavior.sysml",
-      "line": 3,
-      "column": 9,
-      "elementId": "Beh::Fly",
-      "relationshipId": "InitialSuccession:Beh::Fly->start"
-    },
-    {
-      "severity": "error",
-      "code": "UNRESOLVED_REFERENCE",
-      "stage": "resolution",
-      "message": "Succession: source: Cannot resolve 'start' in this scope or any enclosing/imported namespace",
-      "file": "d_behavior.sysml",
-      "line": 4,
-      "column": 9,
-      "elementId": "Beh::Fly",
-      "relationshipId": "Succession:Beh::Fly:start->Beh::Fly::takeoff"
     }
   ],
   "summary": {
@@ -2997,23 +2977,23 @@
       "Transition": 2,
       "Verify": 1
     },
-    "relationshipsResolved": 32,
-    "relationshipsUnresolved": 7,
-    "relationshipsToLibrary": 0,
+    "relationshipsResolved": 34,
+    "relationshipsUnresolved": 5,
+    "relationshipsToLibrary": 1,
     "relationshipsByStatus": {
       "ambiguous": 1,
       "missing-import": 1,
-      "resolved": 32,
-      "unresolved": 5
+      "resolved": 34,
+      "unresolved": 3
     },
     "parseErrors": 0,
-    "semanticErrors": 7,
+    "semanticErrors": 5,
     "semanticWarnings": 0,
     "unsupportedConstructs": 0,
     "diagnosticsByCode": {
       "AMBIGUOUS_REFERENCE": 1,
       "MISSING_IMPORT": 1,
-      "UNRESOLVED_REFERENCE": 5
+      "UNRESOLVED_REFERENCE": 3
     },
     "systemRoots": [
       "Sys::car",
@@ -3026,7 +3006,7 @@
       "release": "2026-08",
       "files": 94,
       "elements": 10803,
-      "referencedElements": 9
+      "referencedElements": 25
     }
   },
   "libraries": [
@@ -3148,6 +3128,79 @@
   ],
   "libraryElements": [
     {
+      "id": "Actions",
+      "name": "Actions",
+      "qualifiedName": "Actions",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Actions.sysml",
+        "line": 1,
+        "column": 1,
+        "endLine": 563,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines the base types for actions and related behavioral elements in the\nSysML language."
+      ]
+    },
+    {
+      "id": "Actions::Action",
+      "name": "Action",
+      "qualifiedName": "Actions::Action",
+      "kind": "ActionDefinition",
+      "category": "definition",
+      "keyword": "action def",
+      "owner": "Actions",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Actions.sysml",
+        "line": 33,
+        "column": 2,
+        "endLine": 184,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Action is the most general class of Performances of ActionDefinitions in a system or\npart of a system. Action is the base class of all ActionDefinitions."
+      ],
+      "generals": [
+        "Performances::Performance"
+      ]
+    },
+    {
+      "id": "Actions::Action::start",
+      "name": "start",
+      "qualifiedName": "Actions::Action::start",
+      "kind": "ActionUsage",
+      "category": "usage",
+      "keyword": "action",
+      "owner": "Actions::Action",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Actions.sysml",
+        "line": 43,
+        "column": 3,
+        "endLine": 48,
+        "endColumn": 4
+      },
+      "documentation": [
+        "The starting snapshot of an Action."
+      ],
+      "generals": [
+        "Actions::Action",
+        "Occurrences::Occurrence::startShot"
+      ]
+    },
+    {
       "id": "Base",
       "name": "Base",
       "qualifiedName": "Base",
@@ -3217,6 +3270,325 @@
       ],
       "generals": [
         "Base::Anything"
+      ]
+    },
+    {
+      "id": "Base::things",
+      "name": "things",
+      "qualifiedName": "Base::things",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Base",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Base.kerml",
+        "line": 34,
+        "column": 2,
+        "endLine": 48,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true,
+        "nonunique": true
+      },
+      "documentation": [
+        "things is the top-level feature in the language."
+      ],
+      "generals": [
+        "Base::Anything"
+      ]
+    },
+    {
+      "id": "Occurrences",
+      "name": "Occurrences",
+      "qualifiedName": "Occurrences",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 1,
+        "column": 1,
+        "endLine": 992,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines modeling constructs for anything existing or occurring in time and space, with\nassociations between them that assert temporal and spatial relationships."
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence",
+      "name": "Occurrence",
+      "qualifiedName": "Occurrences::Occurrence",
+      "kind": "Class",
+      "category": "definition",
+      "keyword": "class",
+      "owner": "Occurrences",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 23,
+        "column": 2,
+        "endLine": 686,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Occurrence is the most general classifier of entities that have identity and\noccur over time and space.\n\nThe features of Occurrence specify the semantics of associations between occurrences that\nassert complete inclusion and exclusion in time or space, or both, which includes\nportions of an occurrence (having the same identity).  Portions include slices and shots\nover time and space."
+      ],
+      "generals": [
+        "Base::Anything"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::portions",
+      "name": "portions",
+      "qualifiedName": "Occurrences::Occurrence::portions",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 291,
+        "column": 3,
+        "endLine": 299,
+        "endColumn": 4
+      },
+      "documentation": [
+        "All spaceTimeEnclosedOccurrences that have the same portionOfLife (considered the same\nthing occurring)."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::Occurrence::spaceTimeEnclosedOccurrences"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::snapshots",
+      "name": "snapshots",
+      "qualifiedName": "Occurrences::Occurrence::snapshots",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 331,
+        "column": 3,
+        "endLine": 338,
+        "endColumn": 4
+      },
+      "documentation": [
+        "Time slices of an occurrence that happen at a single instant of time\n(i.e., have no duration)."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::Occurrence::timeSlices"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::spaceEnclosedOccurrences",
+      "name": "spaceEnclosedOccurrences",
+      "qualifiedName": "Occurrences::Occurrence::spaceEnclosedOccurrences",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 171,
+        "column": 3,
+        "endLine": 186,
+        "endColumn": 4
+      },
+      "documentation": [
+        "Occurrences that this one completely includes in space (not necessarily in time),\nincluding this one."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::occurrences"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::spaceTimeEnclosedOccurrences",
+      "name": "spaceTimeEnclosedOccurrences",
+      "qualifiedName": "Occurrences::Occurrence::spaceTimeEnclosedOccurrences",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 188,
+        "column": 3,
+        "endLine": 198,
+        "endColumn": 4
+      },
+      "documentation": [
+        "Occurrences that this one completely includes in both space and time,\nincluding this one."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::Occurrence::timeEnclosedOccurrences",
+        "Occurrences::Occurrence::spaceEnclosedOccurrences"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::startShot",
+      "name": "startShot",
+      "qualifiedName": "Occurrences::Occurrence::startShot",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 348,
+        "column": 3,
+        "endLine": 353,
+        "endColumn": 4
+      },
+      "documentation": [
+        "The snapshot representing the start of the occurrence in time."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::Occurrence::snapshots"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::timeEnclosedOccurrences",
+      "name": "timeEnclosedOccurrences",
+      "qualifiedName": "Occurrences::Occurrence::timeEnclosedOccurrences",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 128,
+        "column": 3,
+        "endLine": 149,
+        "endColumn": 4
+      },
+      "documentation": [
+        "Occurrences that start no earlier than and end no later than\nthis occurrence, including at least this occurrence."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::occurrences"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::timeSlices",
+      "name": "timeSlices",
+      "qualifiedName": "Occurrences::Occurrence::timeSlices",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 309,
+        "column": 3,
+        "endLine": 315,
+        "endColumn": 4
+      },
+      "documentation": [
+        "Portions of an occurrence taking up all of its space over some period of time,\nincluding at least this occurrence."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::Occurrence::portions"
+      ]
+    },
+    {
+      "id": "Occurrences::occurrences",
+      "name": "occurrences",
+      "qualifiedName": "Occurrences::occurrences",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 697,
+        "column": 2,
+        "endLine": 697,
+        "endColumn": 74
+      },
+      "modifiers": {
+        "abstract": true,
+        "nonunique": true
+      },
+      "generals": [
+        "Occurrences::Occurrence",
+        "Base::things"
+      ]
+    },
+    {
+      "id": "Performances",
+      "name": "Performances",
+      "qualifiedName": "Performances",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Performances.kerml",
+        "line": 1,
+        "column": 1,
+        "endLine": 293,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines classifiers and features that related to the typing of performances and evaluations."
+      ]
+    },
+    {
+      "id": "Performances::Performance",
+      "name": "Performance",
+      "qualifiedName": "Performances::Performance",
+      "kind": "Behavior",
+      "category": "definition",
+      "keyword": "behavior",
+      "owner": "Performances",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Performances.kerml",
+        "line": 22,
+        "column": 2,
+        "endLine": 82,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Performance is the most general class of behavioral Occurrences that may be performed over time."
+      ],
+      "generals": [
+        "Occurrences::Occurrence"
       ]
     },
     {

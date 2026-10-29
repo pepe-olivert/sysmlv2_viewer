@@ -13,7 +13,7 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
-    "fixtures": "cd ../backend && python -m sysml_ir extract --model-dir ../examples/weather-station --out ../frontend/tests/fixtures/example-ir.json && python -m sysml_ir extract --model-dir tests/fixtures/multi --out ../frontend/tests/fixtures/multi-ir.json"
+    "fixtures": "cd ../backend && python -m sysml_ir extract --model-dir ../examples/weather-station --out ../frontend/tests/fixtures/example-ir.json && python -m sysml_ir extract --model-dir tests/fixtures/multi --out ../frontend/tests/fixtures/multi-ir.json && python -m sysml_ir extract --model-dir tests/fixtures/crosshier --out ../frontend/tests/fixtures/crosshier-ir.json"
   },
   "dependencies": {
     "@xyflow/react": "^12.3.0",

@@ -16,6 +16,11 @@ export function multiModel(): IRModel {
   return JSON.parse(readFileSync(join(here, 'fixtures', 'multi-ir.json'), 'utf-8')) as IRModel;
 }
 
+/** IR generated from backend/tests/fixtures/crosshier: hierarchy-crossing edges and non-package imports (S1). */
+export function crossHierarchyModel(): IRModel {
+  return JSON.parse(readFileSync(join(here, 'fixtures', 'crosshier-ir.json'), 'utf-8')) as IRModel;
+}
+
 /** IR of the multi fixture extracted with the parser of the 2024-04.1 grammar (other metamodel element names). */
 export function releaseModel(release: string, name: 'multi-ir.json'): IRModel {
   return JSON.parse(readFileSync(join(here, 'fixtures', 'releases', release, name), 'utf-8')) as IRModel;
@@ -29,3 +34,4 @@ export function fixtureLibrary(): { release: string; commit: string } {
 
 export const example = () => new ModelIndex(exampleModel());
 export const multi = () => new ModelIndex(multiModel());
+export const crossHierarchy = () => new ModelIndex(crossHierarchyModel());

@@ -130,9 +130,11 @@ def test_behaviour_successions_and_transitions(multi_ir):
     assert ("Beh::Fly::takeoff", "Beh::Fly::cruise") in succ
     assert ("Beh::Fly::cruise", "Beh::Fly::land") in succ
     first = rels(multi_ir, "Succession", target="Beh::Fly::takeoff")[0]
-    # 'start' is a feature of Actions::Action, visible only through the implicit specialization of
-    # every action definition, which this resolver does not model: honestly unresolved
-    assert first["sourceRef"]["text"] == "start" and first["status"] == "unresolved"
+    # 'start' is the feature of Actions::Action that every action definition inherits through its implicit
+    # specialization (resolved like the Pilot does, for lookup only: no Subclassification is added)
+    assert first["sourceRef"]["text"] == "start" and first["status"] == "resolved"
+    assert first["source"] == "Actions::Action::start"
+    assert not rels(multi_ir, "Subclassification", source="Beh::Fly")
     trans = {(r["source"], r["target"], r["attributes"].get("trigger")) for r in rels(multi_ir, "Transition")}
     assert trans == {("Beh::Modes::Off", "Beh::Modes::On", "StartSignal"),
                      ("Beh::Modes::On", "Beh::Modes::Off", "StopSignal")}

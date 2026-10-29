@@ -177,6 +177,12 @@ PARTIAL_DETAIL_RULES = {
     "ruleTerminateNode",  # 2026-08
 }
 CROSS_FEATURE_RULES = {"ruleOwnedCrossFeature", "ruleOwnedCrossingFeature"}  # 2026-08
+# Usages written as 'keyword QualifiedName' (perform x, exhibit x, include x, frame x, require/assume x, verify x and
+# the state actions entry/do/exit x) without a declared name are named by the feature they reference (SysML
+# namingFeature; checked against the Pilot, which names them so, while assert/satisfy/event usages stay anonymous).
+# The effective name is used by name resolution and recorded in details; the element keeps its anonymous id.
+REFERENCE_NAMED_KINDS = {"PerformActionUsage", "ExhibitStateUsage", "IncludeUseCaseUsage", "FramedConcernUsage",
+                         "RequirementConstraintUsage", "RequirementVerificationUsage"}
 
 # Element kinds renamed between grammar releases (2024-04.1 kind -> 2026-08 kind), for cross-release comparison.
 KIND_EQUIVALENTS = {
@@ -682,6 +688,8 @@ def build_extractor_class(listener_base: type) -> type:
                 ref = self.make_ref(ref_ctx, conjugated=(rr == "ruleConjugatedPortTyping"))
                 self.add_rel(rtype, ref_ctx, el, source=el, target_ref=ref, scope=el.owner, exclude_self=el)
             self.implicit_name_from_redefinition(el)
+            if kind in REFERENCE_NAMED_KINDS:
+                self.effective_name_from_reference(el)
 
             mult =t.find(ctx, "ruleMultiplicityPart", DECLARATION_STOP_RULES - {"ruleMultiplicityPart"})
             if mult is not None:
@@ -725,6 +733,16 @@ def build_extractor_class(listener_base: type) -> type:
             if redef is not None and redef.target_ref.chain[-1]:
                 el.name = redef.target_ref.chain[-1][-1]
                 el.details["nameSource"] = "redefinition"
+
+        def effective_name_from_reference(self, el: Element):
+            """Effective name of an unnamed 'perform x' / 'exhibit x' / ... usage: the last name of the reference."""
+            if el.name is not None or el.short_name is not None:
+                return
+            ref = next((r for r in el.relationships if r.type == "ReferenceSubsetting" and r.source is el
+                        and r.target_ref and r.target_ref.chain and r.target_ref.chain[-1]), None)
+            if ref is not None:
+                el.details["effectiveName"] = ref.target_ref.chain[-1][-1]
+                el.details["effectiveNameSource"] = "referencedFeature"
 
         def read_usage_modifiers(self, ctx, el: Element):
             terms: list[str] = []
@@ -884,13 +902,15 @@ def build_extractor_class(listener_base: type) -> type:
                     info["multiplicity"] = mult
                 end_info.append(info)
             el.details["ends"] = end_info
+            # End references are resolved in the namespace that owns the connector, as the Pilot does: in
+            # 'connection : AB connect a to b' the ends are the a and b of the enclosing part, not the ends of AB.
             if len(refs) == 2:
                 (e1, r1), (e2, r2) = refs
-                self.add_rel(rtype, ctx, el, source_ref=r1, target_ref=r2, scope=el,
+                self.add_rel(rtype, ctx, el, source_ref=r1, target_ref=r2, scope=el.owner,
                              attributes={"via": True, "connectorKind": el.kind})
             else:
                 for i, (e, ref) in enumerate(refs):
-                    self.add_rel("ConnectorEnd", e, el, source=el, target_ref=ref, scope=el,
+                    self.add_rel("ConnectorEnd", e, el, source=el, target_ref=ref, scope=el.owner,
                                  attributes={"index": i, "connectorKind": el.kind})
 
         def payload(self, decl, el: Element):
@@ -953,6 +973,7 @@ def build_extractor_class(listener_base: type) -> type:
                 rr = self.t.rule(ref_ctx)
                 self.add_rel(REFERENCE_RULES[rr], ref_ctx, el, source=el, target_ref=self.make_ref(ref_ctx),
                              scope=el.owner, exclude_self=el)
+            self.effective_name_from_reference(el)
             self.push(el)
 
         def on_body_item(self, ctx):
@@ -1028,7 +1049,7 @@ def build_extractor_class(listener_base: type) -> type:
             t = self.t
             target_ctx = t.child(ctx, "ruleOwnedReferenceSubsetting")
             subj = t.child(ctx, "ruleSatisfactionSubjectMember")
-            kw: dict[str, Any] = {"scope": el.owner, "attributes": {
+            kw: dict[str, Any] = {"scope": el.owner, "exclude_self": el, "attributes": {
                 "negated": bool(el.modifiers.get("negated")), "asserted": bool(el.modifiers.get("asserted"))}}
             if target_ctx is not None:
                 kw["target_ref"] = self.make_ref(target_ctx)
@@ -1050,7 +1071,7 @@ def build_extractor_class(listener_base: type) -> type:
                     verifier = node
                     break
                 node = node.owner
-            kw: dict[str, Any] = {"source": verifier, "scope": el.owner,
+            kw: dict[str, Any] = {"source": verifier, "scope": el.owner, "exclude_self": el,
                                   "attributes": {"verifierIsVerificationCase": verifier is node}}
             if target_ctx is not None:
                 kw["target_ref"] = self.make_ref(target_ctx)

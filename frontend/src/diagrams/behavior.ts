@@ -29,26 +29,48 @@ export function buildBehavior(index: ModelIndex, direction: Direction = 'RIGHT')
     add(el);
   }
 
-  const pseudo = (owner: string, kind: 'initial' | 'start', label?: string) => {
-    const id = `${kind}:${owner}`;
+  // nearest action/state shown in this view that encloses an element (relationship owners are often the anonymous
+  // succession usage of 'first start then x;', which is not a behaviour node itself)
+  const behaviorContext = (id: string | null | undefined): string | undefined => {
+    let cur = id ? index.get(id) : undefined;
+    while (cur && !present.has(cur.id)) cur = cur.owner ? index.get(cur.owner) : undefined;
+    return cur?.id;
+  };
+  // one pseudo node per kind and context; without a shown context it is keyed by the owner and placed at the root
+  const pseudo = (owner: string, kind: 'initial' | 'start' | 'done', label?: string) => {
+    const context = behaviorContext(owner);
+    const id = `${kind}:${context ?? owner}`;
     if (!present.has(id)) {
       present.add(id);
-      nodes.push({ id, variant: 'pseudo', group: 'state', title: label ?? '', parent: present.has(owner) ? owner : undefined });
+      nodes.push({ id, variant: 'pseudo', group: 'state', title: label ?? '', parent: context });
     }
     return id;
+  };
+  // An end that refers to the inherited 'start' or 'done' feature of the enclosing action/state (resolved to the
+  // standard-library feature Actions::Action::start/done, or unresolved when the library is not loaded) is drawn as
+  // that context's start/done pseudo node. Any other end that is not shown is reported, not redirected.
+  const end = (resolved: string | null, ref: { text: string } | undefined, owner: string | null): string | null => {
+    if (resolved && present.has(resolved)) return resolved;
+    const name = resolved ? index.get(resolved)?.name : ref?.text;
+    const inherited = !resolved || index.isLibrary(resolved);
+    if (inherited && (name === 'start' || name === 'done')) return owner ? pseudo(owner, name, name) : resolved;
+    return resolved;
   };
 
   const skipped: string[] = [];
   for (const r of index.model.relationships) {
     if (!['Transition', 'Succession', 'EntryTransition', 'InitialSuccession'].includes(r.type)) continue;
-    let src = r.source;
-    let tgt = r.target;
+    let src: string | null = r.source;
+    let tgt: string | null = r.target;
     if (r.type === 'EntryTransition' && r.owner) src = pseudo(r.owner, 'initial');
     if (r.type === 'InitialSuccession' && r.owner) {
       src = pseudo(r.owner, 'initial');
-      if (!tgt && r.targetRef) tgt = pseudo(r.owner, 'start', r.targetRef.text);
+      tgt = end(tgt, r.targetRef, r.owner);
     }
-    if (r.type === 'Succession' && !src && r.sourceRef?.text && r.owner) src = pseudo(r.owner, 'start', r.sourceRef.text);
+    if (r.type === 'Succession' || r.type === 'Transition') {
+      if (r.sourceRef || !src) src = end(src, r.sourceRef, r.owner);
+      if (r.targetRef) tgt = end(tgt, r.targetRef, r.owner);
+    }
     if (!src || !tgt || !present.has(src) || !present.has(tgt)) {
       skipped.push(`${r.type} at ${r.location.file}:${r.location.line}: ${r.message ?? 'end not shown in this view'}`);
       continue;

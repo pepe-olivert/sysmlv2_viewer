@@ -1,0 +1,2559 @@
+{
+  "schemaVersion": "1.1.0",
+  "generator": {
+    "name": "sysmlv2_viewer/sysml_ir",
+    "version": "0.1.0",
+    "parser": {
+      "name": "generated-2026-08",
+      "provider": "generated",
+      "grammar": "SysMLv2.g4",
+      "grammarOrigin": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation tag 2026-08 (692170b71867353b8f90341e61556f49a5beb0e5), Xtext-generated ANTLR 3 grammar",
+      "generatedBy": "grammargen 1.0.0, ANTLR 4.13.2",
+      "antlrRuntime": "4.13.2",
+      "entryRule": "entryRuleRootNamespace",
+      "release": "2026-08",
+      "artifactTreeSha256": "8f72f74d6320b88fdf509a5971213368dba83b0337551703d1736bff6b0965e3"
+    }
+  },
+  "model": {
+    "name": "crosshier",
+    "rootDirectory": "crosshier"
+  },
+  "files": [
+    {
+      "path": "cross_hierarchy.sysml",
+      "sha256": "6f2d647a56c9f6c64eb0da6a4041c05a3b8e10da1b5fd25305fc5da0ae9c4962",
+      "lines": 57,
+      "status": "parsed",
+      "syntaxErrors": 0,
+      "rootElements": [
+        "CrossHierarchy"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "CrossHierarchy",
+      "name": "CrossHierarchy",
+      "qualifiedName": "CrossHierarchy",
+      "kind": "Package",
+      "category": "package",
+      "owner": null,
+      "ownedElements": [
+        "CrossHierarchy::Definitions",
+        "CrossHierarchy::Aliases",
+        "CrossHierarchy::Behavior",
+        "CrossHierarchy::Structure",
+        "CrossHierarchy::Nested",
+        "CrossHierarchy::@Dependency[1]"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 4,
+        "column": 1,
+        "endLine": 57,
+        "endColumn": 2
+      },
+      "keyword": "package",
+      "owningPackage": null,
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "CrossHierarchy::Definitions",
+      "name": "Definitions",
+      "qualifiedName": "CrossHierarchy::Definitions",
+      "kind": "Package",
+      "category": "package",
+      "owner": "CrossHierarchy",
+      "ownedElements": [
+        "CrossHierarchy::Definitions::FuelPort",
+        "CrossHierarchy::Definitions::Tank",
+        "CrossHierarchy::Definitions::Pump",
+        "CrossHierarchy::Definitions::Camera"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 5,
+        "column": 5,
+        "endLine": 14,
+        "endColumn": 6
+      },
+      "keyword": "package",
+      "owningPackage": "CrossHierarchy",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "CrossHierarchy::Definitions::FuelPort",
+      "name": "FuelPort",
+      "qualifiedName": "CrossHierarchy::Definitions::FuelPort",
+      "kind": "PortDefinition",
+      "category": "definition",
+      "owner": "CrossHierarchy::Definitions",
+      "ownedElements": [
+        "CrossHierarchy::Definitions::FuelPort::fuel"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 6,
+        "column": 9,
+        "endLine": 6,
+        "endColumn": 45
+      },
+      "keyword": "port def",
+      "owningPackage": "CrossHierarchy::Definitions",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Definitions::FuelPort::fuel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Definitions::FuelPort::fuel",
+      "name": "fuel",
+      "qualifiedName": "CrossHierarchy::Definitions::FuelPort::fuel",
+      "kind": "ItemUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Definitions::FuelPort",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 6,
+        "column": 29,
+        "endLine": 6,
+        "endColumn": 43
+      },
+      "keyword": "item",
+      "modifiers": {
+        "direction": "out"
+      },
+      "owningPackage": "CrossHierarchy::Definitions",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "CrossHierarchy::Definitions::Tank",
+      "name": "Tank",
+      "qualifiedName": "CrossHierarchy::Definitions::Tank",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "owner": "CrossHierarchy::Definitions",
+      "ownedElements": [
+        "CrossHierarchy::Definitions::Tank::fuelOut"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 7,
+        "column": 9,
+        "endLine": 7,
+        "endColumn": 51
+      },
+      "keyword": "part def",
+      "owningPackage": "CrossHierarchy::Definitions",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Definitions::Tank::fuelOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Definitions::Tank::fuelOut",
+      "name": "fuelOut",
+      "qualifiedName": "CrossHierarchy::Definitions::Tank::fuelOut",
+      "kind": "PortUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Definitions::Tank",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 7,
+        "column": 25,
+        "endLine": 7,
+        "endColumn": 49
+      },
+      "keyword": "port",
+      "owningPackage": "CrossHierarchy::Definitions",
+      "relationships": [
+        "FeatureTyping:CrossHierarchy::Definitions::Tank::fuelOut->FuelPort"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "effectiveTypes": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "generals": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Definitions::FuelPort::fuel",
+            "inheritedFrom": "CrossHierarchy::Definitions::FuelPort"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Definitions::Pump",
+      "name": "Pump",
+      "qualifiedName": "CrossHierarchy::Definitions::Pump",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "owner": "CrossHierarchy::Definitions",
+      "ownedElements": [
+        "CrossHierarchy::Definitions::Pump::pumpIn",
+        "CrossHierarchy::Definitions::Pump::pumpOut"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 8,
+        "column": 9,
+        "endLine": 8,
+        "endColumn": 76
+      },
+      "keyword": "part def",
+      "owningPackage": "CrossHierarchy::Definitions",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Definitions::Pump::pumpIn"
+          },
+          {
+            "id": "CrossHierarchy::Definitions::Pump::pumpOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Definitions::Pump::pumpIn",
+      "name": "pumpIn",
+      "qualifiedName": "CrossHierarchy::Definitions::Pump::pumpIn",
+      "kind": "PortUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Definitions::Pump",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 8,
+        "column": 25,
+        "endLine": 8,
+        "endColumn": 49
+      },
+      "keyword": "port",
+      "owningPackage": "CrossHierarchy::Definitions",
+      "relationships": [
+        "FeatureTyping:CrossHierarchy::Definitions::Pump::pumpIn->FuelPort"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "effectiveTypes": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "generals": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Definitions::FuelPort::fuel",
+            "inheritedFrom": "CrossHierarchy::Definitions::FuelPort"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Definitions::Pump::pumpOut",
+      "name": "pumpOut",
+      "qualifiedName": "CrossHierarchy::Definitions::Pump::pumpOut",
+      "kind": "PortUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Definitions::Pump",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 8,
+        "column": 50,
+        "endLine": 8,
+        "endColumn": 74
+      },
+      "keyword": "port",
+      "owningPackage": "CrossHierarchy::Definitions",
+      "relationships": [
+        "FeatureTyping:CrossHierarchy::Definitions::Pump::pumpOut->FuelPort"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "effectiveTypes": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "generals": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Definitions::FuelPort::fuel",
+            "inheritedFrom": "CrossHierarchy::Definitions::FuelPort"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Definitions::Camera",
+      "name": "Camera",
+      "qualifiedName": "CrossHierarchy::Definitions::Camera",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "owner": "CrossHierarchy::Definitions",
+      "ownedElements": [
+        "CrossHierarchy::Definitions::Camera::@PerformActionUsage[1]"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 9,
+        "column": 9,
+        "endLine": 13,
+        "endColumn": 10
+      },
+      "keyword": "part def",
+      "owningPackage": "CrossHierarchy::Definitions",
+      "relationships": [
+        "Import:CrossHierarchy::Definitions::Camera->Behavior"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Definitions::Camera::@PerformActionUsage[1]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Definitions::Camera::@PerformActionUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "PerformActionUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Definitions::Camera",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 12,
+        "column": 13,
+        "endLine": 12,
+        "endColumn": 33
+      },
+      "keyword": "perform",
+      "details": {
+        "effectiveName": "takePicture",
+        "effectiveNameSource": "referencedFeature"
+      },
+      "owningPackage": "CrossHierarchy::Definitions",
+      "relationships": [
+        "ReferenceSubsetting:CrossHierarchy::Definitions::Camera::@PerformActionUsage[1]->takePicture"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "generals": [
+          "CrossHierarchy::Behavior::takePicture"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Behavior::takePicture::focus",
+            "inheritedFrom": "CrossHierarchy::Behavior::takePicture"
+          },
+          {
+            "id": "CrossHierarchy::Behavior::takePicture::shoot",
+            "inheritedFrom": "CrossHierarchy::Behavior::takePicture"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Aliases",
+      "name": "Aliases",
+      "qualifiedName": "CrossHierarchy::Aliases",
+      "kind": "Package",
+      "category": "package",
+      "owner": "CrossHierarchy",
+      "ownedElements": [
+        "CrossHierarchy::Aliases::Cam"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 15,
+        "column": 5,
+        "endLine": 17,
+        "endColumn": 6
+      },
+      "keyword": "package",
+      "owningPackage": "CrossHierarchy",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "CrossHierarchy::Aliases::Cam",
+      "name": "Cam",
+      "qualifiedName": "CrossHierarchy::Aliases::Cam",
+      "kind": "Alias",
+      "category": "relationship",
+      "owner": "CrossHierarchy::Aliases",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 16,
+        "column": 9,
+        "endLine": 16,
+        "endColumn": 43
+      },
+      "keyword": "alias",
+      "owningPackage": "CrossHierarchy::Aliases",
+      "relationships": [
+        "Alias:CrossHierarchy::Aliases::Cam->Definitions::Camera"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "CrossHierarchy::Behavior",
+      "name": "Behavior",
+      "qualifiedName": "CrossHierarchy::Behavior",
+      "kind": "Package",
+      "category": "package",
+      "owner": "CrossHierarchy",
+      "ownedElements": [
+        "CrossHierarchy::Behavior::takePicture",
+        "CrossHierarchy::Behavior::VehicleStates"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 18,
+        "column": 5,
+        "endLine": 34,
+        "endColumn": 6
+      },
+      "keyword": "package",
+      "owningPackage": "CrossHierarchy",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "CrossHierarchy::Behavior::takePicture",
+      "name": "takePicture",
+      "qualifiedName": "CrossHierarchy::Behavior::takePicture",
+      "kind": "ActionUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Behavior",
+      "ownedElements": [
+        "CrossHierarchy::Behavior::takePicture::focus",
+        "CrossHierarchy::Behavior::takePicture::shoot"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 19,
+        "column": 9,
+        "endLine": 24,
+        "endColumn": 10
+      },
+      "keyword": "action",
+      "owningPackage": "CrossHierarchy::Behavior",
+      "relationships": [
+        "InitialSuccession:CrossHierarchy::Behavior::takePicture->start",
+        "Succession:CrossHierarchy::Behavior::takePicture:start->CrossHierarchy::Behavior::takePicture::focus",
+        "Succession:CrossHierarchy::Behavior::takePicture:CrossHierarchy::Behavior::takePicture::shoot->done",
+        "Succession:CrossHierarchy::Behavior::takePicture:CrossHierarchy::Behavior::takePicture::focus->CrossHierarchy::Behavior::takePicture::shoot"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Behavior::takePicture::focus"
+          },
+          {
+            "id": "CrossHierarchy::Behavior::takePicture::shoot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Behavior::takePicture::focus",
+      "name": "focus",
+      "qualifiedName": "CrossHierarchy::Behavior::takePicture::focus",
+      "kind": "ActionUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Behavior::takePicture",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 21,
+        "column": 18,
+        "endLine": 21,
+        "endColumn": 31
+      },
+      "keyword": "action",
+      "owningPackage": "CrossHierarchy::Behavior",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "CrossHierarchy::Behavior::takePicture::shoot",
+      "name": "shoot",
+      "qualifiedName": "CrossHierarchy::Behavior::takePicture::shoot",
+      "kind": "ActionUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Behavior::takePicture",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 22,
+        "column": 18,
+        "endLine": 22,
+        "endColumn": 31
+      },
+      "keyword": "action",
+      "owningPackage": "CrossHierarchy::Behavior",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "CrossHierarchy::Behavior::VehicleStates",
+      "name": "VehicleStates",
+      "qualifiedName": "CrossHierarchy::Behavior::VehicleStates",
+      "kind": "StateDefinition",
+      "category": "definition",
+      "owner": "CrossHierarchy::Behavior",
+      "ownedElements": [
+        "CrossHierarchy::Behavior::VehicleStates::operational"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 25,
+        "column": 9,
+        "endLine": 33,
+        "endColumn": 10
+      },
+      "keyword": "state def",
+      "owningPackage": "CrossHierarchy::Behavior",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Behavior::VehicleStates::operational"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Behavior::VehicleStates::operational",
+      "name": "operational",
+      "qualifiedName": "CrossHierarchy::Behavior::VehicleStates::operational",
+      "kind": "StateUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Behavior::VehicleStates",
+      "ownedElements": [
+        "CrossHierarchy::Behavior::VehicleStates::operational::@SuccessionAsUsage[1]",
+        "CrossHierarchy::Behavior::VehicleStates::operational::off",
+        "CrossHierarchy::Behavior::VehicleStates::operational::on",
+        "CrossHierarchy::Behavior::VehicleStates::operational::offToOn"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 26,
+        "column": 13,
+        "endLine": 32,
+        "endColumn": 14
+      },
+      "keyword": "state",
+      "owningPackage": "CrossHierarchy::Behavior",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Behavior::VehicleStates::operational::@SuccessionAsUsage[1]"
+          },
+          {
+            "id": "CrossHierarchy::Behavior::VehicleStates::operational::off"
+          },
+          {
+            "id": "CrossHierarchy::Behavior::VehicleStates::operational::on"
+          },
+          {
+            "id": "CrossHierarchy::Behavior::VehicleStates::operational::offToOn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Behavior::VehicleStates::operational::@SuccessionAsUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "SuccessionAsUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Behavior::VehicleStates::operational",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 28,
+        "column": 17,
+        "endLine": 28,
+        "endColumn": 38
+      },
+      "keyword": "first",
+      "details": {
+        "ends": [
+          {
+            "ref": "start"
+          },
+          {
+            "ref": "off"
+          }
+        ]
+      },
+      "owningPackage": "CrossHierarchy::Behavior",
+      "relationships": [
+        "Succession:CrossHierarchy::Behavior::VehicleStates::operational::@SuccessionAsUsage[1]:start->off"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "CrossHierarchy::Behavior::VehicleStates::operational::off",
+      "name": "off",
+      "qualifiedName": "CrossHierarchy::Behavior::VehicleStates::operational::off",
+      "kind": "StateUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Behavior::VehicleStates::operational",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 29,
+        "column": 17,
+        "endLine": 29,
+        "endColumn": 27
+      },
+      "keyword": "state",
+      "owningPackage": "CrossHierarchy::Behavior",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "CrossHierarchy::Behavior::VehicleStates::operational::on",
+      "name": "on",
+      "qualifiedName": "CrossHierarchy::Behavior::VehicleStates::operational::on",
+      "kind": "StateUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Behavior::VehicleStates::operational",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 30,
+        "column": 17,
+        "endLine": 30,
+        "endColumn": 26
+      },
+      "keyword": "state",
+      "owningPackage": "CrossHierarchy::Behavior",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "CrossHierarchy::Behavior::VehicleStates::operational::offToOn",
+      "name": "offToOn",
+      "qualifiedName": "CrossHierarchy::Behavior::VehicleStates::operational::offToOn",
+      "kind": "TransitionUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Behavior::VehicleStates::operational",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 31,
+        "column": 17,
+        "endLine": 31,
+        "endColumn": 54
+      },
+      "keyword": "transition",
+      "owningPackage": "CrossHierarchy::Behavior",
+      "relationships": [
+        "Transition:CrossHierarchy::Behavior::VehicleStates::operational::offToOn:off->on"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "CrossHierarchy::Structure",
+      "name": "Structure",
+      "qualifiedName": "CrossHierarchy::Structure",
+      "kind": "Package",
+      "category": "package",
+      "owner": "CrossHierarchy",
+      "ownedElements": [
+        "CrossHierarchy::Structure::camera",
+        "CrossHierarchy::Structure::vehicle"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 35,
+        "column": 5,
+        "endLine": 48,
+        "endColumn": 6
+      },
+      "keyword": "package",
+      "owningPackage": "CrossHierarchy",
+      "relationships": [
+        "Import:CrossHierarchy::Structure->Definitions",
+        "Import:CrossHierarchy::Structure->Aliases::Cam"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "CrossHierarchy::Structure::camera",
+      "name": "camera",
+      "qualifiedName": "CrossHierarchy::Structure::camera",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Structure",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 39,
+        "column": 9,
+        "endLine": 39,
+        "endColumn": 27
+      },
+      "keyword": "part",
+      "owningPackage": "CrossHierarchy::Structure",
+      "relationships": [
+        "FeatureTyping:CrossHierarchy::Structure::camera->Cam"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "CrossHierarchy::Definitions::Camera"
+        ],
+        "effectiveTypes": [
+          "CrossHierarchy::Definitions::Camera"
+        ],
+        "generals": [
+          "CrossHierarchy::Definitions::Camera"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Definitions::Camera::@PerformActionUsage[1]",
+            "inheritedFrom": "CrossHierarchy::Definitions::Camera"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Structure::vehicle",
+      "name": "vehicle",
+      "qualifiedName": "CrossHierarchy::Structure::vehicle",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Structure",
+      "ownedElements": [
+        "CrossHierarchy::Structure::vehicle::fuelTankPort",
+        "CrossHierarchy::Structure::vehicle::tank",
+        "CrossHierarchy::Structure::vehicle::pump",
+        "CrossHierarchy::Structure::vehicle::@BindingConnectorAsUsage[1]",
+        "CrossHierarchy::Structure::vehicle::@ConnectionUsage[1]"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 40,
+        "column": 9,
+        "endLine": 47,
+        "endColumn": 10
+      },
+      "keyword": "part",
+      "owningPackage": "CrossHierarchy::Structure",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Structure::vehicle::fuelTankPort"
+          },
+          {
+            "id": "CrossHierarchy::Structure::vehicle::tank"
+          },
+          {
+            "id": "CrossHierarchy::Structure::vehicle::pump"
+          },
+          {
+            "id": "CrossHierarchy::Structure::vehicle::@BindingConnectorAsUsage[1]"
+          },
+          {
+            "id": "CrossHierarchy::Structure::vehicle::@ConnectionUsage[1]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Structure::vehicle::fuelTankPort",
+      "name": "fuelTankPort",
+      "qualifiedName": "CrossHierarchy::Structure::vehicle::fuelTankPort",
+      "kind": "PortUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Structure::vehicle",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 41,
+        "column": 13,
+        "endLine": 41,
+        "endColumn": 42
+      },
+      "keyword": "port",
+      "owningPackage": "CrossHierarchy::Structure",
+      "relationships": [
+        "FeatureTyping:CrossHierarchy::Structure::vehicle::fuelTankPort->FuelPort"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "effectiveTypes": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "generals": [
+          "CrossHierarchy::Definitions::FuelPort"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Definitions::FuelPort::fuel",
+            "inheritedFrom": "CrossHierarchy::Definitions::FuelPort"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Structure::vehicle::tank",
+      "name": "tank",
+      "qualifiedName": "CrossHierarchy::Structure::vehicle::tank",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Structure::vehicle",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 42,
+        "column": 13,
+        "endLine": 42,
+        "endColumn": 30
+      },
+      "keyword": "part",
+      "owningPackage": "CrossHierarchy::Structure",
+      "relationships": [
+        "FeatureTyping:CrossHierarchy::Structure::vehicle::tank->Tank"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "CrossHierarchy::Definitions::Tank"
+        ],
+        "effectiveTypes": [
+          "CrossHierarchy::Definitions::Tank"
+        ],
+        "generals": [
+          "CrossHierarchy::Definitions::Tank"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Definitions::Tank::fuelOut",
+            "inheritedFrom": "CrossHierarchy::Definitions::Tank"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Structure::vehicle::pump",
+      "name": "pump",
+      "qualifiedName": "CrossHierarchy::Structure::vehicle::pump",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Structure::vehicle",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 43,
+        "column": 13,
+        "endLine": 43,
+        "endColumn": 30
+      },
+      "keyword": "part",
+      "owningPackage": "CrossHierarchy::Structure",
+      "relationships": [
+        "FeatureTyping:CrossHierarchy::Structure::vehicle::pump->Pump"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "CrossHierarchy::Definitions::Pump"
+        ],
+        "effectiveTypes": [
+          "CrossHierarchy::Definitions::Pump"
+        ],
+        "generals": [
+          "CrossHierarchy::Definitions::Pump"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "CrossHierarchy::Definitions::Pump::pumpIn",
+            "inheritedFrom": "CrossHierarchy::Definitions::Pump"
+          },
+          {
+            "id": "CrossHierarchy::Definitions::Pump::pumpOut",
+            "inheritedFrom": "CrossHierarchy::Definitions::Pump"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::Structure::vehicle::@BindingConnectorAsUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "BindingConnectorAsUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Structure::vehicle",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 45,
+        "column": 13,
+        "endLine": 45,
+        "endColumn": 46
+      },
+      "keyword": "bind",
+      "details": {
+        "ends": [
+          {
+            "ref": "fuelTankPort"
+          },
+          {
+            "ref": "pump.pumpOut"
+          }
+        ]
+      },
+      "owningPackage": "CrossHierarchy::Structure",
+      "relationships": [
+        "Binding:CrossHierarchy::Structure::vehicle::@BindingConnectorAsUsage[1]:fuelTankPort->pump.pumpOut"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "CrossHierarchy::Structure::vehicle::@ConnectionUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "ConnectionUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Structure::vehicle",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 46,
+        "column": 13,
+        "endLine": 46,
+        "endColumn": 49
+      },
+      "keyword": "connect",
+      "details": {
+        "ends": [
+          {
+            "ref": "tank.fuelOut"
+          },
+          {
+            "ref": "pump.pumpIn"
+          }
+        ]
+      },
+      "owningPackage": "CrossHierarchy::Structure",
+      "relationships": [
+        "Connection:CrossHierarchy::Structure::vehicle::@ConnectionUsage[1]:tank.fuelOut->pump.pumpIn"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "CrossHierarchy::Nested",
+      "name": "Nested",
+      "qualifiedName": "CrossHierarchy::Nested",
+      "kind": "Package",
+      "category": "package",
+      "owner": "CrossHierarchy",
+      "ownedElements": [
+        "CrossHierarchy::Nested::Inner",
+        "CrossHierarchy::Nested::x"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 49,
+        "column": 5,
+        "endLine": 54,
+        "endColumn": 6
+      },
+      "keyword": "package",
+      "owningPackage": "CrossHierarchy",
+      "relationships": [
+        "Import:CrossHierarchy::Nested->Inner"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "CrossHierarchy::Nested::Inner",
+      "name": "Inner",
+      "qualifiedName": "CrossHierarchy::Nested::Inner",
+      "kind": "Package",
+      "category": "package",
+      "owner": "CrossHierarchy::Nested",
+      "ownedElements": [
+        "CrossHierarchy::Nested::Inner::X"
+      ],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 50,
+        "column": 9,
+        "endLine": 50,
+        "endColumn": 38
+      },
+      "keyword": "package",
+      "owningPackage": "CrossHierarchy::Nested",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "CrossHierarchy::Nested::Inner::X",
+      "name": "X",
+      "qualifiedName": "CrossHierarchy::Nested::Inner::X",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "owner": "CrossHierarchy::Nested::Inner",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 50,
+        "column": 25,
+        "endLine": 50,
+        "endColumn": 36
+      },
+      "keyword": "part def",
+      "owningPackage": "CrossHierarchy::Nested::Inner",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "CrossHierarchy::Nested::x",
+      "name": "x",
+      "qualifiedName": "CrossHierarchy::Nested::x",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "CrossHierarchy::Nested",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 53,
+        "column": 9,
+        "endLine": 53,
+        "endColumn": 20
+      },
+      "keyword": "part",
+      "owningPackage": "CrossHierarchy::Nested",
+      "relationships": [
+        "FeatureTyping:CrossHierarchy::Nested::x->X"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "CrossHierarchy::Nested::Inner::X"
+        ],
+        "effectiveTypes": [
+          "CrossHierarchy::Nested::Inner::X"
+        ],
+        "generals": [
+          "CrossHierarchy::Nested::Inner::X"
+        ]
+      }
+    },
+    {
+      "id": "CrossHierarchy::@Dependency[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "Dependency",
+      "category": "relationship",
+      "owner": "CrossHierarchy",
+      "ownedElements": [],
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 56,
+        "column": 5,
+        "endLine": 56,
+        "endColumn": 45
+      },
+      "keyword": "dependency",
+      "owningPackage": "CrossHierarchy",
+      "relationships": [
+        "Dependency:CrossHierarchy::@Dependency[1]:Nested->Nested::Inner"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "FeatureTyping:CrossHierarchy::Definitions::Tank::fuelOut->FuelPort",
+      "type": "FeatureTyping",
+      "source": "CrossHierarchy::Definitions::Tank::fuelOut",
+      "target": "CrossHierarchy::Definitions::FuelPort",
+      "owner": "CrossHierarchy::Definitions::Tank::fuelOut",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 7,
+        "column": 40,
+        "endLine": 7,
+        "endColumn": 48
+      },
+      "targetRef": {
+        "text": "FuelPort",
+        "segments": [
+          "FuelPort"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:CrossHierarchy::Definitions::Pump::pumpIn->FuelPort",
+      "type": "FeatureTyping",
+      "source": "CrossHierarchy::Definitions::Pump::pumpIn",
+      "target": "CrossHierarchy::Definitions::FuelPort",
+      "owner": "CrossHierarchy::Definitions::Pump::pumpIn",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 8,
+        "column": 39,
+        "endLine": 8,
+        "endColumn": 48
+      },
+      "targetRef": {
+        "text": "FuelPort",
+        "segments": [
+          "FuelPort"
+        ],
+        "conjugated": true
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:CrossHierarchy::Definitions::Pump::pumpOut->FuelPort",
+      "type": "FeatureTyping",
+      "source": "CrossHierarchy::Definitions::Pump::pumpOut",
+      "target": "CrossHierarchy::Definitions::FuelPort",
+      "owner": "CrossHierarchy::Definitions::Pump::pumpOut",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 8,
+        "column": 65,
+        "endLine": 8,
+        "endColumn": 73
+      },
+      "targetRef": {
+        "text": "FuelPort",
+        "segments": [
+          "FuelPort"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Import:CrossHierarchy::Definitions::Camera->Behavior",
+      "type": "Import",
+      "source": "CrossHierarchy::Definitions::Camera",
+      "target": "CrossHierarchy::Behavior",
+      "owner": "CrossHierarchy::Definitions::Camera",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 11,
+        "column": 13,
+        "endLine": 11,
+        "endColumn": 40
+      },
+      "targetRef": {
+        "text": "Behavior",
+        "segments": [
+          "Behavior"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "importKind": "namespace",
+        "recursive": false,
+        "visibility": "private",
+        "importAll": false,
+        "filtered": false,
+        "text": "private import Behavior::*"
+      }
+    },
+    {
+      "id": "ReferenceSubsetting:CrossHierarchy::Definitions::Camera::@PerformActionUsage[1]->takePicture",
+      "type": "ReferenceSubsetting",
+      "source": "CrossHierarchy::Definitions::Camera::@PerformActionUsage[1]",
+      "target": "CrossHierarchy::Behavior::takePicture",
+      "owner": "CrossHierarchy::Definitions::Camera::@PerformActionUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 12,
+        "column": 21,
+        "endLine": 12,
+        "endColumn": 32
+      },
+      "targetRef": {
+        "text": "takePicture",
+        "segments": [
+          "takePicture"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Alias:CrossHierarchy::Aliases::Cam->Definitions::Camera",
+      "type": "Alias",
+      "source": "CrossHierarchy::Aliases::Cam",
+      "target": "CrossHierarchy::Definitions::Camera",
+      "owner": "CrossHierarchy::Aliases::Cam",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 16,
+        "column": 9,
+        "endLine": 16,
+        "endColumn": 43
+      },
+      "targetRef": {
+        "text": "Definitions::Camera",
+        "segments": [
+          "Definitions::Camera"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "InitialSuccession:CrossHierarchy::Behavior::takePicture->start",
+      "type": "InitialSuccession",
+      "source": "CrossHierarchy::Behavior::takePicture",
+      "target": "Actions::Action::start",
+      "owner": "CrossHierarchy::Behavior::takePicture",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 20,
+        "column": 13,
+        "endLine": 20,
+        "endColumn": 25
+      },
+      "targetRef": {
+        "text": "start",
+        "segments": [
+          "start"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "keyword": "first"
+      }
+    },
+    {
+      "id": "Succession:CrossHierarchy::Behavior::takePicture:start->CrossHierarchy::Behavior::takePicture::focus",
+      "type": "Succession",
+      "source": "Actions::Action::start",
+      "target": "CrossHierarchy::Behavior::takePicture::focus",
+      "owner": "CrossHierarchy::Behavior::takePicture",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 21,
+        "column": 13,
+        "endLine": 21,
+        "endColumn": 17
+      },
+      "sourceRef": {
+        "text": "start",
+        "segments": [
+          "start"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "attributes": {
+        "keyword": "then"
+      }
+    },
+    {
+      "id": "Succession:CrossHierarchy::Behavior::takePicture:CrossHierarchy::Behavior::takePicture::shoot->done",
+      "type": "Succession",
+      "source": "CrossHierarchy::Behavior::takePicture::shoot",
+      "target": "Actions::Action::done",
+      "owner": "CrossHierarchy::Behavior::takePicture",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 23,
+        "column": 13,
+        "endLine": 23,
+        "endColumn": 23
+      },
+      "targetRef": {
+        "text": "done",
+        "segments": [
+          "done"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "keyword": "then"
+      }
+    },
+    {
+      "id": "Succession:CrossHierarchy::Behavior::takePicture:CrossHierarchy::Behavior::takePicture::focus->CrossHierarchy::Behavior::takePicture::shoot",
+      "type": "Succession",
+      "source": "CrossHierarchy::Behavior::takePicture::focus",
+      "target": "CrossHierarchy::Behavior::takePicture::shoot",
+      "owner": "CrossHierarchy::Behavior::takePicture",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 22,
+        "column": 13,
+        "endLine": 22,
+        "endColumn": 17
+      },
+      "attributes": {
+        "keyword": "then"
+      }
+    },
+    {
+      "id": "Succession:CrossHierarchy::Behavior::VehicleStates::operational::@SuccessionAsUsage[1]:start->off",
+      "type": "Succession",
+      "source": "States::StateAction::start",
+      "target": "CrossHierarchy::Behavior::VehicleStates::operational::off",
+      "owner": "CrossHierarchy::Behavior::VehicleStates::operational::@SuccessionAsUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 28,
+        "column": 17,
+        "endLine": 28,
+        "endColumn": 38
+      },
+      "sourceRef": {
+        "text": "start",
+        "segments": [
+          "start"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "off",
+        "segments": [
+          "off"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "via": true,
+        "connectorKind": "SuccessionAsUsage"
+      }
+    },
+    {
+      "id": "Transition:CrossHierarchy::Behavior::VehicleStates::operational::offToOn:off->on",
+      "type": "Transition",
+      "source": "CrossHierarchy::Behavior::VehicleStates::operational::off",
+      "target": "CrossHierarchy::Behavior::VehicleStates::operational::on",
+      "owner": "CrossHierarchy::Behavior::VehicleStates::operational::offToOn",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 31,
+        "column": 17,
+        "endLine": 31,
+        "endColumn": 54
+      },
+      "sourceRef": {
+        "text": "off",
+        "segments": [
+          "off"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "on",
+        "segments": [
+          "on"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "via": true
+      }
+    },
+    {
+      "id": "Import:CrossHierarchy::Structure->Definitions",
+      "type": "Import",
+      "source": "CrossHierarchy::Structure",
+      "target": "CrossHierarchy::Definitions",
+      "owner": "CrossHierarchy::Structure",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 36,
+        "column": 9,
+        "endLine": 36,
+        "endColumn": 38
+      },
+      "targetRef": {
+        "text": "Definitions",
+        "segments": [
+          "Definitions"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "importKind": "namespace",
+        "recursive": false,
+        "visibility": "public",
+        "importAll": false,
+        "filtered": false,
+        "text": "public import Definitions::*"
+      }
+    },
+    {
+      "id": "Import:CrossHierarchy::Structure->Aliases::Cam",
+      "type": "Import",
+      "source": "CrossHierarchy::Structure",
+      "target": "CrossHierarchy::Definitions::Camera",
+      "owner": "CrossHierarchy::Structure",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 38,
+        "column": 9,
+        "endLine": 38,
+        "endColumn": 37
+      },
+      "targetRef": {
+        "text": "Aliases::Cam",
+        "segments": [
+          "Aliases::Cam"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "importKind": "membership",
+        "recursive": false,
+        "visibility": "private",
+        "importAll": false,
+        "filtered": false,
+        "text": "private import Aliases::Cam"
+      }
+    },
+    {
+      "id": "FeatureTyping:CrossHierarchy::Structure::camera->Cam",
+      "type": "FeatureTyping",
+      "source": "CrossHierarchy::Structure::camera",
+      "target": "CrossHierarchy::Definitions::Camera",
+      "owner": "CrossHierarchy::Structure::camera",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 39,
+        "column": 23,
+        "endLine": 39,
+        "endColumn": 26
+      },
+      "targetRef": {
+        "text": "Cam",
+        "segments": [
+          "Cam"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:CrossHierarchy::Structure::vehicle::fuelTankPort->FuelPort",
+      "type": "FeatureTyping",
+      "source": "CrossHierarchy::Structure::vehicle::fuelTankPort",
+      "target": "CrossHierarchy::Definitions::FuelPort",
+      "owner": "CrossHierarchy::Structure::vehicle::fuelTankPort",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 41,
+        "column": 33,
+        "endLine": 41,
+        "endColumn": 41
+      },
+      "targetRef": {
+        "text": "FuelPort",
+        "segments": [
+          "FuelPort"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:CrossHierarchy::Structure::vehicle::tank->Tank",
+      "type": "FeatureTyping",
+      "source": "CrossHierarchy::Structure::vehicle::tank",
+      "target": "CrossHierarchy::Definitions::Tank",
+      "owner": "CrossHierarchy::Structure::vehicle::tank",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 42,
+        "column": 25,
+        "endLine": 42,
+        "endColumn": 29
+      },
+      "targetRef": {
+        "text": "Tank",
+        "segments": [
+          "Tank"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:CrossHierarchy::Structure::vehicle::pump->Pump",
+      "type": "FeatureTyping",
+      "source": "CrossHierarchy::Structure::vehicle::pump",
+      "target": "CrossHierarchy::Definitions::Pump",
+      "owner": "CrossHierarchy::Structure::vehicle::pump",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 43,
+        "column": 25,
+        "endLine": 43,
+        "endColumn": 29
+      },
+      "targetRef": {
+        "text": "Pump",
+        "segments": [
+          "Pump"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Binding:CrossHierarchy::Structure::vehicle::@BindingConnectorAsUsage[1]:fuelTankPort->pump.pumpOut",
+      "type": "Binding",
+      "source": "CrossHierarchy::Structure::vehicle::fuelTankPort",
+      "target": "CrossHierarchy::Definitions::Pump::pumpOut",
+      "owner": "CrossHierarchy::Structure::vehicle::@BindingConnectorAsUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 45,
+        "column": 13,
+        "endLine": 45,
+        "endColumn": 46
+      },
+      "sourceRef": {
+        "text": "fuelTankPort",
+        "segments": [
+          "fuelTankPort"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "pump.pumpOut",
+        "segments": [
+          "pump",
+          "pumpOut"
+        ]
+      },
+      "targetStatus": "resolved",
+      "targetPath": [
+        "CrossHierarchy::Structure::vehicle::pump",
+        "CrossHierarchy::Definitions::Pump::pumpOut"
+      ],
+      "attributes": {
+        "via": true,
+        "connectorKind": "BindingConnectorAsUsage"
+      }
+    },
+    {
+      "id": "Connection:CrossHierarchy::Structure::vehicle::@ConnectionUsage[1]:tank.fuelOut->pump.pumpIn",
+      "type": "Connection",
+      "source": "CrossHierarchy::Definitions::Tank::fuelOut",
+      "target": "CrossHierarchy::Definitions::Pump::pumpIn",
+      "owner": "CrossHierarchy::Structure::vehicle::@ConnectionUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 46,
+        "column": 13,
+        "endLine": 46,
+        "endColumn": 49
+      },
+      "sourceRef": {
+        "text": "tank.fuelOut",
+        "segments": [
+          "tank",
+          "fuelOut"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "pump.pumpIn",
+        "segments": [
+          "pump",
+          "pumpIn"
+        ]
+      },
+      "targetStatus": "resolved",
+      "sourcePath": [
+        "CrossHierarchy::Structure::vehicle::tank",
+        "CrossHierarchy::Definitions::Tank::fuelOut"
+      ],
+      "targetPath": [
+        "CrossHierarchy::Structure::vehicle::pump",
+        "CrossHierarchy::Definitions::Pump::pumpIn"
+      ],
+      "attributes": {
+        "via": true,
+        "connectorKind": "ConnectionUsage"
+      }
+    },
+    {
+      "id": "Import:CrossHierarchy::Nested->Inner",
+      "type": "Import",
+      "source": "CrossHierarchy::Nested",
+      "target": "CrossHierarchy::Nested::Inner",
+      "owner": "CrossHierarchy::Nested",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 52,
+        "column": 9,
+        "endLine": 52,
+        "endColumn": 33
+      },
+      "targetRef": {
+        "text": "Inner",
+        "segments": [
+          "Inner"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "importKind": "namespace",
+        "recursive": false,
+        "visibility": "private",
+        "importAll": false,
+        "filtered": false,
+        "text": "private import Inner::*"
+      }
+    },
+    {
+      "id": "FeatureTyping:CrossHierarchy::Nested::x->X",
+      "type": "FeatureTyping",
+      "source": "CrossHierarchy::Nested::x",
+      "target": "CrossHierarchy::Nested::Inner::X",
+      "owner": "CrossHierarchy::Nested::x",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 53,
+        "column": 18,
+        "endLine": 53,
+        "endColumn": 19
+      },
+      "targetRef": {
+        "text": "X",
+        "segments": [
+          "X"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Dependency:CrossHierarchy::@Dependency[1]:Nested->Nested::Inner",
+      "type": "Dependency",
+      "source": "CrossHierarchy::Nested",
+      "target": "CrossHierarchy::Nested::Inner",
+      "owner": "CrossHierarchy::@Dependency[1]",
+      "status": "resolved",
+      "location": {
+        "file": "cross_hierarchy.sysml",
+        "line": 56,
+        "column": 5,
+        "endLine": 56,
+        "endColumn": 45
+      },
+      "sourceRef": {
+        "text": "Nested",
+        "segments": [
+          "Nested"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "Nested::Inner",
+        "segments": [
+          "Nested::Inner"
+        ]
+      },
+      "targetStatus": "resolved"
+    }
+  ],
+  "diagnostics": [],
+  "summary": {
+    "filesDiscovered": 1,
+    "filesParsed": 1,
+    "filesParsedWithoutErrors": 1,
+    "filesWithSyntaxErrors": 0,
+    "elements": 36,
+    "elementsByKind": {
+      "ActionUsage": 3,
+      "Alias": 1,
+      "BindingConnectorAsUsage": 1,
+      "ConnectionUsage": 1,
+      "Dependency": 1,
+      "ItemUsage": 1,
+      "Package": 7,
+      "PartDefinition": 4,
+      "PartUsage": 5,
+      "PerformActionUsage": 1,
+      "PortDefinition": 1,
+      "PortUsage": 4,
+      "StateDefinition": 1,
+      "StateUsage": 3,
+      "SuccessionAsUsage": 1,
+      "TransitionUsage": 1
+    },
+    "relationships": 23,
+    "relationshipsByType": {
+      "Alias": 1,
+      "Binding": 1,
+      "Connection": 1,
+      "Dependency": 1,
+      "FeatureTyping": 8,
+      "Import": 4,
+      "InitialSuccession": 1,
+      "ReferenceSubsetting": 1,
+      "Succession": 4,
+      "Transition": 1
+    },
+    "relationshipsResolved": 23,
+    "relationshipsUnresolved": 0,
+    "relationshipsToLibrary": 2,
+    "relationshipsByStatus": {
+      "resolved": 23
+    },
+    "parseErrors": 0,
+    "semanticErrors": 0,
+    "semanticWarnings": 0,
+    "unsupportedConstructs": 0,
+    "diagnosticsByCode": {},
+    "systemRoots": [
+      "CrossHierarchy::Structure::camera",
+      "CrossHierarchy::Structure::vehicle",
+      "CrossHierarchy::Nested::x"
+    ],
+    "library": {
+      "status": "loaded",
+      "release": "2026-08",
+      "files": 94,
+      "elements": 10803,
+      "referencedElements": 27
+    }
+  },
+  "libraries": [
+    {
+      "name": "SysML v2 standard library",
+      "release": "2026-08",
+      "repository": "https://github.com/Systems-Modeling/SysML-v2-Release",
+      "commit": "fb97b754f29588b8e9c7a35f370880cd15eb29e7",
+      "pathSource": "env",
+      "pathPrefix": "sysml.library/",
+      "verifiedFiles": 94,
+      "status": "loaded",
+      "files": 94,
+      "parseErrors": 0,
+      "elements": 10803,
+      "relationships": 13690,
+      "packages": [
+        "Actions",
+        "Allocations",
+        "AnalysisCases",
+        "AnalysisTooling",
+        "Attributes",
+        "Base",
+        "BaseFunctions",
+        "BooleanFunctions",
+        "Calculations",
+        "Cases",
+        "CausationConnections",
+        "CauseAndEffect",
+        "Clocks",
+        "CollectionFunctions",
+        "Collections",
+        "ComplexFunctions",
+        "Connections",
+        "Constraints",
+        "ControlFunctions",
+        "ControlPerformances",
+        "DataFunctions",
+        "DerivationConnections",
+        "FeatureReferencingPerformances",
+        "Flows",
+        "ISQ",
+        "ISQAcoustics",
+        "ISQAtomicNuclear",
+        "ISQBase",
+        "ISQCharacteristicNumbers",
+        "ISQChemistryMolecular",
+        "ISQCondensedMatter",
+        "ISQElectromagnetism",
+        "ISQInformation",
+        "ISQLight",
+        "ISQMechanics",
+        "ISQSpaceTime",
+        "ISQThermodynamics",
+        "ImageMetadata",
+        "IntegerFunctions",
+        "Interfaces",
+        "Items",
+        "KerML",
+        "Links",
+        "MeasurementRefCalculations",
+        "MeasurementReferences",
+        "Metadata",
+        "Metaobjects",
+        "ModelingMetadata",
+        "NaturalFunctions",
+        "NumericalFunctions",
+        "Objects",
+        "Observation",
+        "OccurrenceFunctions",
+        "Occurrences",
+        "ParametersOfInterestMetadata",
+        "Parts",
+        "Performances",
+        "Ports",
+        "Quantities",
+        "QuantityCalculations",
+        "RationalFunctions",
+        "RealFunctions",
+        "RequirementDerivation",
+        "Requirements",
+        "RiskMetadata",
+        "SI",
+        "SIPrefixes",
+        "SampledFunctions",
+        "ScalarFunctions",
+        "ScalarValues",
+        "SequenceFunctions",
+        "ShapeItems",
+        "SpatialFrames",
+        "SpatialItems",
+        "StandardViewDefinitions",
+        "StatePerformances",
+        "StateSpaceRepresentation",
+        "States",
+        "StringFunctions",
+        "SysML",
+        "TensorCalculations",
+        "Time",
+        "TradeStudies",
+        "Transfers",
+        "TransitionPerformances",
+        "TrigFunctions",
+        "Triggers",
+        "USCustomaryUnits",
+        "UseCases",
+        "VectorCalculations",
+        "VectorFunctions",
+        "VectorValues",
+        "VerificationCases",
+        "Views"
+      ],
+      "cacheHits": 94,
+      "extractionNotes": {
+        "duplicateNames": 1,
+        "explanation": "Same-named parameters of separate expression bodies are attached to one enclosing element by this extractor; IDs are disambiguated with '#n'."
+      }
+    }
+  ],
+  "libraryElements": [
+    {
+      "id": "Actions",
+      "name": "Actions",
+      "qualifiedName": "Actions",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Actions.sysml",
+        "line": 1,
+        "column": 1,
+        "endLine": 563,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines the base types for actions and related behavioral elements in the\nSysML language."
+      ]
+    },
+    {
+      "id": "Actions::Action",
+      "name": "Action",
+      "qualifiedName": "Actions::Action",
+      "kind": "ActionDefinition",
+      "category": "definition",
+      "keyword": "action def",
+      "owner": "Actions",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Actions.sysml",
+        "line": 33,
+        "column": 2,
+        "endLine": 184,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Action is the most general class of Performances of ActionDefinitions in a system or\npart of a system. Action is the base class of all ActionDefinitions."
+      ],
+      "generals": [
+        "Performances::Performance"
+      ]
+    },
+    {
+      "id": "Actions::Action::done",
+      "name": "done",
+      "qualifiedName": "Actions::Action::done",
+      "kind": "ActionUsage",
+      "category": "usage",
+      "keyword": "action",
+      "owner": "Actions::Action",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Actions.sysml",
+        "line": 50,
+        "column": 3,
+        "endLine": 55,
+        "endColumn": 4
+      },
+      "documentation": [
+        "The ending snapshot of an Action."
+      ],
+      "generals": [
+        "Actions::Action",
+        "Occurrences::Occurrence::endShot"
+      ]
+    },
+    {
+      "id": "Actions::Action::start",
+      "name": "start",
+      "qualifiedName": "Actions::Action::start",
+      "kind": "ActionUsage",
+      "category": "usage",
+      "keyword": "action",
+      "owner": "Actions::Action",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Actions.sysml",
+        "line": 43,
+        "column": 3,
+        "endLine": 48,
+        "endColumn": 4
+      },
+      "documentation": [
+        "The starting snapshot of an Action."
+      ],
+      "generals": [
+        "Actions::Action",
+        "Occurrences::Occurrence::startShot"
+      ]
+    },
+    {
+      "id": "Base",
+      "name": "Base",
+      "qualifiedName": "Base",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Base.kerml",
+        "line": 1,
+        "column": 1,
+        "endLine": 95,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines the classifiers and features that provide the bases for the typing\nof all elements in the language."
+      ]
+    },
+    {
+      "id": "Base::Anything",
+      "name": "Anything",
+      "qualifiedName": "Base::Anything",
+      "kind": "Classifier",
+      "category": "definition",
+      "keyword": "classifier",
+      "owner": "Base",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Base.kerml",
+        "line": 8,
+        "column": 2,
+        "endLine": 22,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Anything is the top level generalized type in the language."
+      ]
+    },
+    {
+      "id": "Base::things",
+      "name": "things",
+      "qualifiedName": "Base::things",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Base",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Base.kerml",
+        "line": 34,
+        "column": 2,
+        "endLine": 48,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true,
+        "nonunique": true
+      },
+      "documentation": [
+        "things is the top-level feature in the language."
+      ],
+      "generals": [
+        "Base::Anything"
+      ]
+    },
+    {
+      "id": "ControlPerformances",
+      "name": "ControlPerformances",
+      "qualifiedName": "ControlPerformances",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/ControlPerformances.kerml",
+        "line": 1,
+        "column": 1,
+        "endLine": 135,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines Behaviors to be used to type Steps that control the sequencing of performance\nof other Steps."
+      ]
+    },
+    {
+      "id": "ControlPerformances::DecisionPerformance",
+      "name": "DecisionPerformance",
+      "qualifiedName": "ControlPerformances::DecisionPerformance",
+      "kind": "Behavior",
+      "category": "definition",
+      "keyword": "behavior",
+      "owner": "ControlPerformances",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/ControlPerformances.kerml",
+        "line": 17,
+        "column": 2,
+        "endLine": 36,
+        "endColumn": 3
+      },
+      "documentation": [
+        "A DecisionPerformance is a Performance that represents the selection of one of the Successions\nthat have the DecisionPerforance behavior as their source. All such Successions must subset the\noutgoingHBLink feature of the source DecisionPerformance. For each instance of DecisionPerformance,\nthe outgoingHBLink is an instance of exactly one of the Successions, ordering the DecisionPerformance\nas happening before an instance of the target of that Succcession."
+      ],
+      "generals": [
+        "Performances::Performance"
+      ]
+    },
+    {
+      "id": "Occurrences",
+      "name": "Occurrences",
+      "qualifiedName": "Occurrences",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 1,
+        "column": 1,
+        "endLine": 992,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines modeling constructs for anything existing or occurring in time and space, with\nassociations between them that assert temporal and spatial relationships."
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence",
+      "name": "Occurrence",
+      "qualifiedName": "Occurrences::Occurrence",
+      "kind": "Class",
+      "category": "definition",
+      "keyword": "class",
+      "owner": "Occurrences",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 23,
+        "column": 2,
+        "endLine": 686,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Occurrence is the most general classifier of entities that have identity and\noccur over time and space.\n\nThe features of Occurrence specify the semantics of associations between occurrences that\nassert complete inclusion and exclusion in time or space, or both, which includes\nportions of an occurrence (having the same identity).  Portions include slices and shots\nover time and space."
+      ],
+      "generals": [
+        "Base::Anything"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::endShot",
+      "name": "endShot",
+      "qualifiedName": "Occurrences::Occurrence::endShot",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 373,
+        "column": 3,
+        "endLine": 383,
+        "endColumn": 4
+      },
+      "documentation": [
+        "The snapshot at the end of the occurrence in time."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::Occurrence::snapshots"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::portions",
+      "name": "portions",
+      "qualifiedName": "Occurrences::Occurrence::portions",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 291,
+        "column": 3,
+        "endLine": 299,
+        "endColumn": 4
+      },
+      "documentation": [
+        "All spaceTimeEnclosedOccurrences that have the same portionOfLife (considered the same\nthing occurring)."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::Occurrence::spaceTimeEnclosedOccurrences"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::snapshots",
+      "name": "snapshots",
+      "qualifiedName": "Occurrences::Occurrence::snapshots",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 331,
+        "column": 3,
+        "endLine": 338,
+        "endColumn": 4
+      },
+      "documentation": [
+        "Time slices of an occurrence that happen at a single instant of time\n(i.e., have no duration)."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::Occurrence::timeSlices"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::spaceEnclosedOccurrences",
+      "name": "spaceEnclosedOccurrences",
+      "qualifiedName": "Occurrences::Occurrence::spaceEnclosedOccurrences",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 171,
+        "column": 3,
+        "endLine": 186,
+        "endColumn": 4
+      },
+      "documentation": [
+        "Occurrences that this one completely includes in space (not necessarily in time),\nincluding this one."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::occurrences"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::spaceTimeEnclosedOccurrences",
+      "name": "spaceTimeEnclosedOccurrences",
+      "qualifiedName": "Occurrences::Occurrence::spaceTimeEnclosedOccurrences",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 188,
+        "column": 3,
+        "endLine": 198,
+        "endColumn": 4
+      },
+      "documentation": [
+        "Occurrences that this one completely includes in both space and time,\nincluding this one."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::Occurrence::timeEnclosedOccurrences",
+        "Occurrences::Occurrence::spaceEnclosedOccurrences"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::startShot",
+      "name": "startShot",
+      "qualifiedName": "Occurrences::Occurrence::startShot",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 348,
+        "column": 3,
+        "endLine": 353,
+        "endColumn": 4
+      },
+      "documentation": [
+        "The snapshot representing the start of the occurrence in time."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::Occurrence::snapshots"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::timeEnclosedOccurrences",
+      "name": "timeEnclosedOccurrences",
+      "qualifiedName": "Occurrences::Occurrence::timeEnclosedOccurrences",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 128,
+        "column": 3,
+        "endLine": 149,
+        "endColumn": 4
+      },
+      "documentation": [
+        "Occurrences that start no earlier than and end no later than\nthis occurrence, including at least this occurrence."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::occurrences"
+      ]
+    },
+    {
+      "id": "Occurrences::Occurrence::timeSlices",
+      "name": "timeSlices",
+      "qualifiedName": "Occurrences::Occurrence::timeSlices",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences::Occurrence",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 309,
+        "column": 3,
+        "endLine": 315,
+        "endColumn": 4
+      },
+      "documentation": [
+        "Portions of an occurrence taking up all of its space over some period of time,\nincluding at least this occurrence."
+      ],
+      "generals": [
+        "Occurrences::Occurrence",
+        "Occurrences::Occurrence::portions"
+      ]
+    },
+    {
+      "id": "Occurrences::occurrences",
+      "name": "occurrences",
+      "qualifiedName": "Occurrences::occurrences",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Occurrences",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Occurrences.kerml",
+        "line": 697,
+        "column": 2,
+        "endLine": 697,
+        "endColumn": 74
+      },
+      "modifiers": {
+        "abstract": true,
+        "nonunique": true
+      },
+      "generals": [
+        "Occurrences::Occurrence",
+        "Base::things"
+      ]
+    },
+    {
+      "id": "Performances",
+      "name": "Performances",
+      "qualifiedName": "Performances",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Performances.kerml",
+        "line": 1,
+        "column": 1,
+        "endLine": 293,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines classifiers and features that related to the typing of performances and evaluations."
+      ]
+    },
+    {
+      "id": "Performances::Performance",
+      "name": "Performance",
+      "qualifiedName": "Performances::Performance",
+      "kind": "Behavior",
+      "category": "definition",
+      "keyword": "behavior",
+      "owner": "Performances",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Performances.kerml",
+        "line": 22,
+        "column": 2,
+        "endLine": 82,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Performance is the most general class of behavioral Occurrences that may be performed over time."
+      ],
+      "generals": [
+        "Occurrences::Occurrence"
+      ]
+    },
+    {
+      "id": "StatePerformances",
+      "name": "StatePerformances",
+      "qualifiedName": "StatePerformances",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/StatePerformances.kerml",
+        "line": 1,
+        "column": 1,
+        "endLine": 145,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package contains a library model of the semantics of state-based behavior,\nincluding the performance of (behavioral) states and the transitions between them."
+      ]
+    },
+    {
+      "id": "StatePerformances::StatePerformance",
+      "name": "StatePerformance",
+      "qualifiedName": "StatePerformances::StatePerformance",
+      "kind": "Behavior",
+      "category": "definition",
+      "keyword": "behavior",
+      "owner": "StatePerformances",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/StatePerformances.kerml",
+        "line": 22,
+        "column": 2,
+        "endLine": 114,
+        "endColumn": 3
+      },
+      "generals": [
+        "ControlPerformances::DecisionPerformance"
+      ]
+    },
+    {
+      "id": "States",
+      "name": "States",
+      "qualifiedName": "States",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/States.sysml",
+        "line": 1,
+        "column": 1,
+        "endLine": 103,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines the base types for states and related behavioral elements in the\nSysML language."
+      ]
+    },
+    {
+      "id": "States::StateAction",
+      "name": "StateAction",
+      "qualifiedName": "States::StateAction",
+      "kind": "StateDefinition",
+      "category": "definition",
+      "keyword": "state def",
+      "owner": "States",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/States.sysml",
+        "line": 19,
+        "column": 2,
+        "endLine": 78,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "A StateAction is a kind of Action that is also a StatePerformance. It is the base type for all\nStateDefinitions."
+      ],
+      "generals": [
+        "Actions::Action",
+        "StatePerformances::StatePerformance"
+      ]
+    },
+    {
+      "id": "States::StateAction::start",
+      "name": "start",
+      "qualifiedName": "States::StateAction::start",
+      "kind": "StateUsage",
+      "category": "usage",
+      "keyword": "state",
+      "owner": "States::StateAction",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/States.sysml",
+        "line": 33,
+        "column": 3,
+        "endLine": 33,
+        "endColumn": 79
+      },
+      "modifiers": {
+        "ref": true
+      },
+      "generals": [
+        "States::StateAction",
+        "Actions::Action::start",
+        "Occurrences::Occurrence::startShot"
+      ]
+    }
+  ]
+}

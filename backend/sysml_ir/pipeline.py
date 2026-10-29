@@ -12,7 +12,7 @@ from .catalog import link_catalog
 from .config import ViewerConfig
 from .extractor import extract
 from .model import Diagnostic, Element, Relationship
-from .resolution import STATUS_ORDER, Resolver
+from .resolution import STATUS_ORDER, Resolver, load_implicit_generalizations
 from .stdlib import load_standard_library
 from .validator_adapter import SysMLv2ParserAdapter
 
@@ -275,7 +275,8 @@ def build_ir(config: ViewerConfig, adapter: Optional[SysMLv2ParserAdapter] = Non
                 el.location.file, el.location.line, el.location.column, el, None, "extraction"))
 
     resolver = Resolver(elements + library.elements, relationships + library.relationships,
-                        {**roots_by_file, **library.roots_by_file}, library_loaded=library.loaded)
+                        {**roots_by_file, **library.roots_by_file}, library_loaded=library.loaded,
+                        implicit_generalizations=load_implicit_generalizations(library.info.get("release")))
     resolver.resolve_all(relationships)  # library relationships are resolved on demand
     resolver.shadowing_diagnostics()
     for el in elements:
