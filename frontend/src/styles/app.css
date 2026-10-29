@@ -164,6 +164,8 @@ input:focus, select:focus { outline: 2px solid var(--accent-soft); border-color:
 .legend { position: absolute; right: 10px; bottom: 10px; z-index: 5; background: var(--panel); border: 1px solid var(--border); border-radius: 5px; padding: 6px 9px; font-size: 11px; color: var(--text-2); box-shadow: var(--shadow); display: grid; grid-template-columns: 34px auto; gap: 3px 8px; align-items: center; }
 .legend svg { overflow: visible; }
 .busy { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text-3); z-index: 4; pointer-events: none; }
+.busy.layout-error { flex-direction: column; gap: 6px; color: var(--error); pointer-events: auto; text-align: center; padding: 24px; }
+.layout-error-detail { color: var(--text-3); font-size: 12px; }
 .react-flow { --xy-background-color: var(--canvas); }
 .react-flow__attribution { display: none; }
 .react-flow__controls { box-shadow: var(--shadow); }

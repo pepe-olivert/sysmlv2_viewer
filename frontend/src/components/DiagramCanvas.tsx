@@ -55,6 +55,7 @@ export const DiagramCanvas = forwardRef<CanvasHandle, Props>(function DiagramCan
   const [edges, setEdges] = useState<RFEdge[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [skipped, setSkipped] = useState<string[]>([]);
   const [moved, setMoved] = useState<Set<string>>(new Set());
   const [layoutTick, setLayoutTick] = useState(0);
   const [hideNotices, setHideNotices] = useState(false);
@@ -76,11 +77,23 @@ export const DiagramCanvas = forwardRef<CanvasHandle, Props>(function DiagramCan
         if (cancelled) return;
         setNodes(res.nodes as RFNode[]);
         setEdges(res.edges as RFEdge[]);
+        if (res.skippedEdges.length) console.warn('Edges without a node at one end were not drawn', res.skippedEdges);
+        setSkipped(res.skippedEdges.map((e) => `${e.kind} ${e.source} → ${e.target}`));
         setMoved(new Set());
         fitPending.current = true;
         onLayoutDone?.(res.nodes.length);
       })
-      .catch((err: unknown) => !cancelled && setError(String(err)))
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        // Explicit error state: the previous view's diagram must not stay on screen as if it belonged to this graph.
+        // The exception is reported (console and banner), not swallowed.
+        console.error('Diagram layout failed', err);
+        setNodes([]);
+        setEdges([]);
+        setMoved(new Set());
+        setSkipped([]);
+        setError(String(err));
+      })
       .finally(() => !cancelled && setBusy(false));
     return () => {
       cancelled = true;
@@ -220,6 +233,15 @@ export const DiagramCanvas = forwardRef<CanvasHandle, Props>(function DiagramCan
           <MiniMap pannable zoomable nodeStrokeWidth={2} style={{ width: 150, height: 96 }} position="bottom-left" />
         </ReactFlow>
       </DiagramActionsContext.Provider>
+      {!!skipped.length && (
+        <div className="notices" style={{ top: 'auto', bottom: 10, left: 170 }} data-testid="skipped-edges">
+          <div className="notice more">
+            {skipped.length} edge(s) could not be drawn because a node at one end is missing from this view:{' '}
+            {skipped.slice(0, 3).join('; ')}
+            {skipped.length > 3 ? ' …' : ''}
+          </div>
+        </div>
+      )}
       {!!graph?.notices.length && !hideNotices && (
         <div className="notices">
           <button className="btn small notice-close" onClick={() => setHideNotices(true)} title="Hide notes">
@@ -251,7 +273,17 @@ export const DiagramCanvas = forwardRef<CanvasHandle, Props>(function DiagramCan
         </div>
       )}
       {busy && <div className="busy">Laying out…</div>}
-      {error && <div className="busy">Layout failed: {error}</div>}
+      {error && (
+        <div className="busy layout-error" role="alert" data-testid="layout-error">
+          Layout failed: {error}
+          {graph && (
+            <div className="layout-error-detail">
+              The diagram ({graph.nodes.length} nodes, {graph.edges.length} edges) could not be laid out and is not
+              shown.
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 });
