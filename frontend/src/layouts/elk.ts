@@ -38,6 +38,8 @@ export interface LayoutResult {
   edges: Edge<RoutedEdgeData>[];
   width: number;
   height: number;
+  /** edges whose source or target node is not part of the graph (a builder defect): not drawn, but reported */
+  skippedEdges: DEdge[];
 }
 
 const CHAR = 6.9;
@@ -116,8 +118,12 @@ export async function layoutDiagram(g: DiagramGraph): Promise<LayoutResult> {
   };
   const crossHierarchy = g.edges.some((e) => parentOf(e.source) !== parentOf(e.target));
   const edgesIn = new Map<string | undefined, DEdge[]>();
+  const skippedEdges: DEdge[] = [];
   for (const e of g.edges) {
-    if (!byId.has(e.source) || !byId.has(e.target)) continue;
+    if (!byId.has(e.source) || !byId.has(e.target)) {
+      skippedEdges.push(e);
+      continue;
+    }
     const c = crossHierarchy ? undefined : lca(e.source, e.target);
     if (!edgesIn.has(c)) edgesIn.set(c, []);
     edgesIn.get(c)!.push(e);
@@ -132,7 +138,12 @@ export async function layoutDiagram(g: DiagramGraph): Promise<LayoutResult> {
     'elk.spacing.edgeNode': '18',
     'elk.spacing.edgeEdge': '12',
     'elk.layered.spacing.edgeNodeBetweenLayers': '18',
-    'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
+    // Model order is only a tie-breaking heuristic. elkjs 0.9.3 throws "Cannot read properties of undefined
+    // (reading 'a')" for every strategy other than NONE when hierarchyHandling is INCLUDE_CHILDREN and an edge
+    // crosses a compound-node boundary (group -> own descendant, root node -> nested node, boundary port -> child).
+    // Such edges are legitimate (bindings to boundary ports, initial successions, nested-package imports), so the
+    // heuristic is disabled for hierarchical layouts instead of removing the edges.
+    'elk.layered.considerModelOrder.strategy': crossHierarchy ? 'NONE' : 'NODES_AND_EDGES',
     'elk.layered.crossingMinimization.forceNodeModelOrder': 'false',
     'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
     'elk.edgeLabels.placement': 'CENTER',
@@ -282,5 +293,5 @@ export async function layoutDiagram(g: DiagramGraph): Promise<LayoutResult> {
   };
   collect(out);
 
-  return { nodes: rfNodes, edges: rfEdges, width: out.width ?? 0, height: out.height ?? 0 };
+  return { nodes: rfNodes, edges: rfEdges, width: out.width ?? 0, height: out.height ?? 0, skippedEdges };
 }
