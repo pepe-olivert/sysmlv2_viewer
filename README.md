@@ -175,15 +175,33 @@ validation/            Pilot runner (Python driver + Java runner) and its CLI
 toolchain/             pinned release definition, installer, consistency checks
 docker/                Dockerfiles and nginx configuration
 scripts/               test and acceptance scripts
+docs/                  SysML v2 language coverage
 ```
+
+## SysML v2 Language Coverage
+
+The viewer supports a documented subset of SysML v2, not the whole language. For each construct family (packages and
+imports, structure, connections and flows, behavior, requirements and cases, specialization and features, variability,
+metadata, the standard library), [`docs/SYSML_V2_COVERAGE.md`](docs/SYSML_V2_COVERAGE.md) classifies parsing,
+extraction, name resolution, visualization and diagnostics separately as `FULL`, `PARTIAL`, `NOT_SUPPORTED` or
+`NOT_APPLICABLE`. Each classification cites the tests and official examples it is based on. The document also lists
+the known differences from the Pilot and explains how unsupported constructs are reported.
+
+Measured on the 83 example projects of the official release 2026-08: every project parses with the ANTLR parser, is
+extracted and renders all six views in a real browser, and the Pilot reports it VALID. The viewer's own resolver
+still reports 61 references, all on Pilot-valid models. They involve constructs that the viewer supports only partially
+(see the coverage document).
 
 ## Limitations
 
-- The extractor covers the SysML v2 constructs used for the five diagram types. Other element-producing constructs are
-  reported as `UNSUPPORTED_CONSTRUCT` diagnostics, never silently dropped.
-- The viewer's resolver does not model every implicit specialization of the standard library. For example, the
-  `start` and `done` features that every action inherits from `Actions::Action` are reported as unresolved by the
-  extraction layer even though the Pilot accepts them. Use the Pilot result as the reference for validity.
+- The extractor covers the SysML v2 constructs used for the five diagram types. Every other element-producing grammar
+  rule is either kept as data of its owner or reported as `UNSUPPORTED_CONSTRUCT` / `UNSUPPORTED_DETAIL` at each
+  occurrence. Semantics that have no grammar rule of their own are documented in the coverage document but not
+  reported per occurrence: expressions, the implicit trigger, effect and payload features, and semantic metadata.
+- The resolver models the implicit specializations of the standard library (taken from the Pilot) for name lookup
+  only. It does not apply semantic metadata (`#keyword` with `baseType`), variant scoping, or named connector ends, and
+  it reports a name visible through two candidates as ambiguous where the Pilot silently uses the first one. The
+  Pilot result remains the reference for validity.
 - Expressions, constraints and calculations are shown as text and are not evaluated.
 - Only `.sysml` files in the model directory are loaded. `.kerml` is supported for the standard library only.
 - Only one toolchain release (2026-08) is installed. A different Pilot release needs a new release definition, a
