@@ -1,0 +1,26 @@
+{
+  "$comment": "Pinned SysML v2 toolchain release line of the viewer: one official Pilot release, the ANTLR 4 parser generated from the grammar of the same Pilot commit (parser/generator) and the official standard library of the same SysML-v2-Release commit. Installed at Docker build time by toolchain/install.py; every download is verified against the hashes pinned here and in the referenced files. Compatibility is demonstrated for the bundled tests, examples and standard library, not for the whole SysML v2 specification.",
+  "schemaVersion": "1.0.0",
+  "release": "2026-08",
+  "releaseLine": {
+    "pilotTag": "2026-08",
+    "pilotCommit": "692170b71867353b8f90341e61556f49a5beb0e5",
+    "pilotVersion": "0.62.0",
+    "releaseTag": "2026-08",
+    "releaseCommit": "fb97b754f29588b8e9c7a35f370880cd15eb29e7"
+  },
+  "pilotLock": "toolchain/pilot.lock.json",
+  "parser": {
+    "provider": "generated",
+    "name": "generated-2026-08",
+    "definition": "parser/generator/releases/2026-08.json",
+    "artifactTreeSha256": "8f72f74d6320b88fdf509a5971213368dba83b0337551703d1736bff6b0965e3",
+    "antlrRuntime": "antlr4-python3-runtime==4.13.2"
+  },
+  "standardLibrary": {
+    "release": "2026-08",
+    "commit": "fb97b754f29588b8e9c7a35f370880cd15eb29e7",
+    "manifest": "backend/sysml_ir/stdlib_manifests/2026-08.json",
+    "fileCount": 94
+  }
+}

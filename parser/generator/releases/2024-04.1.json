@@ -1,0 +1,91 @@
+{
+  "$comment": "Pinned inputs of the ANTLR 4 parser generation (parser/generator) for one SysML v2 Pilot release. Change only together with a regeneration and the parser compatibility gate (parser/generator/tests).",
+  "schemaVersion": "1.0.0",
+  "release": "2024-04.1",
+  "pilot": {
+    "repository": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation",
+    "tag": "2024-04.1",
+    "commit": "68751559c6f9ad904a0f097ed6c676c7e1c56463",
+    "version": "0.41.1",
+    "xtextVersion": "2.34.0",
+    "license": "LGPL-3.0 (LICENSE and LICENSE-GPL at the repository root of the pinned commit)"
+  },
+  "sources": {
+    "org.omg.sysml.xtext/src-gen/org/omg/sysml/xtext/parser/antlr/internal/InternalSysML.g": {
+      "role": "antlr3",
+      "sha256": "75db9e8c60282c6408115abee1fca10cdd74571a5c94200b9952a1801dd81aa5"
+    },
+    "org.omg.kerml.xtext/src-gen/org/omg/kerml/xtext/parser/antlr/internal/InternalKerML.g": {
+      "role": "antlr3",
+      "sha256": "9c5fb6fdac8b759ea6e085a2f84c323db1fd922f42d0e6ba639cbc8c4aebe048"
+    },
+    "org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext": {
+      "role": "xtext",
+      "sha256": "1b5b3806eb6e3e4426a343ccc634664494447bd2c45f1beb17627991c4bd80c5"
+    },
+    "org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext": {
+      "role": "xtext",
+      "sha256": "3ae5fd8db954fe2f0332632ceb08581227b33eff2361c318aac2edfe2ea5537c"
+    },
+    "org.omg.kerml.expressions.xtext/src/org/omg/kerml/expressions/xtext/KerMLExpressions.xtext": {
+      "role": "xtext",
+      "sha256": "c6119a4031151197a2b4ee04fe107005edaf0f5ee018d5d173cf9ebfff2099ed"
+    },
+    "LICENSE": {
+      "role": "license",
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+    },
+    "LICENSE-GPL": {
+      "role": "license",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "grammars": [
+    {
+      "name": "SysMLv2",
+      "dialect": "sysml",
+      "source": "org.omg.sysml.xtext/src-gen/org/omg/sysml/xtext/parser/antlr/internal/InternalSysML.g",
+      "xtext": "org.omg.sysml.xtext.SysML"
+    },
+    {
+      "name": "KerMLv2",
+      "dialect": "kerml",
+      "source": "org.omg.kerml.xtext/src-gen/org/omg/kerml/xtext/parser/antlr/internal/InternalKerML.g",
+      "xtext": "org.omg.kerml.xtext.KerML"
+    }
+  ],
+  "patches": [
+    "P-0001-SL_NOTE-excludes-ML_NOTE"
+  ],
+  "antlr": {
+    "version": "4.13.2",
+    "jarUrl": "https://repo1.maven.org/maven2/org/antlr/antlr4/4.13.2/antlr4-4.13.2-complete.jar",
+    "jarSha256": "eae2dfa119a64327444672aff63e9ec35a20180dc5b8090b7a6ab85125df4d76",
+    "jarSha1MavenCentral": "7df86c341abb175a0f4b76a7845074cc45f82ff8",
+    "license": "BSD-3-Clause",
+    "pythonRuntime": "antlr4-python3-runtime==4.13.2"
+  },
+  "expectedArtifacts": {
+    "sysml_parser/KerMLv2/KerMLv2.g4": "648b6f0d21e3f45f5bed83d87fe903b776adb9b2ad3835a55f82ab3d646db07e",
+    "sysml_parser/KerMLv2/KerMLv2.interp": "517ec34fc68d1e8479fdfee5a18d26f28a70347a1dc9426b8a60f6daf9d29351",
+    "sysml_parser/KerMLv2/KerMLv2.tokens": "2f0f6981dc18a2c40438415ab082567377355121cb4b2253884cc26d530574c8",
+    "sysml_parser/KerMLv2/KerMLv2Lexer.interp": "2cc087d9bacd3c772351be675ff1419b486acf64f009e1f9d63e34700c0a8263",
+    "sysml_parser/KerMLv2/KerMLv2Lexer.py": "15cea2aafa091a46e5210571d0407d3aa83235200bccf851f1a245e4a62c55d3",
+    "sysml_parser/KerMLv2/KerMLv2Lexer.tokens": "2f0f6981dc18a2c40438415ab082567377355121cb4b2253884cc26d530574c8",
+    "sysml_parser/KerMLv2/KerMLv2Listener.py": "45f7b02f8622879ed544c24c2bbc42a438839e2e91b60be8920a6a250e514a4f",
+    "sysml_parser/KerMLv2/KerMLv2Parser.py": "34498c0702f28ca6448667a49e9160dd22ece1e516ed9de73ebe38aec9a88a00",
+    "sysml_parser/KerMLv2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sysml_parser/SysMLv2/SysMLv2.g4": "f85f13039f052a5e68d4aa8aae1ba6f9b576eda2674ef49fab8a234260b5dc2c",
+    "sysml_parser/SysMLv2/SysMLv2.interp": "c7bb34340a397da29ba697896d819843f95327b4b61bbba7f5dffac89dec327d",
+    "sysml_parser/SysMLv2/SysMLv2.tokens": "23aa2e5cc42eb2e250452df041225bf55e4ea59d0e34022001d4afe97037ee47",
+    "sysml_parser/SysMLv2/SysMLv2Lexer.interp": "58d191ee303962ba5ab8cf8ec8ebb01315a46dd449f98060d2f2ca40b556ad85",
+    "sysml_parser/SysMLv2/SysMLv2Lexer.py": "585ed0f902e3b5681b9fa6b4613be79b48adc2ec07fe90a1d124112a1c22599f",
+    "sysml_parser/SysMLv2/SysMLv2Lexer.tokens": "23aa2e5cc42eb2e250452df041225bf55e4ea59d0e34022001d4afe97037ee47",
+    "sysml_parser/SysMLv2/SysMLv2Listener.py": "d1a927312c97669c1e6150300066e6e1474e932546e5b7e94c1cb7bb789d3953",
+    "sysml_parser/SysMLv2/SysMLv2Parser.py": "d6cc75ef4f82b6766364ae4d7ae53db61b8c13a79817a18194afaf7def691932",
+    "sysml_parser/SysMLv2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sysml_parser/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "expectedArtifactTreeSha256": "40ed80f4df8f72487162e199555a3ef3a183706ba5737834e59509dca852bf91",
+  "expectedArtifactsNote": "Pinned after review on 2026-10-22 (generator 1.0.0, ANTLR 4.13.2). Generation fails if any artifact differs; re-pin only together with the parser compatibility gate."
+}

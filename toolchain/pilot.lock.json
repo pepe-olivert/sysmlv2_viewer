@@ -1,0 +1,50 @@
+{
+  "$comment": "Pinned SysML v2 Pilot Implementation of the 2026-08 release line (toolchain/release.json). Change only together with the parser definition, the library manifest and a re-run of the test suites.",
+  "status": "stable",
+  "pilot": {
+    "name": "SysML v2 Pilot Implementation",
+    "version": "0.62.0",
+    "repository": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation",
+    "tag": "2026-08",
+    "commit": "692170b71867353b8f90341e61556f49a5beb0e5",
+    "distribution": {
+      "kind": "conda-forge package jupyter-sysml-kernel (installed by SysML-v2-Release 2026-08 install/jupyter/install.sh, SYSML_VERSION=0.62.0)",
+      "url": "https://api.anaconda.org/download/conda-forge/jupyter-sysml-kernel/0.62.0/noarch/jupyter-sysml-kernel-0.62.0-pyhd8ed1ab_0.conda",
+      "filename": "jupyter-sysml-kernel-0.62.0-pyhd8ed1ab_0.conda",
+      "sha256": "67997bf79f88acb3d9617e3ca33e2a17f8562a00bc1500ae3b15f4f113c11cd6",
+      "jarMember": "share/jupyter/kernels/sysml/jupyter-sysml-kernel-0.62.0-all.jar",
+      "jarSha256": "b1ad9d64b1f0c75730facf25a5e2856bc9df2bb4bd39476df2fdf5ae68cd9350",
+      "libraryMember": "share/jupyter/kernels/sysml/sysml.library"
+    },
+    "distributionEvidence": [
+      "conda-forge API lists 0.62.0 (uploaded 2026-09-11) with the sha256 above; the downloaded archive matches it",
+      "SysML-v2-Release 2026-08 (fb97b75) install/jupyter/install.sh pins SYSML_VERSION=0.62.0",
+      "the Pilot tag 2026-08 commit (2026-09-08) declares revision 0.62.0-SNAPSHOT, the same pattern as 2024-04.1 -> 0.41.1",
+      "tokenNames of the jar's compiled InternalSysMLParser/InternalKerMLParser equal the literal and terminal vocabulary of the pinned 2026-08 InternalSysML.g/InternalKerML.g (and differ from 2024-04.1)",
+      "the bundled sysml.library is byte-identical (94 files) to SysML-v2-Release 2026-08 and Pilot 2026-08 sysml.library"
+    ],
+    "license": "EPL-2.0 (Pilot Implementation from the 2026 releases); bundled third-party licenses in the conda package"
+  },
+  "release": {
+    "repository": "https://github.com/Systems-Modeling/SysML-v2-Release",
+    "tag": "2026-08",
+    "commit": "fb97b754f29588b8e9c7a35f370880cd15eb29e7"
+  },
+  "standardLibrary": {
+    "release": "2026-08",
+    "commit": "fb97b754f29588b8e9c7a35f370880cd15eb29e7",
+    "source": "sysml.library bundled in the pinned conda package",
+    "manifest": "backend/sysml_ir/stdlib_manifests/2026-08.json"
+  },
+  "java": {
+    "minimumMajorVersion": 21,
+    "minimumNote": "the 0.62.0 jar is compiled for Java 21 (class file version 65; MANIFEST Build-Jdk-Spec 21); 0.41.1 needed 11",
+    "testedWith": "Temurin 21.0.12 (Docker backend base image)",
+    "compileRelease": 11
+  },
+  "runner": {
+    "mainClass": "org.sysmlviewer.validation.PilotValidator",
+    "source": "validation/java/src/org/sysmlviewer/validation/PilotValidator.java",
+    "compatibility": "compiles against 0.62.0; every API it uses (SysMLStandaloneSetup, KerMLStandaloneSetup, SysMLLibraryUtil, IResourceValidator, ResourceDescriptionsData) is present; both canaries fire"
+  }
+}

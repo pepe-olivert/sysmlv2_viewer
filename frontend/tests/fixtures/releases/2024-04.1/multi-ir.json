@@ -1,0 +1,3351 @@
+{
+  "schemaVersion": "1.1.0",
+  "generator": {
+    "name": "sysmlv2_viewer/sysml_ir",
+    "version": "0.1.0",
+    "parser": {
+      "name": "sysmlv2-kermlv2-validator",
+      "grammar": "SysMLv2.g4",
+      "grammarOrigin": "Auto-generated from https://raw.githubusercontent.com/Systems-Modeling/SysML-v2-Pilot-Implementation/2024-04.1/org.omg.sysml.xtext/src-gen/org/omg/sysml/xtext/parser/antlr/internal/InternalSysML.g",
+      "generatedBy": "Generated from ./SysMLv2.g4 by ANTLR 4.13.2",
+      "antlrRuntime": "4.13.2",
+      "entryRule": "entryRuleRootNamespace"
+    }
+  },
+  "model": {
+    "name": "multi",
+    "rootDirectory": "multi"
+  },
+  "files": [
+    {
+      "path": "a_library.sysml",
+      "sha256": "c22e068fcca40964d7d86d2484c7d8d15e1ed5aa32626f4919c448c3f8503fe4",
+      "lines": 10,
+      "status": "parsed",
+      "syntaxErrors": 0,
+      "rootElements": [
+        "Lib"
+      ]
+    },
+    {
+      "path": "b_system.sysml",
+      "sha256": "09fb5f28bc2e50892ec1952eed2a175d7d0e03a8f9652f5e5648edc089e80fdc",
+      "lines": 22,
+      "status": "parsed",
+      "syntaxErrors": 0,
+      "rootElements": [
+        "Sys"
+      ]
+    },
+    {
+      "path": "c_ambiguous.sysml",
+      "sha256": "a21340e1b040c2cb15ceb328e391599ef77f8be9b6434ee0d6c229468fb284c5",
+      "lines": 8,
+      "status": "parsed",
+      "syntaxErrors": 0,
+      "rootElements": [
+        "P1",
+        "P2",
+        "User"
+      ]
+    },
+    {
+      "path": "d_behavior.sysml",
+      "sha256": "5917b310e9a9354778d5a01896cae2a608bc214f1fe01d942f133060214726dd",
+      "lines": 18,
+      "status": "parsed",
+      "syntaxErrors": 0,
+      "rootElements": [
+        "Beh"
+      ]
+    },
+    {
+      "path": "e_requirements.sysml",
+      "sha256": "d5122bf5047de47a185a30fa8518e85fc6508e8e3d8dfd1c19c553a01dbde08a",
+      "lines": 14,
+      "status": "parsed",
+      "syntaxErrors": 0,
+      "rootElements": [
+        "Reqs"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "Lib",
+      "name": "Lib",
+      "qualifiedName": "Lib",
+      "kind": "Package",
+      "category": "package",
+      "owner": null,
+      "ownedElements": [
+        "Lib::Engine",
+        "Lib::FuelPort",
+        "Lib::Fuel",
+        "Lib::Motor"
+      ],
+      "location": {
+        "file": "a_library.sysml",
+        "line": 1,
+        "column": 1,
+        "endLine": 10,
+        "endColumn": 2
+      },
+      "keyword": "package",
+      "documentation": [
+        "Shared definitions used from another file."
+      ],
+      "owningPackage": null,
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "Lib::Engine",
+      "name": "Engine",
+      "qualifiedName": "Lib::Engine",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "owner": "Lib",
+      "ownedElements": [
+        "Lib::Engine::fuelIn",
+        "Lib::Engine::power"
+      ],
+      "location": {
+        "file": "a_library.sysml",
+        "line": 3,
+        "column": 5,
+        "endLine": 6,
+        "endColumn": 6
+      },
+      "keyword": "part def",
+      "owningPackage": "Lib",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "Lib::Engine::fuelIn"
+          },
+          {
+            "id": "Lib::Engine::power"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Lib::Engine::fuelIn",
+      "name": "fuelIn",
+      "qualifiedName": "Lib::Engine::fuelIn",
+      "kind": "PortUsage",
+      "category": "usage",
+      "owner": "Lib::Engine",
+      "ownedElements": [],
+      "location": {
+        "file": "a_library.sysml",
+        "line": 4,
+        "column": 9,
+        "endLine": 4,
+        "endColumn": 32
+      },
+      "keyword": "port",
+      "owningPackage": "Lib",
+      "relationships": [
+        "FeatureTyping:Lib::Engine::fuelIn->FuelPort"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "Lib::FuelPort"
+        ],
+        "effectiveTypes": [
+          "Lib::FuelPort"
+        ],
+        "generals": [
+          "Lib::FuelPort"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Lib::FuelPort::fuel",
+            "inheritedFrom": "Lib::FuelPort"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Lib::Engine::power",
+      "name": "power",
+      "qualifiedName": "Lib::Engine::power",
+      "kind": "AttributeUsage",
+      "category": "usage",
+      "owner": "Lib::Engine",
+      "ownedElements": [],
+      "location": {
+        "file": "a_library.sysml",
+        "line": 5,
+        "column": 9,
+        "endLine": 5,
+        "endColumn": 32
+      },
+      "keyword": "attribute",
+      "owningPackage": "Lib",
+      "relationships": [
+        "FeatureTyping:Lib::Engine::power->Real"
+      ],
+      "resolution": "missing-import"
+    },
+    {
+      "id": "Lib::FuelPort",
+      "name": "FuelPort",
+      "qualifiedName": "Lib::FuelPort",
+      "kind": "PortDefinition",
+      "category": "definition",
+      "owner": "Lib",
+      "ownedElements": [
+        "Lib::FuelPort::fuel"
+      ],
+      "location": {
+        "file": "a_library.sysml",
+        "line": 7,
+        "column": 5,
+        "endLine": 7,
+        "endColumn": 47
+      },
+      "keyword": "port def",
+      "owningPackage": "Lib",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "Lib::FuelPort::fuel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Lib::FuelPort::fuel",
+      "name": "fuel",
+      "qualifiedName": "Lib::FuelPort::fuel",
+      "kind": "ItemUsage",
+      "category": "usage",
+      "owner": "Lib::FuelPort",
+      "ownedElements": [],
+      "location": {
+        "file": "a_library.sysml",
+        "line": 7,
+        "column": 25,
+        "endLine": 7,
+        "endColumn": 45
+      },
+      "keyword": "item",
+      "modifiers": {
+        "direction": "in"
+      },
+      "owningPackage": "Lib",
+      "relationships": [
+        "FeatureTyping:Lib::FuelPort::fuel->Fuel"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "Lib::Fuel"
+        ],
+        "effectiveTypes": [
+          "Lib::Fuel"
+        ],
+        "generals": [
+          "Lib::Fuel"
+        ]
+      }
+    },
+    {
+      "id": "Lib::Fuel",
+      "name": "Fuel",
+      "qualifiedName": "Lib::Fuel",
+      "kind": "ItemDefinition",
+      "category": "definition",
+      "owner": "Lib",
+      "ownedElements": [],
+      "location": {
+        "file": "a_library.sysml",
+        "line": 8,
+        "column": 5,
+        "endLine": 8,
+        "endColumn": 19
+      },
+      "keyword": "item def",
+      "owningPackage": "Lib",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "Lib::Motor",
+      "name": "Motor",
+      "qualifiedName": "Lib::Motor",
+      "kind": "Alias",
+      "category": "relationship",
+      "owner": "Lib",
+      "ownedElements": [],
+      "location": {
+        "file": "a_library.sysml",
+        "line": 9,
+        "column": 5,
+        "endLine": 9,
+        "endColumn": 28
+      },
+      "keyword": "alias",
+      "owningPackage": "Lib",
+      "relationships": [
+        "Alias:Lib::Motor->Engine"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "Sys",
+      "name": "Sys",
+      "qualifiedName": "Sys",
+      "kind": "Package",
+      "category": "package",
+      "owner": null,
+      "ownedElements": [
+        "Sys::Vehicle",
+        "Sys::Tank",
+        "Sys::Wheel",
+        "Sys::car",
+        "Sys::Broken"
+      ],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 1,
+        "column": 1,
+        "endLine": 22,
+        "endColumn": 2
+      },
+      "keyword": "package",
+      "owningPackage": null,
+      "relationships": [
+        "Import:Sys->Lib"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "Sys::Vehicle",
+      "name": "Vehicle",
+      "qualifiedName": "Sys::Vehicle",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "owner": "Sys",
+      "ownedElements": [
+        "Sys::Vehicle::engine",
+        "Sys::Vehicle::tank",
+        "Sys::Vehicle::wheels",
+        "Sys::Vehicle::@ConnectionUsage[1]",
+        "Sys::Vehicle::@FlowConnectionUsage[1]",
+        "Sys::Vehicle::@InterfaceUsage[1]"
+      ],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 3,
+        "column": 5,
+        "endLine": 10,
+        "endColumn": 6
+      },
+      "keyword": "part def",
+      "owningPackage": "Sys",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "Sys::Vehicle::engine"
+          },
+          {
+            "id": "Sys::Vehicle::tank"
+          },
+          {
+            "id": "Sys::Vehicle::wheels"
+          },
+          {
+            "id": "Sys::Vehicle::@ConnectionUsage[1]"
+          },
+          {
+            "id": "Sys::Vehicle::@FlowConnectionUsage[1]"
+          },
+          {
+            "id": "Sys::Vehicle::@InterfaceUsage[1]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Sys::Vehicle::engine",
+      "name": "engine",
+      "qualifiedName": "Sys::Vehicle::engine",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "Sys::Vehicle",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 4,
+        "column": 9,
+        "endLine": 4,
+        "endColumn": 34
+      },
+      "keyword": "part",
+      "multiplicity": {
+        "text": "[1]",
+        "lower": "1",
+        "upper": "1"
+      },
+      "owningPackage": "Sys",
+      "relationships": [
+        "FeatureTyping:Sys::Vehicle::engine->Engine"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "Lib::Engine"
+        ],
+        "effectiveTypes": [
+          "Lib::Engine"
+        ],
+        "generals": [
+          "Lib::Engine"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Lib::Engine::fuelIn",
+            "inheritedFrom": "Lib::Engine"
+          },
+          {
+            "id": "Lib::Engine::power",
+            "inheritedFrom": "Lib::Engine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Sys::Vehicle::tank",
+      "name": "tank",
+      "qualifiedName": "Sys::Vehicle::tank",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "Sys::Vehicle",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 5,
+        "column": 9,
+        "endLine": 5,
+        "endColumn": 26
+      },
+      "keyword": "part",
+      "owningPackage": "Sys",
+      "relationships": [
+        "FeatureTyping:Sys::Vehicle::tank->Tank"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "Sys::Tank"
+        ],
+        "effectiveTypes": [
+          "Sys::Tank"
+        ],
+        "generals": [
+          "Sys::Tank"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Sys::Tank::fuelOut",
+            "inheritedFrom": "Sys::Tank"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Sys::Vehicle::wheels",
+      "name": "wheels",
+      "qualifiedName": "Sys::Vehicle::wheels",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "Sys::Vehicle",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 6,
+        "column": 9,
+        "endLine": 6,
+        "endColumn": 33
+      },
+      "keyword": "part",
+      "multiplicity": {
+        "text": "[4]",
+        "lower": "4",
+        "upper": "4"
+      },
+      "owningPackage": "Sys",
+      "relationships": [
+        "FeatureTyping:Sys::Vehicle::wheels->Wheel"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "Sys::Wheel"
+        ],
+        "effectiveTypes": [
+          "Sys::Wheel"
+        ],
+        "generals": [
+          "Sys::Wheel"
+        ]
+      }
+    },
+    {
+      "id": "Sys::Vehicle::@ConnectionUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "ConnectionUsage",
+      "category": "usage",
+      "owner": "Sys::Vehicle",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 7,
+        "column": 9,
+        "endLine": 7,
+        "endColumn": 47
+      },
+      "keyword": "connect",
+      "details": {
+        "ends": [
+          {
+            "ref": "tank.fuelOut"
+          },
+          {
+            "ref": "engine.fuelIn"
+          }
+        ]
+      },
+      "owningPackage": "Sys",
+      "relationships": [
+        "Connection:Sys::Vehicle::@ConnectionUsage[1]:tank.fuelOut->engine.fuelIn"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "Sys::Vehicle::@FlowConnectionUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "FlowConnectionUsage",
+      "category": "usage",
+      "owner": "Sys::Vehicle",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 8,
+        "column": 9,
+        "endLine": 8,
+        "endColumn": 57
+      },
+      "keyword": "flow",
+      "details": {
+        "payload": {
+          "text": "Fuel",
+          "name": null
+        },
+        "ends": [
+          {
+            "ref": "tank.fuelOut"
+          },
+          {
+            "ref": "engine.fuelIn"
+          }
+        ]
+      },
+      "owningPackage": "Sys",
+      "relationships": [
+        "PayloadTyping:Sys::Vehicle::@FlowConnectionUsage[1]->Fuel",
+        "Flow:Sys::Vehicle::@FlowConnectionUsage[1]:tank.fuelOut->engine.fuelIn"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "Sys::Vehicle::@InterfaceUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "InterfaceUsage",
+      "category": "usage",
+      "owner": "Sys::Vehicle",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 9,
+        "column": 9,
+        "endLine": 9,
+        "endColumn": 49
+      },
+      "keyword": "interface",
+      "details": {
+        "ends": [
+          {
+            "ref": "tank.fuelOut"
+          },
+          {
+            "ref": "engine.fuelIn"
+          }
+        ]
+      },
+      "owningPackage": "Sys",
+      "relationships": [
+        "Interface:Sys::Vehicle::@InterfaceUsage[1]:tank.fuelOut->engine.fuelIn"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "Sys::Tank",
+      "name": "Tank",
+      "qualifiedName": "Sys::Tank",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "owner": "Sys",
+      "ownedElements": [
+        "Sys::Tank::fuelOut"
+      ],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 11,
+        "column": 5,
+        "endLine": 11,
+        "endColumn": 48
+      },
+      "keyword": "part def",
+      "owningPackage": "Sys",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "Sys::Tank::fuelOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Sys::Tank::fuelOut",
+      "name": "fuelOut",
+      "qualifiedName": "Sys::Tank::fuelOut",
+      "kind": "PortUsage",
+      "category": "usage",
+      "owner": "Sys::Tank",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 11,
+        "column": 21,
+        "endLine": 11,
+        "endColumn": 46
+      },
+      "keyword": "port",
+      "owningPackage": "Sys",
+      "relationships": [
+        "FeatureTyping:Sys::Tank::fuelOut->FuelPort"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "Lib::FuelPort"
+        ],
+        "effectiveTypes": [
+          "Lib::FuelPort"
+        ],
+        "generals": [
+          "Lib::FuelPort"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Lib::FuelPort::fuel",
+            "inheritedFrom": "Lib::FuelPort"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Sys::Wheel",
+      "name": "Wheel",
+      "qualifiedName": "Sys::Wheel",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "owner": "Sys",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 12,
+        "column": 5,
+        "endLine": 12,
+        "endColumn": 20
+      },
+      "keyword": "part def",
+      "owningPackage": "Sys",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "Sys::car",
+      "name": "car",
+      "qualifiedName": "Sys::car",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "Sys",
+      "ownedElements": [
+        "Sys::car::engine",
+        "Sys::car::m"
+      ],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 13,
+        "column": 5,
+        "endLine": 16,
+        "endColumn": 6
+      },
+      "keyword": "part",
+      "owningPackage": "Sys",
+      "relationships": [
+        "FeatureTyping:Sys::car->Vehicle"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "Sys::Vehicle"
+        ],
+        "effectiveTypes": [
+          "Sys::Vehicle"
+        ],
+        "generals": [
+          "Sys::Vehicle"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Sys::car::engine"
+          },
+          {
+            "id": "Sys::car::m"
+          },
+          {
+            "id": "Sys::Vehicle::tank",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::wheels",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::@ConnectionUsage[1]",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::@FlowConnectionUsage[1]",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::@InterfaceUsage[1]",
+            "inheritedFrom": "Sys::Vehicle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Sys::car::engine",
+      "name": "engine",
+      "qualifiedName": "Sys::car::engine",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "Sys::car",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 14,
+        "column": 9,
+        "endLine": 14,
+        "endColumn": 38
+      },
+      "keyword": "part",
+      "owningPackage": "Sys",
+      "relationships": [
+        "Redefinition:Sys::car::engine->engine"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "effectiveTypes": [
+          "Lib::Engine"
+        ],
+        "generals": [
+          "Sys::Vehicle::engine"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Lib::Engine::fuelIn",
+            "inheritedFrom": "Lib::Engine"
+          },
+          {
+            "id": "Lib::Engine::power",
+            "inheritedFrom": "Lib::Engine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Sys::car::m",
+      "name": "m",
+      "qualifiedName": "Sys::car::m",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "Sys::car",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 15,
+        "column": 9,
+        "endLine": 15,
+        "endColumn": 24
+      },
+      "keyword": "part",
+      "owningPackage": "Sys",
+      "relationships": [
+        "FeatureTyping:Sys::car::m->Motor"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "Lib::Engine"
+        ],
+        "effectiveTypes": [
+          "Lib::Engine"
+        ],
+        "generals": [
+          "Lib::Engine"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Lib::Engine::fuelIn",
+            "inheritedFrom": "Lib::Engine"
+          },
+          {
+            "id": "Lib::Engine::power",
+            "inheritedFrom": "Lib::Engine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Sys::Broken",
+      "name": "Broken",
+      "qualifiedName": "Sys::Broken",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "owner": "Sys",
+      "ownedElements": [
+        "Sys::Broken::x",
+        "Sys::Broken::y",
+        "Sys::Broken::@ConnectionUsage[1]"
+      ],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 17,
+        "column": 5,
+        "endLine": 21,
+        "endColumn": 6
+      },
+      "keyword": "part def",
+      "owningPackage": "Sys",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "Sys::Broken::x"
+          },
+          {
+            "id": "Sys::Broken::y"
+          },
+          {
+            "id": "Sys::Broken::@ConnectionUsage[1]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Sys::Broken::x",
+      "name": "x",
+      "qualifiedName": "Sys::Broken::x",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "Sys::Broken",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 18,
+        "column": 9,
+        "endLine": 18,
+        "endColumn": 31
+      },
+      "keyword": "part",
+      "owningPackage": "Sys",
+      "relationships": [
+        "FeatureTyping:Sys::Broken::x->DoesNotExist"
+      ],
+      "resolution": "unresolved"
+    },
+    {
+      "id": "Sys::Broken::y",
+      "name": "y",
+      "qualifiedName": "Sys::Broken::y",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "Sys::Broken",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 19,
+        "column": 9,
+        "endLine": 19,
+        "endColumn": 28
+      },
+      "keyword": "part",
+      "owningPackage": "Sys",
+      "relationships": [
+        "FeatureTyping:Sys::Broken::y->Lib::Nope"
+      ],
+      "resolution": "unresolved"
+    },
+    {
+      "id": "Sys::Broken::@ConnectionUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "ConnectionUsage",
+      "category": "usage",
+      "owner": "Sys::Broken",
+      "ownedElements": [],
+      "location": {
+        "file": "b_system.sysml",
+        "line": 20,
+        "column": 9,
+        "endLine": 20,
+        "endColumn": 45
+      },
+      "keyword": "connect",
+      "details": {
+        "ends": [
+          {
+            "ref": "engine.fuelIn"
+          },
+          {
+            "ref": "y.whatever"
+          }
+        ]
+      },
+      "owningPackage": "Sys",
+      "relationships": [
+        "Connection:Sys::Broken::@ConnectionUsage[1]:engine.fuelIn->y.whatever"
+      ],
+      "resolution": "unresolved"
+    },
+    {
+      "id": "P1",
+      "name": "P1",
+      "qualifiedName": "P1",
+      "kind": "Package",
+      "category": "package",
+      "owner": null,
+      "ownedElements": [
+        "P1::Dup"
+      ],
+      "location": {
+        "file": "c_ambiguous.sysml",
+        "line": 1,
+        "column": 1,
+        "endLine": 1,
+        "endColumn": 29
+      },
+      "keyword": "package",
+      "owningPackage": null,
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "P1::Dup",
+      "name": "Dup",
+      "qualifiedName": "P1::Dup",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "owner": "P1",
+      "ownedElements": [],
+      "location": {
+        "file": "c_ambiguous.sysml",
+        "line": 1,
+        "column": 14,
+        "endLine": 1,
+        "endColumn": 27
+      },
+      "keyword": "part def",
+      "owningPackage": "P1",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "P2",
+      "name": "P2",
+      "qualifiedName": "P2",
+      "kind": "Package",
+      "category": "package",
+      "owner": null,
+      "ownedElements": [
+        "P2::Dup"
+      ],
+      "location": {
+        "file": "c_ambiguous.sysml",
+        "line": 2,
+        "column": 1,
+        "endLine": 2,
+        "endColumn": 29
+      },
+      "keyword": "package",
+      "owningPackage": null,
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "P2::Dup",
+      "name": "Dup",
+      "qualifiedName": "P2::Dup",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "owner": "P2",
+      "ownedElements": [],
+      "location": {
+        "file": "c_ambiguous.sysml",
+        "line": 2,
+        "column": 14,
+        "endLine": 2,
+        "endColumn": 27
+      },
+      "keyword": "part def",
+      "owningPackage": "P2",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "User",
+      "name": "User",
+      "qualifiedName": "User",
+      "kind": "Package",
+      "category": "package",
+      "owner": null,
+      "ownedElements": [
+        "User::d",
+        "User::q"
+      ],
+      "location": {
+        "file": "c_ambiguous.sysml",
+        "line": 3,
+        "column": 1,
+        "endLine": 8,
+        "endColumn": 2
+      },
+      "keyword": "package",
+      "owningPackage": null,
+      "relationships": [
+        "Import:User->P1",
+        "Import:User->P2"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "User::d",
+      "name": "d",
+      "qualifiedName": "User::d",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "User",
+      "ownedElements": [],
+      "location": {
+        "file": "c_ambiguous.sysml",
+        "line": 6,
+        "column": 5,
+        "endLine": 6,
+        "endColumn": 18
+      },
+      "keyword": "part",
+      "owningPackage": "User",
+      "relationships": [
+        "FeatureTyping:User::d->Dup"
+      ],
+      "resolution": "ambiguous"
+    },
+    {
+      "id": "User::q",
+      "name": "q",
+      "qualifiedName": "User::q",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "User",
+      "ownedElements": [],
+      "location": {
+        "file": "c_ambiguous.sysml",
+        "line": 7,
+        "column": 5,
+        "endLine": 7,
+        "endColumn": 22
+      },
+      "keyword": "part",
+      "owningPackage": "User",
+      "relationships": [
+        "FeatureTyping:User::q->P1::Dup"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "P1::Dup"
+        ],
+        "effectiveTypes": [
+          "P1::Dup"
+        ],
+        "generals": [
+          "P1::Dup"
+        ]
+      }
+    },
+    {
+      "id": "Beh",
+      "name": "Beh",
+      "qualifiedName": "Beh",
+      "kind": "Package",
+      "category": "package",
+      "owner": null,
+      "ownedElements": [
+        "Beh::Fly",
+        "Beh::Modes",
+        "Beh::StartSignal",
+        "Beh::StopSignal"
+      ],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 1,
+        "column": 1,
+        "endLine": 18,
+        "endColumn": 2
+      },
+      "keyword": "package",
+      "owningPackage": null,
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "Beh::Fly",
+      "name": "Fly",
+      "qualifiedName": "Beh::Fly",
+      "kind": "ActionDefinition",
+      "category": "definition",
+      "owner": "Beh",
+      "ownedElements": [
+        "Beh::Fly::takeoff",
+        "Beh::Fly::cruise",
+        "Beh::Fly::land",
+        "Beh::Fly::@SuccessionAsUsage[1]"
+      ],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 2,
+        "column": 5,
+        "endLine": 8,
+        "endColumn": 6
+      },
+      "keyword": "action def",
+      "owningPackage": "Beh",
+      "relationships": [
+        "InitialSuccession:Beh::Fly->start",
+        "Succession:Beh::Fly:start->Beh::Fly::takeoff",
+        "Succession:Beh::Fly:Beh::Fly::takeoff->Beh::Fly::cruise"
+      ],
+      "resolution": "unresolved",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "Beh::Fly::takeoff"
+          },
+          {
+            "id": "Beh::Fly::cruise"
+          },
+          {
+            "id": "Beh::Fly::land"
+          },
+          {
+            "id": "Beh::Fly::@SuccessionAsUsage[1]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Beh::Fly::takeoff",
+      "name": "takeoff",
+      "qualifiedName": "Beh::Fly::takeoff",
+      "kind": "ActionUsage",
+      "category": "usage",
+      "owner": "Beh::Fly",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 4,
+        "column": 14,
+        "endLine": 4,
+        "endColumn": 29
+      },
+      "keyword": "action",
+      "owningPackage": "Beh",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "Beh::Fly::cruise",
+      "name": "cruise",
+      "qualifiedName": "Beh::Fly::cruise",
+      "kind": "ActionUsage",
+      "category": "usage",
+      "owner": "Beh::Fly",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 5,
+        "column": 14,
+        "endLine": 5,
+        "endColumn": 28
+      },
+      "keyword": "action",
+      "owningPackage": "Beh",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "Beh::Fly::land",
+      "name": "land",
+      "qualifiedName": "Beh::Fly::land",
+      "kind": "ActionUsage",
+      "category": "usage",
+      "owner": "Beh::Fly",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 6,
+        "column": 9,
+        "endLine": 6,
+        "endColumn": 21
+      },
+      "keyword": "action",
+      "owningPackage": "Beh",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "Beh::Fly::@SuccessionAsUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "SuccessionAsUsage",
+      "category": "usage",
+      "owner": "Beh::Fly",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 7,
+        "column": 9,
+        "endLine": 7,
+        "endColumn": 43
+      },
+      "keyword": "succession",
+      "details": {
+        "ends": [
+          {
+            "ref": "cruise"
+          },
+          {
+            "ref": "land"
+          }
+        ]
+      },
+      "owningPackage": "Beh",
+      "relationships": [
+        "Succession:Beh::Fly::@SuccessionAsUsage[1]:cruise->land"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "Beh::Modes",
+      "name": "Modes",
+      "qualifiedName": "Beh::Modes",
+      "kind": "StateDefinition",
+      "category": "definition",
+      "owner": "Beh",
+      "ownedElements": [
+        "Beh::Modes::Off",
+        "Beh::Modes::@TransitionUsage[1]",
+        "Beh::Modes::On",
+        "Beh::Modes::onToOff"
+      ],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 9,
+        "column": 5,
+        "endLine": 15,
+        "endColumn": 6
+      },
+      "keyword": "state def",
+      "owningPackage": "Beh",
+      "relationships": [
+        "EntryTransition:Beh::Modes->Off"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "Beh::Modes::Off"
+          },
+          {
+            "id": "Beh::Modes::@TransitionUsage[1]"
+          },
+          {
+            "id": "Beh::Modes::On"
+          },
+          {
+            "id": "Beh::Modes::onToOff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Beh::Modes::Off",
+      "name": "Off",
+      "qualifiedName": "Beh::Modes::Off",
+      "kind": "StateUsage",
+      "category": "usage",
+      "owner": "Beh::Modes",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 11,
+        "column": 9,
+        "endLine": 11,
+        "endColumn": 19
+      },
+      "keyword": "state",
+      "owningPackage": "Beh",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "Beh::Modes::@TransitionUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "TransitionUsage",
+      "category": "usage",
+      "owner": "Beh::Modes",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 12,
+        "column": 9,
+        "endLine": 12,
+        "endColumn": 36
+      },
+      "keyword": "then",
+      "details": {
+        "trigger": "StartSignal"
+      },
+      "owningPackage": "Beh",
+      "relationships": [
+        "Transition:Beh::Modes::@TransitionUsage[1]:Beh::Modes::Off->On"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "Beh::Modes::On",
+      "name": "On",
+      "qualifiedName": "Beh::Modes::On",
+      "kind": "StateUsage",
+      "category": "usage",
+      "owner": "Beh::Modes",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 13,
+        "column": 9,
+        "endLine": 13,
+        "endColumn": 18
+      },
+      "keyword": "state",
+      "owningPackage": "Beh",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "Beh::Modes::onToOff",
+      "name": "onToOff",
+      "qualifiedName": "Beh::Modes::onToOff",
+      "kind": "TransitionUsage",
+      "category": "usage",
+      "owner": "Beh::Modes",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 14,
+        "column": 9,
+        "endLine": 14,
+        "endColumn": 64
+      },
+      "keyword": "transition",
+      "details": {
+        "trigger": "StopSignal"
+      },
+      "owningPackage": "Beh",
+      "relationships": [
+        "Transition:Beh::Modes::onToOff:On->Off"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "Beh::StartSignal",
+      "name": "StartSignal",
+      "qualifiedName": "Beh::StartSignal",
+      "kind": "ItemDefinition",
+      "category": "definition",
+      "owner": "Beh",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 16,
+        "column": 5,
+        "endLine": 16,
+        "endColumn": 26
+      },
+      "keyword": "item def",
+      "owningPackage": "Beh",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "Beh::StopSignal",
+      "name": "StopSignal",
+      "qualifiedName": "Beh::StopSignal",
+      "kind": "ItemDefinition",
+      "category": "definition",
+      "owner": "Beh",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 17,
+        "column": 5,
+        "endLine": 17,
+        "endColumn": 25
+      },
+      "keyword": "item def",
+      "owningPackage": "Beh",
+      "relationships": [],
+      "resolution": "n/a"
+    },
+    {
+      "id": "Reqs",
+      "name": "Reqs",
+      "qualifiedName": "Reqs",
+      "kind": "Package",
+      "category": "package",
+      "owner": null,
+      "ownedElements": [
+        "Reqs::MassReq",
+        "Reqs::massReq",
+        "Reqs::v1",
+        "Reqs::@SatisfyRequirementUsage[1]",
+        "Reqs::MassTest",
+        "Reqs::@Dependency[1]"
+      ],
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 1,
+        "column": 1,
+        "endLine": 14,
+        "endColumn": 2
+      },
+      "keyword": "package",
+      "owningPackage": null,
+      "relationships": [
+        "Import:Reqs->Sys"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "Reqs::MassReq",
+      "name": "MassReq",
+      "qualifiedName": "Reqs::MassReq",
+      "kind": "RequirementDefinition",
+      "category": "definition",
+      "owner": "Reqs",
+      "ownedElements": [
+        "Reqs::MassReq::v"
+      ],
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 3,
+        "column": 5,
+        "endLine": 6,
+        "endColumn": 6
+      },
+      "shortName": "R1",
+      "keyword": "requirement def",
+      "documentation": [
+        "The vehicle mass shall be below 1500 kg."
+      ],
+      "owningPackage": "Reqs",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "Reqs::MassReq::v"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Reqs::MassReq::v",
+      "name": "v",
+      "qualifiedName": "Reqs::MassReq::v",
+      "kind": "SubjectUsage",
+      "category": "usage",
+      "owner": "Reqs::MassReq",
+      "ownedElements": [],
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 5,
+        "column": 9,
+        "endLine": 5,
+        "endColumn": 29
+      },
+      "keyword": "subject",
+      "owningPackage": "Reqs",
+      "relationships": [
+        "FeatureTyping:Reqs::MassReq::v->Vehicle"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "Sys::Vehicle"
+        ],
+        "effectiveTypes": [
+          "Sys::Vehicle"
+        ],
+        "generals": [
+          "Sys::Vehicle"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Sys::Vehicle::engine",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::tank",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::wheels",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::@ConnectionUsage[1]",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::@FlowConnectionUsage[1]",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::@InterfaceUsage[1]",
+            "inheritedFrom": "Sys::Vehicle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Reqs::massReq",
+      "name": "massReq",
+      "qualifiedName": "Reqs::massReq",
+      "kind": "RequirementUsage",
+      "category": "usage",
+      "owner": "Reqs",
+      "ownedElements": [],
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 7,
+        "column": 5,
+        "endLine": 7,
+        "endColumn": 35
+      },
+      "keyword": "requirement",
+      "owningPackage": "Reqs",
+      "relationships": [
+        "FeatureTyping:Reqs::massReq->MassReq"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "Reqs::MassReq"
+        ],
+        "effectiveTypes": [
+          "Reqs::MassReq"
+        ],
+        "generals": [
+          "Reqs::MassReq"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Reqs::MassReq::v",
+            "inheritedFrom": "Reqs::MassReq"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Reqs::v1",
+      "name": "v1",
+      "qualifiedName": "Reqs::v1",
+      "kind": "PartUsage",
+      "category": "usage",
+      "owner": "Reqs",
+      "ownedElements": [],
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 8,
+        "column": 5,
+        "endLine": 8,
+        "endColumn": 23
+      },
+      "keyword": "part",
+      "owningPackage": "Reqs",
+      "relationships": [
+        "FeatureTyping:Reqs::v1->Vehicle"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "typedBy": [
+          "Sys::Vehicle"
+        ],
+        "effectiveTypes": [
+          "Sys::Vehicle"
+        ],
+        "generals": [
+          "Sys::Vehicle"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Sys::Vehicle::engine",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::tank",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::wheels",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::@ConnectionUsage[1]",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::@FlowConnectionUsage[1]",
+            "inheritedFrom": "Sys::Vehicle"
+          },
+          {
+            "id": "Sys::Vehicle::@InterfaceUsage[1]",
+            "inheritedFrom": "Sys::Vehicle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Reqs::@SatisfyRequirementUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "SatisfyRequirementUsage",
+      "category": "usage",
+      "owner": "Reqs",
+      "ownedElements": [],
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 9,
+        "column": 5,
+        "endLine": 9,
+        "endColumn": 27
+      },
+      "keyword": "satisfy",
+      "owningPackage": "Reqs",
+      "relationships": [
+        "ReferenceSubsetting:Reqs::@SatisfyRequirementUsage[1]->massReq",
+        "Satisfy:Reqs::@SatisfyRequirementUsage[1]:v1->massReq"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "effectiveTypes": [
+          "Reqs::MassReq"
+        ],
+        "generals": [
+          "Reqs::massReq"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Reqs::MassReq::v",
+            "inheritedFrom": "Reqs::MassReq"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Reqs::MassTest",
+      "name": "MassTest",
+      "qualifiedName": "Reqs::MassTest",
+      "kind": "VerificationCaseDefinition",
+      "category": "definition",
+      "owner": "Reqs",
+      "ownedElements": [
+        "Reqs::MassTest::@ObjectiveRequirementUsage[1]"
+      ],
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 10,
+        "column": 5,
+        "endLine": 12,
+        "endColumn": 6
+      },
+      "keyword": "verification def",
+      "owningPackage": "Reqs",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "Reqs::MassTest::@ObjectiveRequirementUsage[1]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Reqs::MassTest::@ObjectiveRequirementUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "ObjectiveRequirementUsage",
+      "category": "usage",
+      "owner": "Reqs::MassTest",
+      "ownedElements": [
+        "Reqs::MassTest::@ObjectiveRequirementUsage[1]::@RequirementVerificationUsage[1]"
+      ],
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 11,
+        "column": 19,
+        "endLine": 11,
+        "endColumn": 38
+      },
+      "owningPackage": "Reqs",
+      "relationships": [],
+      "resolution": "n/a",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "Reqs::MassTest::@ObjectiveRequirementUsage[1]::@RequirementVerificationUsage[1]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Reqs::MassTest::@ObjectiveRequirementUsage[1]::@RequirementVerificationUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "RequirementVerificationUsage",
+      "category": "usage",
+      "owner": "Reqs::MassTest::@ObjectiveRequirementUsage[1]",
+      "ownedElements": [],
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 11,
+        "column": 28,
+        "endLine": 11,
+        "endColumn": 36
+      },
+      "keyword": "verify",
+      "owningPackage": "Reqs",
+      "relationships": [
+        "ReferenceSubsetting:Reqs::MassTest::@ObjectiveRequirementUsage[1]::@RequirementVerificationUsage[1]->massReq",
+        "Verify:Reqs::MassTest::@ObjectiveRequirementUsage[1]::@RequirementVerificationUsage[1]:Reqs::MassTest->massReq"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "effectiveTypes": [
+          "Reqs::MassReq"
+        ],
+        "generals": [
+          "Reqs::massReq"
+        ],
+        "effectiveFeatures": [
+          {
+            "id": "Reqs::MassReq::v",
+            "inheritedFrom": "Reqs::MassReq"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Reqs::@Dependency[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "Dependency",
+      "category": "relationship",
+      "owner": "Reqs",
+      "ownedElements": [],
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 13,
+        "column": 5,
+        "endLine": 13,
+        "endColumn": 35
+      },
+      "keyword": "dependency",
+      "owningPackage": "Reqs",
+      "relationships": [
+        "Dependency:Reqs::@Dependency[1]:v1->massReq"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "FeatureTyping:Lib::Engine::fuelIn->FuelPort",
+      "type": "FeatureTyping",
+      "source": "Lib::Engine::fuelIn",
+      "target": "Lib::FuelPort",
+      "owner": "Lib::Engine::fuelIn",
+      "status": "resolved",
+      "location": {
+        "file": "a_library.sysml",
+        "line": 4,
+        "column": 23,
+        "endLine": 4,
+        "endColumn": 31
+      },
+      "targetRef": {
+        "text": "FuelPort",
+        "segments": [
+          "FuelPort"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:Lib::Engine::power->Real",
+      "type": "FeatureTyping",
+      "source": "Lib::Engine::power",
+      "target": null,
+      "owner": "Lib::Engine::power",
+      "status": "missing-import",
+      "location": {
+        "file": "a_library.sysml",
+        "line": 5,
+        "column": 27,
+        "endLine": 5,
+        "endColumn": 31
+      },
+      "targetRef": {
+        "text": "Real",
+        "segments": [
+          "Real"
+        ]
+      },
+      "targetStatus": "missing-import",
+      "message": "'Real' is not visible here: no owned, inherited or imported member has this name. It is declared as ScalarValues::Real (standard library: sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml); the enclosing package needs an import such as 'private import ScalarValues::Real;'",
+      "candidates": [
+        "ScalarValues::Real"
+      ]
+    },
+    {
+      "id": "FeatureTyping:Lib::FuelPort::fuel->Fuel",
+      "type": "FeatureTyping",
+      "source": "Lib::FuelPort::fuel",
+      "target": "Lib::Fuel",
+      "owner": "Lib::FuelPort::fuel",
+      "status": "resolved",
+      "location": {
+        "file": "a_library.sysml",
+        "line": 7,
+        "column": 40,
+        "endLine": 7,
+        "endColumn": 44
+      },
+      "targetRef": {
+        "text": "Fuel",
+        "segments": [
+          "Fuel"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Alias:Lib::Motor->Engine",
+      "type": "Alias",
+      "source": "Lib::Motor",
+      "target": "Lib::Engine",
+      "owner": "Lib::Motor",
+      "status": "resolved",
+      "location": {
+        "file": "a_library.sysml",
+        "line": 9,
+        "column": 5,
+        "endLine": 9,
+        "endColumn": 28
+      },
+      "targetRef": {
+        "text": "Engine",
+        "segments": [
+          "Engine"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Import:Sys->Lib",
+      "type": "Import",
+      "source": "Sys",
+      "target": "Lib",
+      "owner": "Sys",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 2,
+        "column": 5,
+        "endLine": 2,
+        "endColumn": 26
+      },
+      "targetRef": {
+        "text": "Lib",
+        "segments": [
+          "Lib"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "importKind": "namespace",
+        "recursive": false,
+        "visibility": "public",
+        "importAll": false,
+        "filtered": false,
+        "text": "public import Lib::*"
+      }
+    },
+    {
+      "id": "FeatureTyping:Sys::Vehicle::engine->Engine",
+      "type": "FeatureTyping",
+      "source": "Sys::Vehicle::engine",
+      "target": "Lib::Engine",
+      "owner": "Sys::Vehicle::engine",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 4,
+        "column": 23,
+        "endLine": 4,
+        "endColumn": 29
+      },
+      "targetRef": {
+        "text": "Engine",
+        "segments": [
+          "Engine"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:Sys::Vehicle::tank->Tank",
+      "type": "FeatureTyping",
+      "source": "Sys::Vehicle::tank",
+      "target": "Sys::Tank",
+      "owner": "Sys::Vehicle::tank",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 5,
+        "column": 21,
+        "endLine": 5,
+        "endColumn": 25
+      },
+      "targetRef": {
+        "text": "Tank",
+        "segments": [
+          "Tank"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:Sys::Vehicle::wheels->Wheel",
+      "type": "FeatureTyping",
+      "source": "Sys::Vehicle::wheels",
+      "target": "Sys::Wheel",
+      "owner": "Sys::Vehicle::wheels",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 6,
+        "column": 23,
+        "endLine": 6,
+        "endColumn": 28
+      },
+      "targetRef": {
+        "text": "Wheel",
+        "segments": [
+          "Wheel"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Connection:Sys::Vehicle::@ConnectionUsage[1]:tank.fuelOut->engine.fuelIn",
+      "type": "Connection",
+      "source": "Sys::Tank::fuelOut",
+      "target": "Lib::Engine::fuelIn",
+      "owner": "Sys::Vehicle::@ConnectionUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 7,
+        "column": 9,
+        "endLine": 7,
+        "endColumn": 47
+      },
+      "sourceRef": {
+        "text": "tank.fuelOut",
+        "segments": [
+          "tank",
+          "fuelOut"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "engine.fuelIn",
+        "segments": [
+          "engine",
+          "fuelIn"
+        ]
+      },
+      "targetStatus": "resolved",
+      "sourcePath": [
+        "Sys::Vehicle::tank",
+        "Sys::Tank::fuelOut"
+      ],
+      "targetPath": [
+        "Sys::Vehicle::engine",
+        "Lib::Engine::fuelIn"
+      ],
+      "attributes": {
+        "via": true,
+        "connectorKind": "ConnectionUsage"
+      }
+    },
+    {
+      "id": "PayloadTyping:Sys::Vehicle::@FlowConnectionUsage[1]->Fuel",
+      "type": "PayloadTyping",
+      "source": "Sys::Vehicle::@FlowConnectionUsage[1]",
+      "target": "Lib::Fuel",
+      "owner": "Sys::Vehicle::@FlowConnectionUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 8,
+        "column": 17,
+        "endLine": 8,
+        "endColumn": 21
+      },
+      "targetRef": {
+        "text": "Fuel",
+        "segments": [
+          "Fuel"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Flow:Sys::Vehicle::@FlowConnectionUsage[1]:tank.fuelOut->engine.fuelIn",
+      "type": "Flow",
+      "source": "Sys::Tank::fuelOut",
+      "target": "Lib::Engine::fuelIn",
+      "owner": "Sys::Vehicle::@FlowConnectionUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 8,
+        "column": 9,
+        "endLine": 8,
+        "endColumn": 57
+      },
+      "sourceRef": {
+        "text": "tank.fuelOut",
+        "segments": [
+          "tank",
+          "fuelOut"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "engine.fuelIn",
+        "segments": [
+          "engine",
+          "fuelIn"
+        ]
+      },
+      "targetStatus": "resolved",
+      "sourcePath": [
+        "Sys::Vehicle::tank",
+        "Sys::Tank::fuelOut"
+      ],
+      "targetPath": [
+        "Sys::Vehicle::engine",
+        "Lib::Engine::fuelIn"
+      ],
+      "attributes": {
+        "via": true,
+        "connectorKind": "FlowConnectionUsage"
+      }
+    },
+    {
+      "id": "Interface:Sys::Vehicle::@InterfaceUsage[1]:tank.fuelOut->engine.fuelIn",
+      "type": "Interface",
+      "source": "Sys::Tank::fuelOut",
+      "target": "Lib::Engine::fuelIn",
+      "owner": "Sys::Vehicle::@InterfaceUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 9,
+        "column": 9,
+        "endLine": 9,
+        "endColumn": 49
+      },
+      "sourceRef": {
+        "text": "tank.fuelOut",
+        "segments": [
+          "tank",
+          "fuelOut"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "engine.fuelIn",
+        "segments": [
+          "engine",
+          "fuelIn"
+        ]
+      },
+      "targetStatus": "resolved",
+      "sourcePath": [
+        "Sys::Vehicle::tank",
+        "Sys::Tank::fuelOut"
+      ],
+      "targetPath": [
+        "Sys::Vehicle::engine",
+        "Lib::Engine::fuelIn"
+      ],
+      "attributes": {
+        "via": true,
+        "connectorKind": "InterfaceUsage"
+      }
+    },
+    {
+      "id": "FeatureTyping:Sys::Tank::fuelOut->FuelPort",
+      "type": "FeatureTyping",
+      "source": "Sys::Tank::fuelOut",
+      "target": "Lib::FuelPort",
+      "owner": "Sys::Tank::fuelOut",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 11,
+        "column": 36,
+        "endLine": 11,
+        "endColumn": 45
+      },
+      "targetRef": {
+        "text": "FuelPort",
+        "segments": [
+          "FuelPort"
+        ],
+        "conjugated": true
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:Sys::car->Vehicle",
+      "type": "FeatureTyping",
+      "source": "Sys::car",
+      "target": "Sys::Vehicle",
+      "owner": "Sys::car",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 13,
+        "column": 16,
+        "endLine": 13,
+        "endColumn": 23
+      },
+      "targetRef": {
+        "text": "Vehicle",
+        "segments": [
+          "Vehicle"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Redefinition:Sys::car::engine->engine",
+      "type": "Redefinition",
+      "source": "Sys::car::engine",
+      "target": "Sys::Vehicle::engine",
+      "owner": "Sys::car::engine",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 14,
+        "column": 31,
+        "endLine": 14,
+        "endColumn": 37
+      },
+      "targetRef": {
+        "text": "engine",
+        "segments": [
+          "engine"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:Sys::car::m->Motor",
+      "type": "FeatureTyping",
+      "source": "Sys::car::m",
+      "target": "Lib::Engine",
+      "owner": "Sys::car::m",
+      "status": "resolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 15,
+        "column": 18,
+        "endLine": 15,
+        "endColumn": 23
+      },
+      "targetRef": {
+        "text": "Motor",
+        "segments": [
+          "Motor"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:Sys::Broken::x->DoesNotExist",
+      "type": "FeatureTyping",
+      "source": "Sys::Broken::x",
+      "target": null,
+      "owner": "Sys::Broken::x",
+      "status": "unresolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 18,
+        "column": 18,
+        "endLine": 18,
+        "endColumn": 30
+      },
+      "targetRef": {
+        "text": "DoesNotExist",
+        "segments": [
+          "DoesNotExist"
+        ]
+      },
+      "targetStatus": "unresolved",
+      "message": "Cannot resolve 'DoesNotExist' in this scope or any enclosing/imported namespace"
+    },
+    {
+      "id": "FeatureTyping:Sys::Broken::y->Lib::Nope",
+      "type": "FeatureTyping",
+      "source": "Sys::Broken::y",
+      "target": null,
+      "owner": "Sys::Broken::y",
+      "status": "unresolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 19,
+        "column": 18,
+        "endLine": 19,
+        "endColumn": 27
+      },
+      "targetRef": {
+        "text": "Lib::Nope",
+        "segments": [
+          "Lib::Nope"
+        ]
+      },
+      "targetStatus": "unresolved",
+      "message": "'Nope' is not a member of Lib"
+    },
+    {
+      "id": "Connection:Sys::Broken::@ConnectionUsage[1]:engine.fuelIn->y.whatever",
+      "type": "Connection",
+      "source": null,
+      "target": null,
+      "owner": "Sys::Broken::@ConnectionUsage[1]",
+      "status": "unresolved",
+      "location": {
+        "file": "b_system.sysml",
+        "line": 20,
+        "column": 9,
+        "endLine": 20,
+        "endColumn": 45
+      },
+      "sourceRef": {
+        "text": "engine.fuelIn",
+        "segments": [
+          "engine",
+          "fuelIn"
+        ]
+      },
+      "sourceStatus": "unresolved",
+      "targetRef": {
+        "text": "y.whatever",
+        "segments": [
+          "y",
+          "whatever"
+        ]
+      },
+      "targetStatus": "partial",
+      "targetPath": [
+        "Sys::Broken::y"
+      ],
+      "message": "source: Cannot resolve 'engine' in this scope or any enclosing/imported namespace; target: 'whatever' in feature chain 'y.whatever' is not a feature of Sys::Broken::y (it has no resolved type)",
+      "attributes": {
+        "via": true,
+        "connectorKind": "ConnectionUsage"
+      }
+    },
+    {
+      "id": "Import:User->P1",
+      "type": "Import",
+      "source": "User",
+      "target": "P1",
+      "owner": "User",
+      "status": "resolved",
+      "location": {
+        "file": "c_ambiguous.sysml",
+        "line": 4,
+        "column": 5,
+        "endLine": 4,
+        "endColumn": 26
+      },
+      "targetRef": {
+        "text": "P1",
+        "segments": [
+          "P1"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "importKind": "namespace",
+        "recursive": false,
+        "visibility": "private",
+        "importAll": false,
+        "filtered": false,
+        "text": "private import P1::*"
+      }
+    },
+    {
+      "id": "Import:User->P2",
+      "type": "Import",
+      "source": "User",
+      "target": "P2",
+      "owner": "User",
+      "status": "resolved",
+      "location": {
+        "file": "c_ambiguous.sysml",
+        "line": 5,
+        "column": 5,
+        "endLine": 5,
+        "endColumn": 26
+      },
+      "targetRef": {
+        "text": "P2",
+        "segments": [
+          "P2"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "importKind": "namespace",
+        "recursive": false,
+        "visibility": "private",
+        "importAll": false,
+        "filtered": false,
+        "text": "private import P2::*"
+      }
+    },
+    {
+      "id": "FeatureTyping:User::d->Dup",
+      "type": "FeatureTyping",
+      "source": "User::d",
+      "target": null,
+      "owner": "User::d",
+      "status": "ambiguous",
+      "location": {
+        "file": "c_ambiguous.sysml",
+        "line": 6,
+        "column": 14,
+        "endLine": 6,
+        "endColumn": 17
+      },
+      "targetRef": {
+        "text": "Dup",
+        "segments": [
+          "Dup"
+        ]
+      },
+      "targetStatus": "ambiguous",
+      "message": "'Dup' is ambiguous: P1::Dup, P2::Dup",
+      "candidates": [
+        "P1::Dup",
+        "P2::Dup"
+      ]
+    },
+    {
+      "id": "FeatureTyping:User::q->P1::Dup",
+      "type": "FeatureTyping",
+      "source": "User::q",
+      "target": "P1::Dup",
+      "owner": "User::q",
+      "status": "resolved",
+      "location": {
+        "file": "c_ambiguous.sysml",
+        "line": 7,
+        "column": 14,
+        "endLine": 7,
+        "endColumn": 21
+      },
+      "targetRef": {
+        "text": "P1::Dup",
+        "segments": [
+          "P1::Dup"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "InitialSuccession:Beh::Fly->start",
+      "type": "InitialSuccession",
+      "source": "Beh::Fly",
+      "target": null,
+      "owner": "Beh::Fly",
+      "status": "unresolved",
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 3,
+        "column": 9,
+        "endLine": 3,
+        "endColumn": 21
+      },
+      "targetRef": {
+        "text": "start",
+        "segments": [
+          "start"
+        ]
+      },
+      "targetStatus": "unresolved",
+      "message": "Cannot resolve 'start' in this scope or any enclosing/imported namespace",
+      "attributes": {
+        "keyword": "first"
+      }
+    },
+    {
+      "id": "Succession:Beh::Fly:start->Beh::Fly::takeoff",
+      "type": "Succession",
+      "source": null,
+      "target": "Beh::Fly::takeoff",
+      "owner": "Beh::Fly",
+      "status": "unresolved",
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 4,
+        "column": 9,
+        "endLine": 4,
+        "endColumn": 13
+      },
+      "sourceRef": {
+        "text": "start",
+        "segments": [
+          "start"
+        ]
+      },
+      "sourceStatus": "unresolved",
+      "message": "source: Cannot resolve 'start' in this scope or any enclosing/imported namespace",
+      "attributes": {
+        "keyword": "then"
+      }
+    },
+    {
+      "id": "Succession:Beh::Fly:Beh::Fly::takeoff->Beh::Fly::cruise",
+      "type": "Succession",
+      "source": "Beh::Fly::takeoff",
+      "target": "Beh::Fly::cruise",
+      "owner": "Beh::Fly",
+      "status": "resolved",
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 5,
+        "column": 9,
+        "endLine": 5,
+        "endColumn": 13
+      },
+      "attributes": {
+        "keyword": "then"
+      }
+    },
+    {
+      "id": "Succession:Beh::Fly::@SuccessionAsUsage[1]:cruise->land",
+      "type": "Succession",
+      "source": "Beh::Fly::cruise",
+      "target": "Beh::Fly::land",
+      "owner": "Beh::Fly::@SuccessionAsUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 7,
+        "column": 9,
+        "endLine": 7,
+        "endColumn": 43
+      },
+      "sourceRef": {
+        "text": "cruise",
+        "segments": [
+          "cruise"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "land",
+        "segments": [
+          "land"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "via": true,
+        "connectorKind": "SuccessionAsUsage"
+      }
+    },
+    {
+      "id": "EntryTransition:Beh::Modes->Off",
+      "type": "EntryTransition",
+      "source": "Beh::Modes",
+      "target": "Beh::Modes::Off",
+      "owner": "Beh::Modes",
+      "status": "resolved",
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 10,
+        "column": 16,
+        "endLine": 10,
+        "endColumn": 25
+      },
+      "targetRef": {
+        "text": "Off",
+        "segments": [
+          "Off"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "keyword": "then"
+      }
+    },
+    {
+      "id": "Transition:Beh::Modes::@TransitionUsage[1]:Beh::Modes::Off->On",
+      "type": "Transition",
+      "source": "Beh::Modes::Off",
+      "target": "Beh::Modes::On",
+      "owner": "Beh::Modes::@TransitionUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 12,
+        "column": 9,
+        "endLine": 12,
+        "endColumn": 36
+      },
+      "targetRef": {
+        "text": "On",
+        "segments": [
+          "On"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "via": true,
+        "trigger": "StartSignal"
+      }
+    },
+    {
+      "id": "Transition:Beh::Modes::onToOff:On->Off",
+      "type": "Transition",
+      "source": "Beh::Modes::On",
+      "target": "Beh::Modes::Off",
+      "owner": "Beh::Modes::onToOff",
+      "status": "resolved",
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 14,
+        "column": 9,
+        "endLine": 14,
+        "endColumn": 64
+      },
+      "sourceRef": {
+        "text": "On",
+        "segments": [
+          "On"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "Off",
+        "segments": [
+          "Off"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "via": true,
+        "trigger": "StopSignal"
+      }
+    },
+    {
+      "id": "Import:Reqs->Sys",
+      "type": "Import",
+      "source": "Reqs",
+      "target": "Sys",
+      "owner": "Reqs",
+      "status": "resolved",
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 2,
+        "column": 5,
+        "endLine": 2,
+        "endColumn": 27
+      },
+      "targetRef": {
+        "text": "Sys",
+        "segments": [
+          "Sys"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "importKind": "namespace",
+        "recursive": false,
+        "visibility": "private",
+        "importAll": false,
+        "filtered": false,
+        "text": "private import Sys::*"
+      }
+    },
+    {
+      "id": "FeatureTyping:Reqs::MassReq::v->Vehicle",
+      "type": "FeatureTyping",
+      "source": "Reqs::MassReq::v",
+      "target": "Sys::Vehicle",
+      "owner": "Reqs::MassReq::v",
+      "status": "resolved",
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 5,
+        "column": 21,
+        "endLine": 5,
+        "endColumn": 28
+      },
+      "targetRef": {
+        "text": "Vehicle",
+        "segments": [
+          "Vehicle"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:Reqs::massReq->MassReq",
+      "type": "FeatureTyping",
+      "source": "Reqs::massReq",
+      "target": "Reqs::MassReq",
+      "owner": "Reqs::massReq",
+      "status": "resolved",
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 7,
+        "column": 27,
+        "endLine": 7,
+        "endColumn": 34
+      },
+      "targetRef": {
+        "text": "MassReq",
+        "segments": [
+          "MassReq"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "FeatureTyping:Reqs::v1->Vehicle",
+      "type": "FeatureTyping",
+      "source": "Reqs::v1",
+      "target": "Sys::Vehicle",
+      "owner": "Reqs::v1",
+      "status": "resolved",
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 8,
+        "column": 15,
+        "endLine": 8,
+        "endColumn": 22
+      },
+      "targetRef": {
+        "text": "Vehicle",
+        "segments": [
+          "Vehicle"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "ReferenceSubsetting:Reqs::@SatisfyRequirementUsage[1]->massReq",
+      "type": "ReferenceSubsetting",
+      "source": "Reqs::@SatisfyRequirementUsage[1]",
+      "target": "Reqs::massReq",
+      "owner": "Reqs::@SatisfyRequirementUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 9,
+        "column": 13,
+        "endLine": 9,
+        "endColumn": 20
+      },
+      "targetRef": {
+        "text": "massReq",
+        "segments": [
+          "massReq"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Satisfy:Reqs::@SatisfyRequirementUsage[1]:v1->massReq",
+      "type": "Satisfy",
+      "source": "Reqs::v1",
+      "target": "Reqs::massReq",
+      "owner": "Reqs::@SatisfyRequirementUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 9,
+        "column": 5,
+        "endLine": 9,
+        "endColumn": 27
+      },
+      "sourceRef": {
+        "text": "v1",
+        "segments": [
+          "v1"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "massReq",
+        "segments": [
+          "massReq"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "negated": false,
+        "asserted": false
+      }
+    },
+    {
+      "id": "ReferenceSubsetting:Reqs::MassTest::@ObjectiveRequirementUsage[1]::@RequirementVerificationUsage[1]->massReq",
+      "type": "ReferenceSubsetting",
+      "source": "Reqs::MassTest::@ObjectiveRequirementUsage[1]::@RequirementVerificationUsage[1]",
+      "target": "Reqs::massReq",
+      "owner": "Reqs::MassTest::@ObjectiveRequirementUsage[1]::@RequirementVerificationUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 11,
+        "column": 28,
+        "endLine": 11,
+        "endColumn": 35
+      },
+      "targetRef": {
+        "text": "massReq",
+        "segments": [
+          "massReq"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Verify:Reqs::MassTest::@ObjectiveRequirementUsage[1]::@RequirementVerificationUsage[1]:Reqs::MassTest->massReq",
+      "type": "Verify",
+      "source": "Reqs::MassTest",
+      "target": "Reqs::massReq",
+      "owner": "Reqs::MassTest::@ObjectiveRequirementUsage[1]::@RequirementVerificationUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 11,
+        "column": 28,
+        "endLine": 11,
+        "endColumn": 36
+      },
+      "targetRef": {
+        "text": "massReq",
+        "segments": [
+          "massReq"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "verifierIsVerificationCase": true
+      }
+    },
+    {
+      "id": "Dependency:Reqs::@Dependency[1]:v1->massReq",
+      "type": "Dependency",
+      "source": "Reqs::v1",
+      "target": "Reqs::massReq",
+      "owner": "Reqs::@Dependency[1]",
+      "status": "resolved",
+      "location": {
+        "file": "e_requirements.sysml",
+        "line": 13,
+        "column": 5,
+        "endLine": 13,
+        "endColumn": 35
+      },
+      "sourceRef": {
+        "text": "v1",
+        "segments": [
+          "v1"
+        ]
+      },
+      "sourceStatus": "resolved",
+      "targetRef": {
+        "text": "massReq",
+        "segments": [
+          "massReq"
+        ]
+      },
+      "targetStatus": "resolved"
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "MISSING_IMPORT",
+      "stage": "resolution",
+      "message": "FeatureTyping: 'Real' is not visible here: no owned, inherited or imported member has this name. It is declared as ScalarValues::Real (standard library: sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml); the enclosing package needs an import such as 'private import ScalarValues::Real;'",
+      "file": "a_library.sysml",
+      "line": 5,
+      "column": 27,
+      "elementId": "Lib::Engine::power",
+      "relationshipId": "FeatureTyping:Lib::Engine::power->Real"
+    },
+    {
+      "severity": "error",
+      "code": "UNRESOLVED_REFERENCE",
+      "stage": "resolution",
+      "message": "FeatureTyping: Cannot resolve 'DoesNotExist' in this scope or any enclosing/imported namespace",
+      "file": "b_system.sysml",
+      "line": 18,
+      "column": 18,
+      "elementId": "Sys::Broken::x",
+      "relationshipId": "FeatureTyping:Sys::Broken::x->DoesNotExist"
+    },
+    {
+      "severity": "error",
+      "code": "UNRESOLVED_REFERENCE",
+      "stage": "resolution",
+      "message": "FeatureTyping: 'Nope' is not a member of Lib",
+      "file": "b_system.sysml",
+      "line": 19,
+      "column": 18,
+      "elementId": "Sys::Broken::y",
+      "relationshipId": "FeatureTyping:Sys::Broken::y->Lib::Nope"
+    },
+    {
+      "severity": "error",
+      "code": "UNRESOLVED_REFERENCE",
+      "stage": "resolution",
+      "message": "Connection: source: Cannot resolve 'engine' in this scope or any enclosing/imported namespace; target: 'whatever' in feature chain 'y.whatever' is not a feature of Sys::Broken::y (it has no resolved type)",
+      "file": "b_system.sysml",
+      "line": 20,
+      "column": 9,
+      "elementId": "Sys::Broken::@ConnectionUsage[1]",
+      "relationshipId": "Connection:Sys::Broken::@ConnectionUsage[1]:engine.fuelIn->y.whatever"
+    },
+    {
+      "severity": "error",
+      "code": "AMBIGUOUS_REFERENCE",
+      "stage": "resolution",
+      "message": "FeatureTyping: 'Dup' is ambiguous: P1::Dup, P2::Dup",
+      "file": "c_ambiguous.sysml",
+      "line": 6,
+      "column": 14,
+      "elementId": "User::d",
+      "relationshipId": "FeatureTyping:User::d->Dup"
+    },
+    {
+      "severity": "error",
+      "code": "UNRESOLVED_REFERENCE",
+      "stage": "resolution",
+      "message": "InitialSuccession: Cannot resolve 'start' in this scope or any enclosing/imported namespace",
+      "file": "d_behavior.sysml",
+      "line": 3,
+      "column": 9,
+      "elementId": "Beh::Fly",
+      "relationshipId": "InitialSuccession:Beh::Fly->start"
+    },
+    {
+      "severity": "error",
+      "code": "UNRESOLVED_REFERENCE",
+      "stage": "resolution",
+      "message": "Succession: source: Cannot resolve 'start' in this scope or any enclosing/imported namespace",
+      "file": "d_behavior.sysml",
+      "line": 4,
+      "column": 9,
+      "elementId": "Beh::Fly",
+      "relationshipId": "Succession:Beh::Fly:start->Beh::Fly::takeoff"
+    }
+  ],
+  "summary": {
+    "filesDiscovered": 5,
+    "filesParsed": 5,
+    "filesParsedWithoutErrors": 5,
+    "filesWithSyntaxErrors": 0,
+    "elements": 56,
+    "elementsByKind": {
+      "ActionDefinition": 1,
+      "ActionUsage": 3,
+      "Alias": 1,
+      "AttributeUsage": 1,
+      "ConnectionUsage": 2,
+      "Dependency": 1,
+      "FlowConnectionUsage": 1,
+      "InterfaceUsage": 1,
+      "ItemDefinition": 3,
+      "ItemUsage": 1,
+      "ObjectiveRequirementUsage": 1,
+      "Package": 7,
+      "PartDefinition": 7,
+      "PartUsage": 11,
+      "PortDefinition": 1,
+      "PortUsage": 2,
+      "RequirementDefinition": 1,
+      "RequirementUsage": 1,
+      "RequirementVerificationUsage": 1,
+      "SatisfyRequirementUsage": 1,
+      "StateDefinition": 1,
+      "StateUsage": 2,
+      "SubjectUsage": 1,
+      "SuccessionAsUsage": 1,
+      "TransitionUsage": 2,
+      "VerificationCaseDefinition": 1
+    },
+    "relationships": 39,
+    "relationshipsByType": {
+      "Alias": 1,
+      "Connection": 2,
+      "Dependency": 1,
+      "EntryTransition": 1,
+      "FeatureTyping": 16,
+      "Flow": 1,
+      "Import": 4,
+      "InitialSuccession": 1,
+      "Interface": 1,
+      "PayloadTyping": 1,
+      "Redefinition": 1,
+      "ReferenceSubsetting": 2,
+      "Satisfy": 1,
+      "Succession": 3,
+      "Transition": 2,
+      "Verify": 1
+    },
+    "relationshipsResolved": 32,
+    "relationshipsUnresolved": 7,
+    "relationshipsToLibrary": 0,
+    "relationshipsByStatus": {
+      "ambiguous": 1,
+      "missing-import": 1,
+      "resolved": 32,
+      "unresolved": 5
+    },
+    "parseErrors": 0,
+    "semanticErrors": 7,
+    "semanticWarnings": 0,
+    "unsupportedConstructs": 0,
+    "diagnosticsByCode": {
+      "AMBIGUOUS_REFERENCE": 1,
+      "MISSING_IMPORT": 1,
+      "UNRESOLVED_REFERENCE": 5
+    },
+    "systemRoots": [
+      "Sys::car",
+      "User::d",
+      "User::q",
+      "Reqs::v1"
+    ],
+    "library": {
+      "status": "loaded",
+      "release": "2024-04",
+      "files": 93,
+      "elements": 10741,
+      "referencedElements": 9
+    }
+  },
+  "libraries": [
+    {
+      "name": "SysML v2 standard library",
+      "release": "2024-04",
+      "repository": "https://github.com/Systems-Modeling/SysML-v2-Release",
+      "commit": "09d2a8f1747ef5d6f5716d184b79544d19190cdf",
+      "pathSource": "config",
+      "pathPrefix": "sysml.library/",
+      "verifiedFiles": 93,
+      "status": "loaded",
+      "files": 93,
+      "parseErrors": 0,
+      "elements": 10741,
+      "relationships": 13413,
+      "packages": [
+        "Actions",
+        "Allocations",
+        "AnalysisCases",
+        "AnalysisTooling",
+        "Attributes",
+        "Base",
+        "BaseFunctions",
+        "BooleanFunctions",
+        "Calculations",
+        "Cases",
+        "CausationConnections",
+        "CauseAndEffect",
+        "Clocks",
+        "CollectionFunctions",
+        "Collections",
+        "ComplexFunctions",
+        "Connections",
+        "Constraints",
+        "ControlFunctions",
+        "ControlPerformances",
+        "DataFunctions",
+        "DerivationConnections",
+        "FeatureReferencingPerformances",
+        "ISQ",
+        "ISQAcoustics",
+        "ISQAtomicNuclear",
+        "ISQBase",
+        "ISQCharacteristicNumbers",
+        "ISQChemistryMolecular",
+        "ISQCondensedMatter",
+        "ISQElectromagnetism",
+        "ISQInformation",
+        "ISQLight",
+        "ISQMechanics",
+        "ISQSpaceTime",
+        "ISQThermodynamics",
+        "ImageMetadata",
+        "IntegerFunctions",
+        "Interfaces",
+        "Items",
+        "KerML",
+        "Links",
+        "MeasurementRefCalculations",
+        "MeasurementReferences",
+        "Metadata",
+        "Metaobjects",
+        "ModelingMetadata",
+        "NaturalFunctions",
+        "NumericalFunctions",
+        "Objects",
+        "Observation",
+        "OccurrenceFunctions",
+        "Occurrences",
+        "ParametersOfInterestMetadata",
+        "Parts",
+        "Performances",
+        "Ports",
+        "Quantities",
+        "QuantityCalculations",
+        "RationalFunctions",
+        "RealFunctions",
+        "RequirementDerivation",
+        "Requirements",
+        "RiskMetadata",
+        "SI",
+        "SIPrefixes",
+        "SampledFunctions",
+        "ScalarFunctions",
+        "ScalarValues",
+        "SequenceFunctions",
+        "ShapeItems",
+        "SpatialFrames",
+        "SpatialItems",
+        "StandardViewDefinitions",
+        "StatePerformances",
+        "StateSpaceRepresentation",
+        "States",
+        "StringFunctions",
+        "SysML",
+        "TensorCalculations",
+        "Time",
+        "TradeStudies",
+        "Transfers",
+        "TransitionPerformances",
+        "TrigFunctions",
+        "Triggers",
+        "USCustomaryUnits",
+        "UseCases",
+        "VectorCalculations",
+        "VectorFunctions",
+        "VectorValues",
+        "VerificationCases",
+        "Views"
+      ],
+      "cacheHits": 93,
+      "extractionNotes": {
+        "duplicateNames": 1,
+        "explanation": "Same-named parameters of separate expression bodies are attached to one enclosing element by this extractor; IDs are disambiguated with '#n'."
+      }
+    }
+  ],
+  "libraryElements": [
+    {
+      "id": "Base",
+      "name": "Base",
+      "qualifiedName": "Base",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Base.kerml",
+        "line": 1,
+        "column": 1,
+        "endLine": 95,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines the classifiers and features that provide the bases for the typing\nof all elements in the language."
+      ]
+    },
+    {
+      "id": "Base::Anything",
+      "name": "Anything",
+      "qualifiedName": "Base::Anything",
+      "kind": "Classifier",
+      "category": "definition",
+      "keyword": "classifier",
+      "owner": "Base",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Base.kerml",
+        "line": 8,
+        "column": 2,
+        "endLine": 22,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Anything is the top level generalized type in the language."
+      ]
+    },
+    {
+      "id": "Base::DataValue",
+      "name": "DataValue",
+      "qualifiedName": "Base::DataValue",
+      "kind": "DataType",
+      "category": "definition",
+      "keyword": "datatype",
+      "owner": "Base",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Base.kerml",
+        "line": 24,
+        "column": 2,
+        "endLine": 32,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Value is the most general classifier of entities that are values that do not change\nover time."
+      ],
+      "generals": [
+        "Base::Anything"
+      ]
+    },
+    {
+      "id": "ScalarValues",
+      "name": "ScalarValues",
+      "qualifiedName": "ScalarValues",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+        "line": 1,
+        "column": 1,
+        "endLine": 23,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package contains a basic set of primitive scalar (non-collection) data types.\nThese include Boolean and String types and a hierarchy of concrete Number types, from\nthe most general type of Complex numbers to the most specific type of Positive integers.</p>"
+      ]
+    },
+    {
+      "id": "ScalarValues::Complex",
+      "name": "Complex",
+      "qualifiedName": "ScalarValues::Complex",
+      "kind": "DataType",
+      "category": "definition",
+      "keyword": "datatype",
+      "owner": "ScalarValues",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+        "line": 17,
+        "column": 2,
+        "endLine": 17,
+        "endColumn": 38
+      },
+      "generals": [
+        "ScalarValues::Number"
+      ]
+    },
+    {
+      "id": "ScalarValues::Number",
+      "name": "Number",
+      "qualifiedName": "ScalarValues::Number",
+      "kind": "DataType",
+      "category": "definition",
+      "keyword": "datatype",
+      "owner": "ScalarValues",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+        "line": 16,
+        "column": 5,
+        "endLine": 16,
+        "endColumn": 57
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "generals": [
+        "ScalarValues::NumericalValue"
+      ]
+    },
+    {
+      "id": "ScalarValues::NumericalValue",
+      "name": "NumericalValue",
+      "qualifiedName": "ScalarValues::NumericalValue",
+      "kind": "DataType",
+      "category": "definition",
+      "keyword": "datatype",
+      "owner": "ScalarValues",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+        "line": 14,
+        "column": 2,
+        "endLine": 14,
+        "endColumn": 59
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "generals": [
+        "ScalarValues::ScalarValue"
+      ]
+    },
+    {
+      "id": "ScalarValues::Real",
+      "name": "Real",
+      "qualifiedName": "ScalarValues::Real",
+      "kind": "DataType",
+      "category": "definition",
+      "keyword": "datatype",
+      "owner": "ScalarValues",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+        "line": 18,
+        "column": 2,
+        "endLine": 18,
+        "endColumn": 36
+      },
+      "generals": [
+        "ScalarValues::Complex"
+      ]
+    },
+    {
+      "id": "ScalarValues::ScalarValue",
+      "name": "ScalarValue",
+      "qualifiedName": "ScalarValues::ScalarValue",
+      "kind": "DataType",
+      "category": "definition",
+      "keyword": "datatype",
+      "owner": "ScalarValues",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml",
+        "line": 11,
+        "column": 2,
+        "endLine": 11,
+        "endColumn": 54
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "generals": [
+        "Base::DataValue"
+      ]
+    }
+  ]
+}

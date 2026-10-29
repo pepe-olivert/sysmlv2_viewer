@@ -1,0 +1,14 @@
+# Build context of the images (compose.yaml). Images get a source snapshot; caches, dependencies and generated
+# outputs are rebuilt inside the images from the pinned lock files.
+.git
+**/node_modules
+**/.cache
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+**/*.tsbuildinfo
+frontend/dist
+out
+.env
+**/.env
+acceptance-output

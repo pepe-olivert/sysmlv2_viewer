@@ -1,0 +1,57 @@
+{
+  "id": "P-0001-SL_NOTE-excludes-ML_NOTE",
+  "title": "A single-line note must not start with '//*' (that is a multi-line note)",
+  "rule": "RULE_SL_NOTE",
+  "grammars": [
+    "SysMLv2",
+    "KerMLv2"
+  ],
+  "sourceReleases": [
+    "2024-04.1",
+    "2026-08"
+  ],
+  "expect": "'//' (~('\\n' | '\\r') ~('\\n' | '\\r')*)? ('\\r'? '\\n')? -> channel(HIDDEN)",
+  "replacement": "'//' (~('*' | '\\n' | '\\r') ~('\\n' | '\\r')*)? ('\\r'? '\\n')? -> channel(HIDDEN)",
+  "reason": "Xtext's ANTLR 3 lexer predicts the token type from a prefix: on '//*' both ML_NOTE and SL_NOTE are viable and ANTLR 3 resolves the conflict in favour of the earlier rule, ML_NOTE ('//*' ... '*/'), as the KerML specification intends (8.2.2.3, notes). ANTLR 4 lexers instead take the longest match, so for '//* a */ part p;' on one line the unpatched SL_NOTE (which matches to the end of the line) would win and silently hide 'part p;'. The patch makes SL_NOTE unable to start with '//*', so ML_NOTE is the only candidate for that prefix, reproducing the ANTLR 3 decision. The historical third-party grammar contains an equivalent hand edit ('//' ~'*' ...); unlike that edit, this form also accepts a bare '//' at end of file.",
+  "expectedEffect": "Only inputs containing '//*' are affected. '//' followed by end of line or end of file, and '//' followed by any character other than '*', lex exactly as without the patch.",
+  "compatibilityImpact": "Restores Pilot-equivalent lexing of '//*' notes. No rule names, tree shapes or other tokens change.",
+  "tests": [
+    "parser/generator/tests/test_generator.py::test_patch_sl_note_does_not_swallow_ml_note",
+    "parser/generator/tests/test_generator.py::test_patch_rejects_changed_upstream_rule"
+  ],
+  "reviews": [
+    {
+      "release": "2024-04.1",
+      "date": "2026-10-22",
+      "result": "applies; matches the hand edit of the historical third-party grammar, which is otherwise structurally identical to the generated grammar"
+    },
+    {
+      "release": "2026-08",
+      "date": "2026-10-22",
+      "result": "applies; the terminal section of KerMLExpressions.xtext and the RULE_* lexer rules of InternalSysML.g/InternalKerML.g are textually identical to 2024-04.1, and hidden(WS, ML_NOTE, SL_NOTE) is unchanged"
+    }
+  ],
+  "evidence": [
+    {
+      "input": "//* a */ part def W;  (one line)",
+      "pilot_0_41_1": "VALID; W declared and resolvable (parser/generator/tests/data/ml_note_one_line.sysml)",
+      "unpatched": "the whole line is one SL_NOTE: 'part def W;' silently disappears",
+      "patched": "ML_NOTE, then part def W;",
+      "historical": "ML_NOTE, then part def W;"
+    },
+    {
+      "input": "//*x <newline> part def W;  (unterminated note)",
+      "pilot_0_41_1": "INVALID: Syntax, mismatched character '<EOF>' expecting '*'",
+      "unpatched": "ACCEPT (the line is an SL_NOTE)",
+      "patched": "REJECT (syntax errors)",
+      "historical": "REJECT (syntax errors)"
+    },
+    {
+      "input": "// at end of file",
+      "pilot_0_41_1": "VALID (parser/generator/tests/data/sl_note_at_eof.sysml)",
+      "unpatched": "SL_NOTE",
+      "patched": "SL_NOTE",
+      "historical": "REJECT: the hand edit '//' ~'*' needs one more character (known historical defect)"
+    }
+  ]
+}

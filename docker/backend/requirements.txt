@@ -1,0 +1,16 @@
+# Python environment of the backend image (viewer backend, ANTLR parser, Pilot validation, tests).
+# Complete pinned set (direct + transitive), resolved on python:3.12.14-slim-bookworm, binary wheels only.
+# antlr4-python3-runtime must match the ANTLR version that generated the parser (toolchain/release.json).
+antlr4-python3-runtime==4.13.2
+attrs==26.1.0
+iniconfig==2.3.1
+jsonschema==4.23.0
+jsonschema-specifications==2025.9.1
+packaging==26.3
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==8.4.2
+referencing==0.37.0
+rpds-py==2026.9.1
+typing_extensions==4.16.0
+zstandard==0.23.0

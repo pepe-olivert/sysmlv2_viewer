@@ -1,0 +1,84 @@
+# SysML v2 Viewer — Docker Compose deployment
+#
+#   docker compose build && docker compose up -d      viewer at http://localhost:3000 (SYSML_VIEWER_PORT)
+#   docker compose down                               stop
+#
+# Tests (see README.md):
+#   docker compose run --rm backend python -m pytest -p no:cacheprovider -q ../backend/tests ../validation/tests ../parser/generator/tests
+#   docker compose --profile test run --rm frontend-tests
+#
+# The SysML v2 toolchain (Pilot, ANTLR parser, standard library) is installed at build time from the pinned definition
+# in toolchain/release.json. At runtime the backend has no outbound network: it is attached only to an internal network.
+
+name: sysmlv2-viewer
+
+services:
+  backend:
+    image: sysmlv2-viewer/backend:0.1.0
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    read_only: true
+    tmpfs:
+      - /tmp
+      # writable parse cache of the standard library (the image carries a prebuilt read-only index)
+      - /opt/sysml-viewer/src/.cache:uid=1000,gid=1000
+    volumes:
+      # the model: every .sysml file below ./sysml (or SYSML_MODEL_PATH) is loaded as one project; edits are picked
+      # up on reload, nothing is written
+      - ${SYSML_MODEL_PATH:-./sysml}:/opt/sysml-viewer/src/sysml:ro
+    networks:
+      - internal
+    expose:
+      - "8765"
+    healthcheck:
+      # deep check: the model is built with the pinned parser, the library matches its manifest, parser and library
+      # belong to the pinned toolchain release and the Pilot is installed as pinned (503 otherwise)
+      test: ["CMD", "python", "-c", "import urllib.request,json,sys; r=json.load(urllib.request.urlopen('http://127.0.0.1:8765/api/health?deep=1', timeout=60)); sys.exit(0 if r['ok'] and r['library']['status'] == 'loaded' else 1)"]
+      interval: 30s
+      timeout: 90s
+      start_period: 120s
+      start_interval: 3s
+      retries: 3
+    restart: unless-stopped
+
+  web:
+    image: sysmlv2-viewer/web:0.1.0
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+      target: web
+    read_only: true
+    tmpfs:
+      - /tmp
+    ports:
+      - "${SYSML_VIEWER_BIND:-127.0.0.1}:${SYSML_VIEWER_PORT:-3000}:8080"
+    networks:
+      - default
+      - internal
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      # static assets and the proxied API through the same origin the browser uses
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8080/ && wget -qO- http://127.0.0.1:8080/api/health | grep -q '\"ok\": true'"]
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      start_interval: 2s
+      retries: 3
+    restart: unless-stopped
+
+  frontend-tests:
+    image: sysmlv2-viewer/web-test:0.1.0
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+      target: test
+    network_mode: none
+    profiles: ["test"]
+
+networks:
+  # backend <-> web only; internal: no route to the host network or the internet
+  internal:
+    internal: true

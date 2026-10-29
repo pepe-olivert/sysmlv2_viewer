@@ -1,0 +1,5 @@
+# Runtime: must match the ANTLR version that generated the validator's parser (4.13.2)
+antlr4-python3-runtime==4.13.2
+# Tests only
+pytest>=7
+jsonschema>=4

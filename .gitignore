@@ -1,0 +1,19 @@
+# dependencies and build outputs
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# local toolchain installation (python toolchain/install.py), parse caches
+.cache/
+# generated intermediate representation (python -m sysml_ir extract --out ...)
+out/
+# outputs of scripts/acceptance.sh
+acceptance-output/
+.env
+
+
+problems/

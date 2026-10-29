@@ -1,0 +1,37 @@
+{
+  "name": "sysmlv2-viewer-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fixtures": "cd ../backend && python -m sysml_ir extract --model-dir ../examples/weather-station --out ../frontend/tests/fixtures/example-ir.json && python -m sysml_ir extract --model-dir tests/fixtures/multi --out ../frontend/tests/fixtures/multi-ir.json"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.3.0",
+    "elkjs": "^0.9.3",
+    "html-to-image": "1.11.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.0.1",
+    "@types/node": "^22.20.5",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "jsdom": "^25.0.1",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.4"
+  }
+}

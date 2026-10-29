@@ -1,0 +1,16 @@
+{
+  "modelName": "SysML v2 model (sysml/)",
+  "modelDir": "sysml",
+  "includeSuffixes": [
+    ".sysml"
+  ],
+  "validatorPath": null,
+  "toolchain": "toolchain/release.json",
+  "standardLibrary": {
+    "path": ".cache/toolchain/stdlib/sysml.library",
+    "include": [
+      "**/*.kerml",
+      "**/*.sysml"
+    ]
+  }
+}

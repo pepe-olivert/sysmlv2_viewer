@@ -1,0 +1,742 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sysmlv2-viewer:ir.schema.json",
+  "title": "SysML v2 Viewer Intermediate Representation",
+  "description": "Normalized, deterministic representation of a SysML v2 model extracted with the generated ANTLR parser (backend/sysml_ir).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generator",
+    "model",
+    "files",
+    "elements",
+    "relationships",
+    "diagnostics",
+    "summary",
+    "libraries",
+    "libraryElements"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0"
+    },
+    "generator": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "parser"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "parser": {
+          "type": "object",
+          "required": [
+            "name",
+            "grammar",
+            "entryRule"
+          ]
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "name",
+        "rootDirectory"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "rootDirectory": {
+          "type": "string"
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "status"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relative to the model directory, '/' separated"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "parsed",
+              "parsed-with-errors",
+              "unreadable"
+            ]
+          },
+          "syntaxErrors": {
+            "type": "integer"
+          },
+          "rootElements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "filesDiscovered",
+        "filesParsed",
+        "elements",
+        "relationships",
+        "relationshipsResolved",
+        "relationshipsUnresolved",
+        "parseErrors",
+        "semanticErrors",
+        "unsupportedConstructs",
+        "systemRoots"
+      ]
+    },
+    "requirementCatalog": {
+      "type": "object",
+      "required": [
+        "label",
+        "path",
+        "entries"
+      ],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "externalId",
+              "status"
+            ],
+            "properties": {
+              "externalId": {},
+              "elementName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "elementId": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "linked",
+                  "unmatched",
+                  "ambiguous"
+                ]
+              },
+              "fields": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "libraries": {
+      "type": "array",
+      "description": "External libraries loaded for name resolution (currently the SysML v2 standard library).",
+      "items": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "repository": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "commit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "loaded",
+              "loaded-unverified",
+              "loaded-modified",
+              "missing",
+              "disabled"
+            ]
+          },
+          "files": {
+            "type": "integer"
+          },
+          "verifiedFiles": {
+            "type": "integer"
+          },
+          "parseErrors": {
+            "type": "integer"
+          },
+          "elements": {
+            "type": "integer"
+          },
+          "relationships": {
+            "type": "integer"
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pathPrefix": {
+            "type": "string"
+          },
+          "pathSource": {
+            "type": "string"
+          },
+          "cacheHits": {
+            "type": "integer"
+          },
+          "extractionNotes": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "libraryElements": {
+      "type": "array",
+      "description": "Library elements referenced by the model (targets, paths, candidates), with their owners and general types. Not part of 'elements'.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "qualifiedName",
+          "kind",
+          "category",
+          "owner",
+          "origin",
+          "location"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "qualifiedName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "keyword": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "origin": {
+            "const": "library"
+          },
+          "location": {
+            "$ref": "#/$defs/location"
+          },
+          "generals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "documentation": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "modifiers": {
+            "type": "object"
+          },
+          "shortName": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "location": {
+      "type": "object",
+      "required": [
+        "file",
+        "line",
+        "column",
+        "endLine",
+        "endColumn"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endColumn": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "resolved",
+        "library",
+        "partial",
+        "missing-import",
+        "unresolved",
+        "ambiguous"
+      ],
+      "description": "'missing-import': the name is declared as a public package member (model or library) but is not visible; never resolved implicitly. 'library': legacy (1.0.x), no longer produced."
+    },
+    "ref": {
+      "type": "object",
+      "required": [
+        "text",
+        "segments"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conjugated": {
+          "type": "boolean"
+        },
+        "global": {
+          "type": "boolean",
+          "description": "2026-08 '$::' global qualification"
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "qualifiedName",
+        "kind",
+        "category",
+        "owner",
+        "ownedElements",
+        "location",
+        "owningPackage",
+        "relationships",
+        "resolution"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Deterministic: the qualified name, or owner id + '::@Kind[n]' for anonymous elements"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shortName": {
+          "type": "string"
+        },
+        "qualifiedName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "description": "SysML v2 metaclass-like kind, e.g. PartDefinition, PartUsage"
+        },
+        "category": {
+          "enum": [
+            "package",
+            "definition",
+            "usage",
+            "relationship"
+          ]
+        },
+        "keyword": {
+          "type": "string"
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ownedElements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "owningPackage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "modifiers": {
+          "type": "object"
+        },
+        "multiplicity": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "lower": {
+              "type": "string"
+            },
+            "upper": {
+              "type": "string"
+            }
+          }
+        },
+        "value": {
+          "type": "object",
+          "required": [
+            "operator",
+            "expression"
+          ],
+          "properties": {
+            "operator": {
+              "type": "string"
+            },
+            "expression": {
+              "type": "string"
+            },
+            "isDefault": {
+              "type": "boolean"
+            },
+            "isInitial": {
+              "type": "boolean"
+            },
+            "literal": {
+              "type": "object",
+              "required": [
+                "type",
+                "value"
+              ]
+            }
+          }
+        },
+        "documentation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "comments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "details": {
+          "type": "object"
+        },
+        "inErrorRegion": {
+          "type": "boolean"
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "resolved",
+            "library",
+            "partial",
+            "missing-import",
+            "unresolved",
+            "ambiguous",
+            "n/a"
+          ]
+        },
+        "derived": {
+          "type": "object",
+          "description": "Computed by the resolver from explicit relationships (not written in the source).",
+          "properties": {
+            "typedBy": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "effectiveTypes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "generals": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "effectiveFeatures": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "inheritedFrom": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "source",
+        "target",
+        "owner",
+        "status",
+        "location"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "Import",
+            "Alias",
+            "Subclassification",
+            "FeatureTyping",
+            "Subsetting",
+            "ReferenceSubsetting",
+            "Redefinition",
+            "CrossSubsetting",
+            "Connection",
+            "Interface",
+            "Flow",
+            "SuccessionFlow",
+            "Message",
+            "Binding",
+            "Allocation",
+            "ConnectorEnd",
+            "Succession",
+            "InitialSuccession",
+            "Transition",
+            "EntryTransition",
+            "PayloadTyping",
+            "Satisfy",
+            "Verify",
+            "Dependency",
+            "Annotation"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "sourceStatus": {
+          "$ref": "#/$defs/status"
+        },
+        "targetStatus": {
+          "$ref": "#/$defs/status"
+        },
+        "sourceRef": {
+          "$ref": "#/$defs/ref"
+        },
+        "targetRef": {
+          "$ref": "#/$defs/ref"
+        },
+        "sourcePath": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "targetPath": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "message": {
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "attributes": {
+          "type": "object"
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "required": [
+        "severity",
+        "code",
+        "stage",
+        "message"
+      ],
+      "properties": {
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "discovery",
+            "parse",
+            "extraction",
+            "resolution",
+            "catalog",
+            "library"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer"
+        },
+        "column": {
+          "type": "integer"
+        },
+        "elementId": {
+          "type": "string"
+        },
+        "relationshipId": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
