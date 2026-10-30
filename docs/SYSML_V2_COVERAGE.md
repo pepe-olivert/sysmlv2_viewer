@@ -51,6 +51,11 @@ element can be found in the explorer and inspected.
 | `OE:` | Official example project of release 2026-08 (`sysml/src/<path>`) |
 | `S1:` | Evidence from stabilization S1 (`problems/stabilization-s1/`). The *Pilot oracle* compares every typing, specialization, subsetting, redefinition, import, alias and connector or succession end that the viewer resolves with the element the Pilot links it to, in all 83 official projects |
 
+`be:`, `fe:` and `val:` evidence is part of this repository. `OE:` refers to the pinned official dataset (§6).
+`S1:` evidence, the S1 harness and the CSV reports named below (`problems/…`) were produced during development and
+are **not** included in the published repository. The `S1:` statements therefore record the results of that work and
+cannot be re-checked from this repository alone. The parts that can be repeated with the pinned dataset are described in §6.
+
 ## 2. Coverage matrix
 
 ### Packages, namespaces and imports
@@ -236,4 +241,16 @@ problems/stabilization-s1/harness/README.md
 ```
 
 The harness runs the viewer's own images and CLIs. It runs no other tool except the pinned Pilot, which it also uses
-as the oracle. See `problems/stabilization-s1/regression_results.md` for the exact commands and results.
+as the oracle. See `problems/stabilization-s1/regression_results.md` for the exact commands and results. The harness
+and reports are not part of the published repository.
+
+The per-project results can be repeated with the published images and CLIs alone, one project at a time (a project's
+dependency files from other directories must be added to the model directory):
+
+```bash
+docker run --rm --network none --tmpfs /opt/sysml-viewer/src/.cache:uid=1000,gid=1000 \
+  -v "$PWD/release-2026-08/sysml/src:/data:ro" sysmlv2-viewer/backend:0.1.0 sh -c '
+    cd .. && python validation/validate.py pilot "/data/training/08. Items"/*.sysml           # Pilot result
+    cd backend && python -m sysml_ir extract --model-dir "/data/training/08. Items" --out /tmp/ir.json  # ANTLR + extraction
+    python -c "import json; print(json.load(open(\"/tmp/ir.json\"))[\"summary\"])"'
+```
