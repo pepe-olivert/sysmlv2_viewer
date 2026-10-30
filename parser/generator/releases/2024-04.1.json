@@ -66,7 +66,7 @@
     "pythonRuntime": "antlr4-python3-runtime==4.13.2"
   },
   "expectedArtifacts": {
-    "sysml_parser/KerMLv2/KerMLv2.g4": "648b6f0d21e3f45f5bed83d87fe903b776adb9b2ad3835a55f82ab3d646db07e",
+    "sysml_parser/KerMLv2/KerMLv2.g4": "f55b774ca92e50fb3297e9b829f68c3893b62342560b2f70fec6366419947a30",
     "sysml_parser/KerMLv2/KerMLv2.interp": "517ec34fc68d1e8479fdfee5a18d26f28a70347a1dc9426b8a60f6daf9d29351",
     "sysml_parser/KerMLv2/KerMLv2.tokens": "2f0f6981dc18a2c40438415ab082567377355121cb4b2253884cc26d530574c8",
     "sysml_parser/KerMLv2/KerMLv2Lexer.interp": "2cc087d9bacd3c772351be675ff1419b486acf64f009e1f9d63e34700c0a8263",
@@ -75,7 +75,7 @@
     "sysml_parser/KerMLv2/KerMLv2Listener.py": "45f7b02f8622879ed544c24c2bbc42a438839e2e91b60be8920a6a250e514a4f",
     "sysml_parser/KerMLv2/KerMLv2Parser.py": "34498c0702f28ca6448667a49e9160dd22ece1e516ed9de73ebe38aec9a88a00",
     "sysml_parser/KerMLv2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "sysml_parser/SysMLv2/SysMLv2.g4": "f85f13039f052a5e68d4aa8aae1ba6f9b576eda2674ef49fab8a234260b5dc2c",
+    "sysml_parser/SysMLv2/SysMLv2.g4": "dae7a3cf4e2ef8fcff2a80cae20391b921fbf6077ae58e3a54bd4b1a32e6c46c",
     "sysml_parser/SysMLv2/SysMLv2.interp": "c7bb34340a397da29ba697896d819843f95327b4b61bbba7f5dffac89dec327d",
     "sysml_parser/SysMLv2/SysMLv2.tokens": "23aa2e5cc42eb2e250452df041225bf55e4ea59d0e34022001d4afe97037ee47",
     "sysml_parser/SysMLv2/SysMLv2Lexer.interp": "58d191ee303962ba5ab8cf8ec8ebb01315a46dd449f98060d2f2ca40b556ad85",
@@ -86,6 +86,6 @@
     "sysml_parser/SysMLv2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "sysml_parser/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "expectedArtifactTreeSha256": "40ed80f4df8f72487162e199555a3ef3a183706ba5737834e59509dca852bf91",
-  "expectedArtifactsNote": "Pinned after review on 2026-10-22 (generator 1.0.0, ANTLR 4.13.2). Generation fails if any artifact differs; re-pin only together with the parser compatibility gate."
+  "expectedArtifactTreeSha256": "76c13c8a25bef039663e157064398dfda6a92f6970bbf6430060dc262ee98072",
+  "expectedArtifactsNote": "Pinned after review on 2026-10-22 (generator 1.0.0, ANTLR 4.13.2); re-pinned on 2026-10-30 for generator 1.0.1 (renamed package, manifest and generator identifiers; only the two .g4 header lines changed, all other artifacts byte-identical). Generation fails if any artifact differs; re-pin only together with the parser compatibility gate."
 }

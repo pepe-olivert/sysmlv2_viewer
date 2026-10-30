@@ -215,10 +215,6 @@ download is checked against a SHA-256 hash or an immutable commit.
 | Python | 3.12.14 | base image digest |
 | Node.js (build) / nginx (runtime) | 22.23.2 / 1.28.2 | base image digests; npm packages from `frontend/package-lock.json` |
 
-The generated parser keeps the identifiers its generator originally published (`generated-2026-08`,
-package `sysml_parser`), because they are part of the byte-pinned artifacts. The inspector shows that name.
-It is a name only: the viewer has no dependency on any other project.
-
 ## Project layout
 
 ```

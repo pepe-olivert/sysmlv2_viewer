@@ -46,3 +46,9 @@ First public release.
   `import all`). False unresolved references on Pilot-valid official examples went from 249 to 61.
 - A failed layout now clears the diagram and shows an explicit error instead of a stale diagram.
 - `scripts/test.sh` and `scripts/acceptance.sh` are executable in a fresh clone.
+
+### Changed
+
+- Parser generator 1.0.1: neutral identifiers for the generated parser (package `sysml_parser`, manifest
+  `parser-manifest.json`, provider `generated-2026-08`). The generated lexer, parser and listener code is
+  byte-identical; only the grammar header changed, and the pinned hashes were updated.

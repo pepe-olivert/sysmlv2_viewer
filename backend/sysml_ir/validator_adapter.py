@@ -2,7 +2,7 @@
 
 The parser is generated at build time by ``parser/generator`` from the grammar of the pinned SysML v2 Pilot
 Implementation release (``toolchain/install.py``). Its python root contains a provider manifest
-(``parser-manifest.json``, the name the generator writes) that names the generated lexer, parser and listener modules of
+(``parser-manifest.json``) that names the generated lexer, parser and listener modules of
 both dialects. This adapter imports those classes and drives them with the entry rule ``entryRuleRootNamespace`` to
 obtain the actual parse tree plus structured syntax errors.
 

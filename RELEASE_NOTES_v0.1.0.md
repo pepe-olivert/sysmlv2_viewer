@@ -69,8 +69,6 @@ the TypeScript typecheck, and 33 Docker acceptance checks. The installation was 
 - No sequence, use case, timeline or view-rendering diagrams.
 - Only `.sysml` files are loaded as model files (`.kerml` is used for the standard library only).
 - One toolchain release (2026-08).
-- The generated parser carries its historical identifier `generated-2026-08`, which is part of its byte-pinned
-  artifacts. It is a name only.
 
 ## License
 

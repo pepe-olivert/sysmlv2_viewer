@@ -14,7 +14,7 @@
     "provider": "generated",
     "name": "generated-2026-08",
     "definition": "parser/generator/releases/2026-08.json",
-    "artifactTreeSha256": "8f72f74d6320b88fdf509a5971213368dba83b0337551703d1736bff6b0965e3",
+    "artifactTreeSha256": "a89bf06be0c6a0fa14563434b4a5a27e022ba2c73ae63901e1d80712f67e2158",
     "antlrRuntime": "antlr4-python3-runtime==4.13.2"
   },
   "standardLibrary": {
