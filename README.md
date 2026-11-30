@@ -257,6 +257,7 @@ docs/                  SysML v2 language coverage
 ## License
 
 The source code of this project is licensed under the [Apache License 2.0](LICENSE).
+Copyright 2026 Jose Olivert-Iserte, KR UC3M (see [NOTICE](NOTICE)).
 
 A few files contain material derived from the SysML v2 Pilot Implementation and standard library. They remain under
 the [Eclipse Public License 2.0](LICENSES/EPL-2.0.txt) and are listed in

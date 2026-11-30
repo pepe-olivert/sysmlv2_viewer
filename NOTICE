@@ -1,0 +1,9 @@
+sysmlv2-viewer
+Copyright 2026 Jose Olivert-Iserte, KR UC3M
+
+This product is licensed under the Apache License 2.0 (see LICENSE).
+
+It includes material derived from the SysML v2 Pilot Implementation and the
+SysML v2 standard library, which remains under the Eclipse Public License 2.0
+(see LICENSES/EPL-2.0.txt). The affected files and the upstream copyright
+holders are listed in THIRD_PARTY_NOTICES.md.
