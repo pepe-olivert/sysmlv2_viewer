@@ -75,7 +75,7 @@ release, the backend health check fails and the stack does not report itself hea
 ## Quick start
 
 ```bash
-git clone <repository-url>   # placeholder: the public repository URL is not yet defined
+git clone git@github.com:pepe-olivert/sysmlv2_viewer.git
 cd sysmlv2_viewer
 docker compose build
 docker compose up -d
