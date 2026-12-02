@@ -3,6 +3,16 @@
 All notable changes to this project are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Prefix metadata on dependencies** (`#refinement dependency A to B;`). The annotation is extracted as an anonymous
+  `MetadataUsage` owned by the dependency and typed by the metadata definition (`ModelingMetadata::Refinement`),
+  instead of being recorded by name with an `UNSUPPORTED_CONSTRUCT` diagnostic. The Requirements view labels such
+  edges «refinement», and the inspector shows the metadata of an element. On a 28-file model with 369 refinements this
+  removes all 369 diagnostics; in the official examples it removes one (`Vehicle Example`).
+
 ## [0.1.1] - 2026-12-02
 
 Patch release: performance of large models and two fixes. No change to the supported language subset, the

@@ -174,6 +174,7 @@ export function Inspector({ index, selectedId, onSelect, onShowSource, onCopy }:
             {el.multiplicity && (<><dt>Multiplicity</dt><dd className="mono">{el.multiplicity.text}</dd></>)}
             {el.value && (<><dt>Value</dt><dd className="mono">{el.value.operator} {el.value.expression}{el.value.literal ? ` (${el.value.literal.type})` : ''}</dd></>)}
             {!!modifiers.length && (<><dt>Modifiers</dt><dd className="mono">{modifiers.map(([k, v]) => (v === true ? k : `${k}=${v}`)).join(', ')}</dd></>)}
+            {Array.isArray(details.metadataKeywords) && !!details.metadataKeywords.length && (<><dt>Metadata</dt><dd className="mono" data-testid="metadata-keywords">{details.metadataKeywords.map((m) => `#${String(m)}`).join(' ')}</dd></>)}
             {typeof details.payload === 'object' && details.payload && (<><dt>Payload</dt><dd className="mono">{String((details.payload as { text: string }).text)}</dd></>)}
             {['trigger', 'guard', 'effect'].filter((k) => details[k]).map((k) => (<span key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd className="mono">{String(details[k])}</dd></span>))}
           </dl>

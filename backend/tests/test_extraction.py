@@ -198,6 +198,30 @@ def test_body_expression_parameters_are_scoped_per_body(adapter, tmp_path):
     assert all(r["status"] == "resolved" for r in typing.values())
 
 
+@requires_library
+def test_prefix_metadata_on_dependency_is_extracted(adapter, tmp_path):
+    # '#refinement dependency': an anonymous MetadataUsage typed by ModelingMetadata::Refinement annotates it
+    (tmp_path / "m.sysml").write_text(
+        "package M { private import ModelingMetadata::*;\n"
+        "  requirement def R1; requirement def R2;\n"
+        "  #refinement dependency R2 to R1;\n"
+        "  dependency R1 to R2; }", encoding="utf-8")
+    ir = build_ir(load_config(model_dir=str(tmp_path)), adapter)
+    assert not [d for d in ir["diagnostics"] if d["code"] in ("PARSE_ERROR", "UNSUPPORTED_CONSTRUCT")]
+    els = index(ir)
+    dep = els["M::@Dependency[1]"]
+    assert dep["details"]["metadataKeywords"] == ["refinement"]
+    meta = els["M::@Dependency[1]::@MetadataUsage[1]"]
+    assert meta["kind"] == "MetadataUsage" and meta["keyword"] == "#" and meta["owner"] == dep["id"]
+    typing = rels(ir, "FeatureTyping", source=meta["id"])[0]
+    assert typing["status"] == "resolved" and typing["target"] == "ModelingMetadata::Refinement"
+    refined = rels(ir, "Dependency", source="M::R2", target="M::R1")[0]
+    assert refined["attributes"]["metadata"] == ["refinement"]
+    plain = rels(ir, "Dependency", source="M::R1", target="M::R2")[0]
+    assert "metadata" not in plain.get("attributes", {})
+    assert "metadataKeywords" not in els["M::@Dependency[2]"].get("details", {})
+
+
 def test_redefinition_without_declared_name_takes_redefined_name(adapter, tmp_path):
     # KerML effective name: 'attribute :>> c = 1.0;' is named 'c' and replaces the inherited 'c'
     (tmp_path / "m.sysml").write_text(

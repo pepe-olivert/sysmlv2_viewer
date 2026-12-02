@@ -80,6 +80,16 @@ export function requirementRows(index: ModelIndex): RequirementRow[] {
   });
 }
 
+/**
+ * «refinement» for '#refinement dependency ...' (the prefix metadata as written, last name segment), «dependency»
+ * for a dependency without metadata.
+ */
+export function dependencyLabel(r: IRRelationship): string {
+  const meta = r.attributes?.metadata;
+  const names = Array.isArray(meta) ? meta.map((m) => String(m).split('::').pop()!.replace(/^'|'$/g, '')) : [];
+  return `«${names.length ? names.join(', ') : 'dependency'}»`;
+}
+
 export function buildRequirements(index: ModelIndex, opts: { groupByPackage: boolean; direction?: Direction }): DiagramGraph {
   const nodes: DNode[] = [];
   const edges: DEdge[] = [];
@@ -164,7 +174,7 @@ export function buildRequirements(index: ModelIndex, opts: { groupByPackage: boo
     const negated = r.attributes?.negated ? 'not ' : '';
     edges.push({ id: r.id, source: src, target: tgt,
       kind: r.type === 'Satisfy' ? 'satisfy' : r.type === 'Verify' ? 'verify' : 'dependency',
-      label: r.type === 'Dependency' ? '«dependency»' : `«${negated}${r.type.toLowerCase()}»`, relationshipIds: [r.id] });
+      label: r.type === 'Dependency' ? dependencyLabel(r) : `«${negated}${r.type.toLowerCase()}»`, relationshipIds: [r.id] });
   }
 
   if (!reqs.length) notices.push('The model contains no requirement definitions or usages.');
