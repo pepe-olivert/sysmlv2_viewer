@@ -17,7 +17,7 @@ import {
 import { toPng, toSvg } from 'html-to-image';
 import type { DiagramGraph, EdgeKind } from '../diagrams/types';
 import { EDGE_LEGEND } from '../diagrams/types';
-import { layoutDiagram, type ElementNodeData, type RoutedEdgeData } from '../layouts/elk';
+import { isLargeDiagram, layoutDiagram, type ElementNodeData, type RoutedEdgeData } from '../layouts/elk';
 import { DiagramActionsContext } from './nodes/DiagramContext';
 import { nodeTypes } from './nodes/ElementNode';
 import { edgeTypes, MARKERS, markerShape } from './RoutedEdge';
@@ -226,6 +226,8 @@ export const DiagramCanvas = forwardRef<CanvasHandle, Props>(function DiagramCan
           minZoom={0.05}
           maxZoom={3}
           proOptions={{ hideAttribution: true }}
+          // large diagrams: mount only the nodes and edges inside the viewport
+          onlyRenderVisibleElements={isLargeDiagram({ nodes, edges })}
           fitView
         >
           <Background variant={BackgroundVariant.Dots} gap={18} size={1} color="var(--grid)" />
