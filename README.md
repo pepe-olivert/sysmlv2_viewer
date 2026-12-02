@@ -186,9 +186,9 @@ empty model, a missing Pilot installation and that the backend has no outbound n
 To run single suites:
 
 ```bash
-docker run --rm sysmlv2-viewer/backend:0.1.0 python -m pytest -p no:cacheprovider -q ../backend/tests
-docker run --rm sysmlv2-viewer/backend:0.1.0 python -m pytest -p no:cacheprovider -q ../validation/tests
-docker run --rm sysmlv2-viewer/backend:0.1.0 python -m pytest -p no:cacheprovider -q ../parser/generator/tests
+docker run --rm sysmlv2-viewer/backend:0.1.1 python -m pytest -p no:cacheprovider -q ../backend/tests
+docker run --rm sysmlv2-viewer/backend:0.1.1 python -m pytest -p no:cacheprovider -q ../validation/tests
+docker run --rm sysmlv2-viewer/backend:0.1.1 python -m pytest -p no:cacheprovider -q ../parser/generator/tests
 docker compose --profile test run --rm frontend-tests
 ```
 

@@ -14,7 +14,7 @@ name: sysmlv2-viewer
 
 services:
   backend:
-    image: sysmlv2-viewer/backend:0.1.0
+    image: sysmlv2-viewer/backend:0.1.1
     build:
       context: .
       dockerfile: docker/backend/Dockerfile
@@ -43,7 +43,7 @@ services:
     restart: unless-stopped
 
   web:
-    image: sysmlv2-viewer/web:0.1.0
+    image: sysmlv2-viewer/web:0.1.1
     build:
       context: .
       dockerfile: docker/web/Dockerfile
@@ -70,7 +70,7 @@ services:
     restart: unless-stopped
 
   frontend-tests:
-    image: sysmlv2-viewer/web-test:0.1.0
+    image: sysmlv2-viewer/web-test:0.1.1
     build:
       context: .
       dockerfile: docker/web/Dockerfile
