@@ -32,8 +32,7 @@ RELEASE_FILE = TOOLCHAIN_DIR / "release.json"
 
 HOME_ENV = "SYSML_TOOLCHAIN_HOME"            # host installation (default <repo>/.cache/toolchain)
 INSTALLED_ENV = "SYSML_TOOLCHAIN_INSTALLED"  # Docker: description of the toolchain built into the image
-# Name of the provider manifest written by the parser generator. It is part of the byte-pinned generated output
-# (parser/generator/releases/*.json), so it keeps the name the generator was published with.
+# Name of the provider manifest written by the parser generator (parser/generator/grammargen/build.py MANIFEST).
 PARSER_MANIFEST = "parser-manifest.json"
 
 

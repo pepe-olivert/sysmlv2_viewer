@@ -12,3 +12,6 @@ out
 .env
 **/.env
 acceptance-output
+
+# local, git-ignored S1 evidence and harness (never part of an image)
+problems

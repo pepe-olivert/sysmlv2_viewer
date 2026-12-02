@@ -1,49 +1,53 @@
 # SysML v2 Viewer
 
-An interactive, browser-based viewer for SysML v2 textual models, with three separate layers of validation:
-a project-owned ANTLR 4 parser, the viewer's own extraction and name-resolution diagnostics, and the official
-[SysML v2 Pilot Implementation](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation).
+A lightweight, open-source, Docker-based viewer for textual SysML v2 models, with interactive diagrams, cross-file
+resolution, source-linked diagnostics and validation against the official SysML v2 Pilot Implementation.
 
 Put your `.sysml` files in `sysml/`, start the application with Docker, and inspect the model at
 `http://localhost:3000`.
 
-> **Status:** the viewer has been tested with the bundled example, its test fixtures and the standard library of the
-> pinned release. It is not a complete SysML v2 implementation and does not claim conformance to the specification.
+> **Scope:** the viewer supports a documented subset of SysML v2, not the whole language, and does not claim
+> conformance to the specification. See [Coverage](#coverage) and [Limitations](#limitations).
 
 ## Features
 
 **Diagrams** (React Flow, automatic layout with ELK):
 
-- **Structure**: part decomposition (usages, redefinitions, inherited features, attribute values, ports; expand and
-  collapse) and part definitions with their compositions.
-- **Connections**: connections, interfaces and flows between ports inside a part or part definition, with port
-  directions.
-- **Requirements**: requirement definitions and usages, `satisfy` and `verify` relationships, and a requirements table.
+- **Structure**: part decomposition of a chosen root usage (usages, redefinitions, inherited features, attribute
+  values, ports; expand and collapse), and a *Definitions* mode with part definitions, specializations and typed
+  compositions.
+- **Connections**: connections, interfaces, bindings and flows between ports inside a part or part definition, with
+  port directions.
+- **Requirements**: requirement definitions and usages, `satisfy` and `verify` relationships, and a requirements
+  table.
 - **Behavior**: actions and states with their modeled successions and transitions.
 - **Packages**: packages, nesting, imports and the cross-package references that resolved.
 
-**Navigation**: model element explorer with name and kind filters, search, element and relationship inspector,
-navigation across files, source view of model and standard-library files at the referenced location, SVG/PNG export
+**Navigation**: a model explorer with name and kind filters, search, an element and relationship inspector,
+navigation across files, a source view of model and standard-library files at the referenced location, SVG/PNG export
 of the current diagram, and model reload.
 
 Every diagram is built from elements and relationships that the parser and extractor found in the source files.
 Nothing is inferred or added. A reference that cannot be resolved is reported as a diagnostic, not guessed.
 
-## Validation architecture
+## Validation
+
+The viewer checks a model in three separate layers. Each diagnostic is labeled with the engine that produced it.
 
 | Layer | Engine | What it checks | Where it appears |
 |---|---|---|---|
-| 1. Syntax | **ANTLR parser**: ANTLR 4 grammar generated at build time from the Pilot's own Xtext grammar (`parser/generator`) | Lexing and parsing of each file on its own | Diagnostics drawer, engine *ANTLR parser* (`PARSE_ERROR`, with file, line and column) |
-| 2. Extraction | **Viewer extraction** (`backend/sysml_ir`) | Cross-file name resolution against the model and the standard library: unresolved, ambiguous and missing-import references, constructs the viewer does not extract, standard library problems | Diagnostics drawer, engine *Viewer extraction* |
-| 3. Official | **SysML v2 Pilot Implementation** (`validation/`) | Xtext parsing, linking of all files together with the standard library, and every `@Check` constraint the Pilot release implements | Diagnostics drawer, engine *SysML v2 Pilot*, and the *Pilot* status in the toolbar |
+| 1. Syntax | **ANTLR parser**: an ANTLR 4 parser that the project's own generator (`parser/generator`) produces at build time from the Pilot's Xtext grammar of the pinned release. The generated grammar is reproduced byte for byte against pinned hashes | Lexing and parsing of each file on its own | Diagnostics drawer, engine *ANTLR parser* (`PARSE_ERROR`, with file, line and column) |
+| 2. Extraction and resolution | **Viewer extraction** (`backend/sysml_ir`) | Cross-file name resolution against the model and the standard library: unresolved, ambiguous and missing-import references, constructs the viewer does not extract, standard-library problems | Diagnostics drawer, engine *Viewer extraction* |
+| 3. Official validation | **SysML v2 Pilot Implementation** 0.62.0 (`validation/`) | Xtext parsing, linking of all files together with the standard library, and every `@Check` constraint the pinned Pilot release implements | Diagnostics drawer, engine *SysML v2 Pilot*, and the *Pilot* status in the toolbar |
 
-Each diagnostic is labeled with the engine that produced it. These results are not interchangeable:
+The three results answer different questions:
 
-- A file that the ANTLR parser accepts is only **syntactically** acceptable. Successful parsing does not mean the
-  model is semantically valid.
-- The viewer's extraction diagnostics come from the viewer's own resolver. It is not an official validator.
-- A Pilot result of `VALID` means only that the Pilot's implemented checks reported no errors. It is not a proof of
-  conformance to the SysML v2 specification.
+- A file that the ANTLR parser accepts is only **syntactically** acceptable. Parsing does not make a model
+  semantically valid.
+- The extraction diagnostics come from the viewer's own resolver. It is not an official validator.
+- A Pilot result of `VALID` means only that the checks the Pilot implements reported no errors. It is not a proof of
+  conformance to the SysML v2 specification. It also says nothing about whether the modeled system meets its
+  requirements: the viewer shows `satisfy` and `verify` relationships as modeled claims and plans, not as evidence.
 
 The Pilot runs in the background whenever the model files change, or when you click *Re-run*. A run takes a few
 seconds. While it runs, any earlier result stays on screen marked *re-running*/*outdated*. The possible results are:
@@ -61,18 +65,17 @@ release, the backend health check fails and the stack does not report itself hea
 
 ## Requirements
 
-- Docker Engine with Docker Compose v2 (Docker Desktop on Windows and macOS)
-- Network access during the first `docker compose build` only, to download base images, Python and npm packages, the
-  Pilot distribution and the grammar sources
+- Docker Engine with Docker Compose v2 (Docker Desktop on Windows and macOS). Nothing else: no local Java, Node.js,
+  Python or ANTLR installation is used.
+- Network access during the first `docker compose build`, to download the base images, Python and npm packages, the
+  Pilot distribution and the grammar sources. Every download is pinned by digest, hash or commit.
 - About 1.5 GB of disk space for the images (backend about 0.93 GB, web about 56 MB, the optional frontend test image
-  about 0.35 GB), plus the Docker build cache
+  about 0.35 GB), plus the Docker build cache.
 
-No local Java, Node.js, Python or ANTLR installation is needed.
-
-## Installation and startup
+## Quick start
 
 ```bash
-git clone <repository-url>   # placeholder: the public repository URL is not yet defined
+git clone git@github.com:pepe-olivert/sysmlv2_viewer.git
 cd sysmlv2_viewer
 docker compose build
 docker compose up -d
@@ -80,20 +83,30 @@ docker compose up -d
 
 Then open **http://localhost:3000**.
 
-The first build takes several minutes. It generates the ANTLR parser and checks that the result is byte-identical to
-the pinned artifacts, downloads and verifies the Pilot, and parses the standard library once. `docker compose up -d`
-returns when the backend is healthy, and the example model loads automatically.
+The first build takes a few minutes, depending on the network. It generates the ANTLR parser and checks that the
+result is byte-identical to the pinned artifacts. It also downloads and verifies the Pilot, and parses the standard
+library once. `docker compose up -d` returns when the backend is healthy, and the example model in `sysml/` loads
+automatically.
+
+Once built, the viewer needs no network access. The backend is attached only to an internal Docker network with no
+outbound route, and the frontend loads nothing from outside the local origin.
 
 To use another port or interface, set `SYSML_VIEWER_PORT=3100` or `SYSML_VIEWER_BIND=0.0.0.0`, either in the shell or
-in a `.env` file next to `compose.yaml`.
+in a `.env` file next to `compose.yaml`. By default the port is bound to `127.0.0.1` only.
 
-## Working with your own model
+To stop the viewer:
 
-1. Put your `.sysml` files in `sysml/`. Subdirectories are allowed. All files are loaded together as one project, so
-   packages in different files can import and reference each other. You can delete or replace the example files. No
-   configuration change is needed.
-2. Click **⟳ Reload model** in the viewer, or reload the page. Edits to files, and added or removed files, are picked
-   up without a rebuild. The Pilot validation then runs again for the changed files.
+```bash
+docker compose down
+```
+
+## Loading models
+
+1. Put your `.sysml` files in `sysml/`. Subdirectories are allowed. All files are loaded together as **one project**,
+   so packages in different files can import and reference each other. You can delete or replace the bundled example
+   (a small weather station model, also kept in `examples/weather-station/`). No configuration change is needed.
+2. Click **⟳ Reload model** in the viewer, or reload the page. Edited, added and removed files are picked up without
+   a rebuild or a restart. The Pilot validation then runs again on the changed model.
 
 The backend mounts `sysml/` read-only and never writes to it. To view a directory elsewhere, start the application
 with `SYSML_MODEL_PATH=/path/to/model docker compose up -d`.
@@ -101,33 +114,74 @@ with `SYSML_MODEL_PATH=/path/to/model docker compose up -d`.
 References to the SysML v2 standard library, for example `private import ScalarValues::Real;`, are resolved against
 the bundled library of the pinned release.
 
-## Viewing diagnostics
+## Diagnostics
 
 Click **Diagnostics** in the toolbar. The drawer contains:
 
 - a summary: files, elements, resolved and unresolved relationships, parse errors;
 - the **official validation** status: Pilot version, result, reason, a *Re-run* button and, for `TOOL_ERROR`, the
   runner output;
-- one table with the diagnostics of all three engines. Filter it by engine and by severity, and click a row to open
-  the element, the relationship or the source location.
+- one table with the diagnostics of all three engines. Each row names its engine (*ANTLR parser*, *Viewer
+  extraction*, *SysML v2 Pilot*), severity, code, location and message. Filter by engine and by severity. Click a row to
+  open the element, the relationship or the source location.
 
-The drawer opens by itself when the model has syntax errors.
+The drawer opens by itself when the model has syntax errors. Elements with unresolved references carry a status badge
+in the diagrams and the inspector.
 
-## Stopping
+How to read the results: fix `PARSE_ERROR`s first, because elements in an error region may be incomplete
+(`ELEMENT_IN_ERROR_REGION`). An extraction error that the Pilot does not report usually points to a construct the
+viewer supports only partially (see the coverage document). In that case the Pilot result is the reference for
+validity. `UNSUPPORTED_CONSTRUCT` and `UNSUPPORTED_DETAIL` (info) mark valid constructs the viewer does not extract or
+interpret.
+
+## Compatibility
+
+The viewer was tested against the 83 example projects (252 `.sysml` files) of the official SysML v2 release
+[`2026-08`](https://github.com/Systems-Modeling/SysML-v2-Release), commit
+`fb97b754f29588b8e9c7a35f370880cd15eb29e7`. Each project was loaded with its cross-directory dependencies.
+
+| Measure | Result |
+|---|---|
+| ANTLR parsing without errors | 83/83 |
+| Extraction | 83/83 |
+| Pilot `VALID` | 83/83 |
+| Frontend: all views built and laid out (automated) | 83/83 |
+| Real browser: all views rendered, source navigation | 83/83 |
+| No unresolved reference in the viewer's own resolver (strict pipeline) | 71/83 |
+| Layout crashes / silently dropped import edges | 0 / 0 |
+
+In the 12 remaining projects, the viewer's resolver still reports 61 references, all in models the Pilot accepts.
+They involve constructs the viewer supports only partially: semantic metadata, variant scoping, `expose`/`render`,
+named comments and connector ends, and names that are visible through two candidates. All 61 are documented in the
+coverage document.
+
+These results show that the official examples load and render. They are **not** a statement of conformance to the
+SysML v2 language: the examples do not exercise every construct, and passing them does not mean every construct is
+supported. The benchmark was recorded during stabilization S1 and repeated for this release with the same pinned dataset.
+
+## Coverage
+
+[`docs/SYSML_V2_COVERAGE.md`](docs/SYSML_V2_COVERAGE.md) assesses 48 construct categories (packages and imports,
+structure, connections and flows, behavior, requirements and cases, specialization and features, variability,
+metadata, the standard library). It classifies five dimensions separately for each: parsing, extraction, name
+resolution, visualization and diagnostics. The values are `FULL`, `PARTIAL`, `NOT_SUPPORTED` or `NOT_APPLICABLE`.
+Each classification cites the tests and official examples it is based on. The document also lists the known
+differences from the Pilot and explains how unsupported constructs are reported.
+
+## Tests
+
+All test suites run in Docker:
 
 ```bash
-docker compose down
-```
-
-## Running the tests
-
-```bash
-scripts/test.sh          # backend, validation and parser-generator tests (pytest) and frontend tests (vitest + typecheck)
+scripts/test.sh          # backend, validation and parser-generator tests (pytest), frontend tests (vitest) and typecheck
 scripts/acceptance.sh    # Docker acceptance test through http://localhost:3000 (builds, starts, checks, leaves the stack running)
 ```
 
-Both scripts need only Docker. `scripts/acceptance.sh` makes its edits on a scratch copy of the example in
-`acceptance-output/` (git-ignored). It loads your `sysml/` but never modifies it.
+`scripts/test.sh --no-build` and `scripts/acceptance.sh --no-build` reuse images that are already built.
+`scripts/acceptance.sh` makes its edits on a scratch copy of the example in `acceptance-output/` (git-ignored). It
+loads your `sysml/` but never modifies it. It checks the containers' health, the three validation layers (including a
+syntax error, an unresolved reference and a semantic error that only the Pilot detects), source navigation, reload, an
+empty model, a missing Pilot installation and that the backend has no outbound network.
 
 To run single suites:
 
@@ -161,8 +215,6 @@ download is checked against a SHA-256 hash or an immutable commit.
 | Python | 3.12.14 | base image digest |
 | Node.js (build) / nginx (runtime) | 22.23.2 / 1.28.2 | base image digests; npm packages from `frontend/package-lock.json` |
 
-At runtime the backend is connected only to an internal Docker network and has no outbound network access.
-
 ## Project layout
 
 ```
@@ -178,42 +230,38 @@ scripts/               test and acceptance scripts
 docs/                  SysML v2 language coverage
 ```
 
-## SysML v2 Language Coverage
-
-The viewer supports a documented subset of SysML v2, not the whole language. For each construct family (packages and
-imports, structure, connections and flows, behavior, requirements and cases, specialization and features, variability,
-metadata, the standard library), [`docs/SYSML_V2_COVERAGE.md`](docs/SYSML_V2_COVERAGE.md) classifies parsing,
-extraction, name resolution, visualization and diagnostics separately as `FULL`, `PARTIAL`, `NOT_SUPPORTED` or
-`NOT_APPLICABLE`. Each classification cites the tests and official examples it is based on. The document also lists
-the known differences from the Pilot and explains how unsupported constructs are reported.
-
-Measured on the 83 example projects of the official release 2026-08: every project parses with the ANTLR parser, is
-extracted and renders all six views in a real browser, and the Pilot reports it VALID. The viewer's own resolver
-still reports 61 references, all on Pilot-valid models. They involve constructs that the viewer supports only partially
-(see the coverage document).
-
 ## Limitations
 
-- The extractor covers the SysML v2 constructs used for the five diagram types. Every other element-producing grammar
-  rule is either kept as data of its owner or reported as `UNSUPPORTED_CONSTRUCT` / `UNSUPPORTED_DETAIL` at each
-  occurrence. Semantics that have no grammar rule of their own are documented in the coverage document but not
-  reported per occurrence: expressions, the implicit trigger, effect and payload features, and semantic metadata.
-- The resolver models the implicit specializations of the standard library (taken from the Pilot) for name lookup
-  only. It does not apply semantic metadata (`#keyword` with `baseType`), variant scoping, or named connector ends, and
-  it reports a name visible through two candidates as ambiguous where the Pilot silently uses the first one. The
-  Pilot result remains the reference for validity.
-- Expressions, constraints and calculations are shown as text and are not evaluated.
-- Only `.sysml` files in the model directory are loaded. `.kerml` is supported for the standard library only.
-- Only one toolchain release (2026-08) is installed. A different Pilot release needs a new release definition, a
+- **Language subset.** The extractor covers the constructs used by the five diagram types. Every other
+  element-producing grammar rule is either kept as data of its owner or reported as `UNSUPPORTED_CONSTRUCT` /
+  `UNSUPPORTED_DETAIL` at each occurrence (for example `expose`, `render`, element filters, `variant x;`, textual
+  representations, and the details of send, accept, assignment, if, while, for and terminate actions).
+- **Expressions are not evaluated.** Expressions, constraints and calculations are shown as text. Names inside
+  expressions are not resolved, and no diagnostic is emitted per expression.
+- **Resolver.** The resolver applies the implicit specializations of the standard library (taken from the Pilot) for
+  name lookup only. It does not apply semantic metadata (`#keyword` with `baseType`), variant scoping or named
+  connector ends. It reports a name visible through two candidates as ambiguous where the Pilot silently uses the
+  first one. Semantics without a grammar rule of their own (the implicit trigger, effect and payload features) are
+  documented but not reported per occurrence. The Pilot result remains the reference for validity.
+- **No specialized diagrams** for sequences and messages, use cases, occurrences and timelines, analysis and
+  verification cases, or views and viewpoints. These elements are extracted and shown in the explorer and the
+  inspector. Views are not rendered. Allocations are drawn only between parts and ports of one context (for example,
+  not from an action to a part), and flows between action parameters are listed in a notice, not drawn.
+- **Files.** Only `.sysml` files in the model directory are loaded. `.kerml` is supported for the standard library
+  only.
+- **One toolchain release** (2026-08) is installed. A different Pilot release needs a new release definition, a
   regenerated parser and a library manifest.
-- Large models: the IR is rebuilt in full on every change, and an official validation run takes several seconds or
-  more.
+- **Large models.** The model is rebuilt in full on every change, and an official validation run takes several seconds
+  or more.
 
 ## License
 
 The source code of this project is licensed under the [Apache License 2.0](LICENSE).
+Copyright 2026 Jose Olivert-Iserte and Universidad Carlos III de Madrid (see [NOTICE](NOTICE)).
 
-The build downloads third-party components, including the SysML v2 Pilot Implementation and its standard library
-(EPL-2.0), and generates the parser from the Pilot's grammar. These components are not part of this repository, but
-they are included in the Docker images that you build. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before
-redistributing images.
+A few files contain material derived from the SysML v2 Pilot Implementation and standard library. They remain under
+the [Eclipse Public License 2.0](LICENSES/EPL-2.0.txt) and are listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The Docker build downloads further third-party components (the Pilot,
+the standard library, the grammar sources, npm and Python packages, base images). These are not part of this
+repository, but they are included in the images you build. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before
+you redistribute images or host the viewer for others.

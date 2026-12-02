@@ -1,0 +1,54 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-12-02
+
+First public release.
+
+### Added
+
+- **Generic SysML v2 visualization** of textual models: Structure (decomposition and definitions), Connections,
+  Requirements (diagram and table), Behavior and Packages views, with ELK automatic layout, a model explorer,
+  an element and relationship inspector, search, source view and SVG/PNG export.
+- **ANTLR parsing**: an ANTLR 4 parser generated at build time by the project's generator from the Xtext grammar of
+  the SysML v2 Pilot Implementation `2026-08`. The 19 generated artifacts are reproduced byte for byte against pinned
+  hashes.
+- **Pilot validation**: official validation with the SysML v2 Pilot Implementation 0.62.0 (Xtext parsing, linking,
+  every implemented `@Check` constraint). It runs in the background on every model change, and the results are
+  `VALID`, `INVALID`, `VALIDATION_NOT_COMPLETED`, `TOOL_ERROR` or `NOT_RUN`. A failure is never reported as `VALID`.
+- **Cross-file symbol resolution**: every `.sysml` file in `sysml/` is loaded as one project. Imports (namespace,
+  membership, recursive, `all`, aliases), qualified names, inherited and implicitly inherited members, redefinitions
+  and feature chains are resolved without guessing.
+- **Standard-library integration**: the SysML v2 standard library of release `2026-08` (94 files), verified against a
+  per-file SHA-256 manifest. References into the library are resolved and can be opened in the source view.
+- **Diagnostic reporting**: one Diagnostics drawer for three engines (ANTLR parser, viewer extraction, SysML v2
+  Pilot), with file and line, severity and engine filters, and navigation to the element or source location.
+  Unsupported constructs are reported per occurrence (`UNSUPPORTED_CONSTRUCT`, `UNSUPPORTED_DETAIL`).
+- **Official example compatibility testing**: against the 83 example projects of SysML-v2-Release `2026-08`
+  (`fb97b75`): ANTLR, extraction, Pilot `VALID`, frontend and real-browser rendering 83/83; no unresolved reference
+  in the viewer's resolver in 71/83.
+- **Documented coverage and limitations**: `docs/SYSML_V2_COVERAGE.md` classifies 48 construct categories across
+  parsing, extraction, resolution, visualization and diagnostics.
+- Docker Compose deployment (`docker compose build && docker compose up -d`). The backend runs on an internal network
+  without outbound access. The containers run read-only with health checks.
+- Test suites (`scripts/test.sh`) and a Docker acceptance test (`scripts/acceptance.sh`).
+- Licensing documentation: `THIRD_PARTY_NOTICES.md` and the EPL-2.0 text for derived
+  material (`LICENSES/EPL-2.0.txt`).
+
+### Fixed (stabilization before the first release)
+
+- ELK layout crash on edges that cross the diagram hierarchy (13 official projects).
+- Packages view: import edges owned by non-package namespaces were dropped silently (7 official projects).
+- Resolver: implicit specializations from the standard library, KerML lookup rules (redefined features are not
+  inherited, connector-end scope, portions, effective names of `perform`/`exhibit`, alias imports, import cycles,
+  `import all`). False unresolved references on Pilot-valid official examples went from 249 to 61.
+- A failed layout now clears the diagram and shows an explicit error instead of a stale diagram.
+- `scripts/test.sh` and `scripts/acceptance.sh` are executable in a fresh clone.
+
+### Changed
+
+- Parser generator 1.0.1: neutral identifiers for the generated parser (package `sysml_parser`, manifest
+  `parser-manifest.json`, provider `generated-2026-08`). The generated lexer, parser and listener code is
+  byte-identical; only the grammar header changed, and the pinned hashes were updated.

@@ -73,7 +73,7 @@ for view in Structure Connections Requirements Behavior Packages; do
   if grep -q "label:\"${view}\"" "${OUT}/bundle.js"; then ok "diagram view '${view}' present in the frontend"; else bad "diagram view '${view}' missing"; fi
 done
 if grep -Eiq '/api/agent|/api/cad|/api/sim' "${OUT}/bundle.js"; then
-  bad "frontend bundle contains excluded features"; else ok "frontend bundle has no CAD/simulation/agent features"; fi
+  bad "frontend bundle contains excluded features"; else ok "frontend bundle has no excluded features (CAD, simulation, agent)"; fi
 check "deep health: parser, library and Pilot of the pinned toolchain" "/api/health?deep=1" \
   "r['ok'] and r['toolchain']['consistent'] and r['library']['status']=='loaded' and r['library']['verifiedFiles']==94 and r['pilot']['ok'] and r['pilot']['version']=='0.62.0' and r['parser']['release']=='2026-08'"
 check "model of ./sysml loaded through the published port" "/api/model" "r['summary']['filesDiscovered']==${USER_FILES}"

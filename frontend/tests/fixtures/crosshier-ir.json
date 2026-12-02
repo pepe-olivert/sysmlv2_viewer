@@ -8,11 +8,11 @@
       "provider": "generated",
       "grammar": "SysMLv2.g4",
       "grammarOrigin": "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation tag 2026-08 (692170b71867353b8f90341e61556f49a5beb0e5), Xtext-generated ANTLR 3 grammar",
-      "generatedBy": "grammargen 1.0.0, ANTLR 4.13.2",
+      "generatedBy": "grammargen 1.0.1, ANTLR 4.13.2",
       "antlrRuntime": "4.13.2",
       "entryRule": "entryRuleRootNamespace",
       "release": "2026-08",
-      "artifactTreeSha256": "8f72f74d6320b88fdf509a5971213368dba83b0337551703d1736bff6b0965e3"
+      "artifactTreeSha256": "a89bf06be0c6a0fa14563434b4a5a27e022ba2c73ae63901e1d80712f67e2158"
     }
   },
   "model": {
