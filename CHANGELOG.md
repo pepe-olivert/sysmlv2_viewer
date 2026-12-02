@@ -3,6 +3,20 @@
 All notable changes to this project are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **Faster layout of large diagrams.** Diagrams with more than 150 nodes and edges together use Brandes-Köpf node
+  placement instead of network simplex. On a 28-file model (about 3,900 elements) the requirements diagram lays out
+  in 1.6–3.1 s instead of 6–9 s, and the packages diagram in 1.7 s instead of 27 s. Smaller diagrams are laid out as
+  before.
+- ELK runs in a Web Worker in the browser, so laying out a large diagram no longer freezes the page.
+- The last 8 layouts are cached: switching back to a view that was already laid out is immediate.
+- Large diagrams render only the nodes and edges inside the viewport.
+- The web server compresses the API responses and static assets with gzip (the model of the example above drops
+  from 7.4 MB to 485 KB).
+
 ## [0.1.0] - 2026-12-02
 
 First public release.

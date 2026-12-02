@@ -1,13 +1,38 @@
+/// <reference types="vite/client" />
 import type { ElkExtendedEdge, ElkNode, ElkPort } from 'elkjs/lib/elk-api';
 import type { Edge, Node } from '@xyflow/react';
 import type { DEdge, DNode, DPort, DiagramGraph } from '../diagrams/types';
 
-// ELK (~1.4 MB) is loaded on first layout so the application shell renders immediately.
-let elkInstance: Promise<{ layout(g: ElkNode): Promise<ElkNode> }> | null = null;
-function getElk() {
-  elkInstance ??= import('elkjs/lib/elk.bundled.js').then((m) => new m.default());
+type Elk = { layout(g: ElkNode): Promise<ElkNode> };
+
+// ELK (~1.4 MB) is loaded on first layout so the application shell renders immediately. In the browser it runs in a
+// Web Worker, so laying out a large diagram (several seconds) does not freeze the page; where workers are not
+// available (tests under jsdom) the bundled build runs on the calling thread.
+let elkInstance: Promise<Elk> | null = null;
+function getElk(): Promise<Elk> {
+  elkInstance ??=
+    typeof Worker === 'undefined'
+      ? import('elkjs/lib/elk.bundled.js').then((m) => new m.default())
+      : Promise.all([import('elkjs/lib/elk-api.js'), import('elkjs/lib/elk-worker.min.js?url')]).then(
+          ([api, worker]) => new api.default({ workerUrl: worker.default }),
+        );
   return elkInstance;
 }
+
+/**
+ * Diagrams whose size (nodes + edges; every labelled edge adds dummy nodes to the layered layout) exceeds this use
+ * Brandes-Köpf node placement instead of network simplex, which grows very fast with the edge count. On the Apollo 11
+ * model: requirements diagram (~700 nodes, ~1200 edges) 6–9 s -> 1.3–2.7 s; packages diagram (52 nodes, 236 labelled
+ * edges) 27 s -> 1.6 s. Smaller diagrams keep network simplex, whose placement is straighter, so their layout is
+ * unchanged (the bundled example's largest diagram has 29).
+ */
+export const LARGE_DIAGRAM_SIZE = 150;
+export const isLargeDiagram = (g: { nodes: unknown[]; edges: unknown[] }) => g.nodes.length + g.edges.length > LARGE_DIAGRAM_SIZE;
+
+// Layouts are deterministic for a given graph: the last few are kept so switching back to a view is immediate.
+const CACHE_SIZE = 8;
+const layoutCache = new Map<string, Promise<LayoutResult>>();
+const graphKey = (g: DiagramGraph) => JSON.stringify(g);
 
 export interface Point {
   x: number;
@@ -87,7 +112,25 @@ function labelSize(text: string | undefined) {
   return text ? { width: Math.min(textWidth(text, 6.2) + 10, 300), height: 16 } : undefined;
 }
 
-export async function layoutDiagram(g: DiagramGraph): Promise<LayoutResult> {
+export function layoutDiagram(g: DiagramGraph): Promise<LayoutResult> {
+  const key = graphKey(g);
+  const hit = layoutCache.get(key);
+  if (hit) {
+    // refresh recency
+    layoutCache.delete(key);
+    layoutCache.set(key, hit);
+    return hit;
+  }
+  const p = computeLayout(g);
+  layoutCache.set(key, p);
+  // a failed layout is not cached: Re-layout must retry it
+  p.catch(() => layoutCache.get(key) === p && layoutCache.delete(key));
+  while (layoutCache.size > CACHE_SIZE) layoutCache.delete(layoutCache.keys().next().value!);
+  return p;
+}
+
+async function computeLayout(g: DiagramGraph): Promise<LayoutResult> {
+  const large = isLargeDiagram(g);
   const byId = new Map(g.nodes.map((n) => [n.id, n]));
   const kids = new Map<string | undefined, DNode[]>();
   for (const n of g.nodes) {
@@ -145,7 +188,7 @@ export async function layoutDiagram(g: DiagramGraph): Promise<LayoutResult> {
     // heuristic is disabled for hierarchical layouts instead of removing the edges.
     'elk.layered.considerModelOrder.strategy': crossHierarchy ? 'NONE' : 'NODES_AND_EDGES',
     'elk.layered.crossingMinimization.forceNodeModelOrder': 'false',
-    'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
+    'elk.layered.nodePlacement.strategy': large ? 'BRANDES_KOEPF' : 'NETWORK_SIMPLEX',
     'elk.edgeLabels.placement': 'CENTER',
     'elk.layered.edgeLabels.sideSelection': 'ALWAYS_UP',
   });
