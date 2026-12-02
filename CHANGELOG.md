@@ -17,6 +17,16 @@ All notable changes to this project are documented in this file. The format foll
 - The web server compresses the API responses and static assets with gzip (the model of the example above drops
   from 7.4 MB to 485 KB).
 
+### Fixed
+
+- **False `DUPLICATE_NAME` warning for body expression parameters.** In `s->select { in x : T; ... }->collect { in x :
+  U; ... }` each `{ ... }` is its own namespace, but both `x` parameters were attached to the enclosing feature and
+  reported as a duplicate. A body expression is now extracted as an anonymous `Expression` element that owns its
+  parameters.
+- **The three Python test suites can run in one pytest session** (the combined command in `compose.yaml`). Their
+  constants and helpers were imported with `from conftest import ...`, and only one `conftest` module can exist per
+  session. They now live in `backend_support.py`, `validation_support.py` and `generator_support.py`.
+
 ## [0.1.0] - 2026-12-02
 
 First public release.

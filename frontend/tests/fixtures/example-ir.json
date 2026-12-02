@@ -7657,7 +7657,7 @@
       "status": "loaded",
       "release": "2026-08",
       "files": 94,
-      "elements": 10803,
+      "elements": 10851,
       "referencedElements": 10
     }
   },
@@ -7673,7 +7673,7 @@
       "status": "loaded",
       "files": 94,
       "parseErrors": 0,
-      "elements": 10803,
+      "elements": 10851,
       "relationships": 13690,
       "packages": [
         "Actions",
@@ -7771,11 +7771,7 @@
         "VerificationCases",
         "Views"
       ],
-      "cacheHits": 94,
-      "extractionNotes": {
-        "duplicateNames": 1,
-        "explanation": "Same-named parameters of separate expression bodies are attached to one enclosing element by this extractor; IDs are disambiguated with '#n'."
-      }
+      "cacheHits": 94
     }
   ],
   "libraryElements": [

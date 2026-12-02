@@ -558,6 +558,8 @@ def build_extractor_class(listener_base: type) -> type:
                 self.on_alias(ctx)
             elif r == "ruleDependency":
                 self.on_dependency(ctx)
+            elif r == "ruleExpressionBody":
+                self.on_expression_body(ctx)
             elif r == "ruleDocumentation":
                 self.on_doc(ctx)
             elif r == "ruleComment":
@@ -575,13 +577,25 @@ def build_extractor_class(listener_base: type) -> type:
         def exitEveryRule(self, ctx):  # noqa: N802
             r = self.t.rule(ctx)
             if r in PACKAGE_RULES or r in DEFINITION_RULES or r in USAGE_RULES or r in (
-                "ruleEntryActionMember", "ruleDoActionMember", "ruleExitActionMember"
+                "ruleEntryActionMember", "ruleDoActionMember", "ruleExitActionMember", "ruleExpressionBody"
             ):
                 el = self._ctx_elements.get(id(ctx))
                 if el is not None and self._stack[-1] is el:
                     self._stack.pop()
             elif r in ("ruleActionBodyItem", "ruleStateBodyItem", "ruleDefinitionBodyItem", "ruleInterfaceBodyItem"):
                 self.exit_body_item(ctx)
+
+        # ----------------------------------------------------------- expressions
+        def on_expression_body(self, ctx):
+            """A body expression '{ in x : T; ... }' (e.g. 'list->select { in x : T; ... }') is an anonymous Expression
+            that owns its parameters. Each body is its own namespace, so the same parameter name in two bodies of one
+            expression ('->select { in sys; ... }->collect { in sys; ... }') is not a duplicate."""
+            frame_first = self._frames[-1]["first"] if self._frames else None
+            el = self.new_element(ctx, "Expression", "usage")
+            if self._frames and frame_first is None and self._frames[-1]["first"] is el:
+                # an expression inside a body item is not the item's element (successions keep their source)
+                self._frames[-1]["first"] = None
+            self.push(el)
 
         # -------------------------------------------------------------- packages
         def on_package(self, ctx, r):

@@ -9,7 +9,7 @@ from http.server import ThreadingHTTPServer
 
 import pytest
 
-from conftest import FIXTURES, requires_library
+from backend_support import FIXTURES, requires_library
 from sysml_ir.config import load_config
 from sysml_ir.server import ModelService, make_handler
 

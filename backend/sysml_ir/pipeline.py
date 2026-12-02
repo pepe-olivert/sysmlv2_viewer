@@ -255,15 +255,15 @@ def build_ir(config: ViewerConfig, adapter: Optional[SysMLv2ParserAdapter] = Non
     library = load_standard_library(config.standard_library, adapter)
     if library_diagnostics is not None:
         library_diagnostics.extend(library.extraction_diagnostics)
-    # Duplicate names inside the library come from scopes this extractor does not model (e.g. parameters
-    # of separate expression bodies); they are counted in the library info, not reported as model issues.
+    # Duplicate names inside the library would come from scopes this extractor does not model (the 2026-08
+    # library has none); they are counted in the library info, not reported as model issues.
     library_notes: list[Diagnostic] = []
     assign_ids(library.elements, library_notes, used_ids)
     if library_notes:
         library.info["extractionNotes"] = {
             "duplicateNames": len(library_notes),
-            "explanation": "Same-named parameters of separate expression bodies are attached to one enclosing "
-                           "element by this extractor; IDs are disambiguated with '#n'.",
+            "explanation": "Same-named elements in one namespace as extracted by this extractor (a scope it does "
+                           "not model); IDs are disambiguated with '#n'.",
         }
     assign_relationship_ids(library.relationships)
     diagnostics.extend(library.diagnostics)

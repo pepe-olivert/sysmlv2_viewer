@@ -9,7 +9,7 @@ import json
 
 import jsonschema
 
-from conftest import BACKEND, LIBRARY_INSTALLED, MODEL_DIR, index, library_release, rels, requires_library
+from backend_support import BACKEND, LIBRARY_INSTALLED, MODEL_DIR, index, library_release, rels, requires_library
 
 FILES = ("01_Types.sysml", "02_Interfaces.sysml", "03_Structure.sysml", "04_Behavior.sysml",
          "05_Requirements.sysml", "06_System.sysml")

@@ -4,7 +4,7 @@ Every expected target below was confirmed with the pinned SysML v2 Pilot (0.62.0
 problems/stabilization-s1/harness/oracle). The rules are generic; none refers to an official example.
 """
 
-from conftest import index, rels, requires_library
+from backend_support import index, rels, requires_library
 from sysml_ir.config import load_config
 from sysml_ir.pipeline import build_ir
 

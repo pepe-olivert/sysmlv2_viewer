@@ -9,7 +9,7 @@ import shutil
 
 import pytest
 
-from conftest import DATA, EXAMPLE_MODEL, requires_antlr, requires_pilot
+from validation_support import DATA, EXAMPLE_MODEL, requires_antlr, requires_pilot
 from sysmlval import antlr as antlrmod
 from sysmlval import env as envmod
 from sysmlval import pilot as pilotmod
