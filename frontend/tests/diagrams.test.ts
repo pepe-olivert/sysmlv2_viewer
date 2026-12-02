@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildBehavior } from '../src/diagrams/behavior';
 import { buildConnections, connectionContexts, portDirection } from '../src/diagrams/connections';
 import { buildPackages } from '../src/diagrams/packages';
-import { buildRequirements, requirementRows, requirementTraces, traceSemantics } from '../src/diagrams/requirements';
+import { buildRequirements, dependencyLabel, requirementRows, requirementTraces, traceSemantics } from '../src/diagrams/requirements';
 import { buildStructure, DEFAULT_STRUCTURE_OPTIONS, defaultStructureRoot } from '../src/diagrams/structure';
 import { ModelIndex } from '../src/model/ModelIndex';
 import { example, fixtureLibrary, multi, releaseModel } from './helpers';
@@ -168,6 +168,15 @@ describe('requirements diagram', () => {
     expect(t.claims.map((r) => r.source)).toEqual([STATION]);
     expect(t.planned).toEqual([]);
     expect(requirementTraces(example(), 'StationRequirements::SamplingPeriod')).toEqual({ claims: [], planned: [] });
+  });
+
+  it('labels a dependency with its prefix metadata (#refinement dependency)', () => {
+    const rel = (attributes?: Record<string, unknown>) =>
+      ({ id: 'd', type: 'Dependency', status: 'resolved', attributes }) as unknown as Parameters<typeof dependencyLabel>[0];
+    expect(dependencyLabel(rel())).toBe('«dependency»');
+    expect(dependencyLabel(rel({ metadata: ['refinement'] }))).toBe('«refinement»');
+    expect(dependencyLabel(rel({ metadata: ['ModelingMetadata::Refinement'] }))).toBe('«Refinement»');
+    expect(dependencyLabel(rel({ metadata: ['refinement', "'my tag'"] }))).toBe('«refinement, my tag»');
   });
 
   it('draws explicit satisfy and verify relationships separately', () => {

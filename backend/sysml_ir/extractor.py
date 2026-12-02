@@ -271,6 +271,7 @@ MODIFIER_KEYWORDS = {
 }
 
 UNSUPPORTED_RULES = {
+    # SysML: only before 'dependency', where it is extracted (on_dependency_metadata); KerML prefixes elsewhere
     "rulePrefixMetadataAnnotation": "Prefix metadata annotation (#Metadata) is recorded by name only",
     "rulePrefixMetadataMember": "Prefix metadata keyword (#Metadata) is recorded by name only",
     "ruleElementFilterMember": "Element filter condition is not evaluated",
@@ -570,6 +571,8 @@ def build_extractor_class(listener_base: type) -> type:
                 self.on_body_item(ctx)
             elif r in ("ruleTargetSuccessionMember", "ruleEntryTransitionMember", "ruleGuardedSuccessionMember"):
                 self.on_succession_member(ctx, r)
+            elif r == "rulePrefixMetadataAnnotation" and self.t.rule(ctx.parentCtx) == "ruleDependency":
+                self.on_dependency_metadata(ctx)
             elif r in UNSUPPORTED_RULES or (self.kerml and r in KERML_UNSUPPORTED_RULES):
                 why = UNSUPPORTED_RULES.get(r) or KERML_UNSUPPORTED_RULES[r]
                 self.diag("info", "UNSUPPORTED_CONSTRUCT", f"{why}: '{self.t.source_text(ctx)[:80]}'", ctx)
@@ -1151,6 +1154,26 @@ def build_extractor_class(listener_base: type) -> type:
                 for s in suppliers:
                     self.add_rel("Dependency", ctx, el, source_ref=self.make_ref(c), target_ref=self.make_ref(s),
                                  scope=el.owner)
+
+        def on_dependency_metadata(self, ctx):
+            """'#refinement dependency A to B;': the prefix annotation is an anonymous MetadataUsage typed by the
+            metadata definition (here ModelingMetadata::Refinement, short name 'refinement') that annotates the
+            dependency. It is owned by the dependency, like '@M' inside the element it annotates."""
+            dep = self._ctx_elements.get(id(ctx.parentCtx))
+            typing = self.t.find(ctx, "ruleMetadataTyping")
+            if dep is None or typing is None:
+                return
+            self.push(dep)
+            meta = self.new_element(ctx, "MetadataUsage", "usage", keyword="#")
+            self._stack.pop()
+            self.add_rel("FeatureTyping", typing, meta, source=meta, target_ref=self.make_ref(typing),
+                         scope=dep.owner, exclude_self=meta)
+            written = self.t.source_text(typing)
+            dep.details.setdefault("metadataKeywords", []).append(written)
+            # also on each client -> supplier relationship of the dependency, for views and the inspector
+            for rel in dep.relationships:
+                if rel.type == "Dependency":
+                    rel.attributes.setdefault("metadata", []).append(written)
 
         def on_doc(self, ctx):
             token = next((k for k in self.t.kids(ctx) if isinstance(k, TerminalNode) and k.getText().startswith("/*")), None)
