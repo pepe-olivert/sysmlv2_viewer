@@ -3,7 +3,10 @@
 All notable changes to this project are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.1] - 2026-12-02
+
+Patch release: performance of large models and two fixes. No change to the supported language subset, the
+toolchain or the IR schema.
 
 ### Changed
 
@@ -22,7 +25,8 @@ All notable changes to this project are documented in this file. The format foll
 - **False `DUPLICATE_NAME` warning for body expression parameters.** In `s->select { in x : T; ... }->collect { in x :
   U; ... }` each `{ ... }` is its own namespace, but both `x` parameters were attached to the enclosing feature and
   reported as a duplicate. A body expression is now extracted as an anonymous `Expression` element that owns its
-  parameters.
+  parameters. This also removes the false warning in the official example `validation/07-Variant Configuration` and
+  the one duplicate recorded for the standard library (`extractionNotes`).
 - **The three Python test suites can run in one pytest session** (the combined command in `compose.yaml`). Their
   constants and helpers were imported with `from conftest import ...`, and only one `conftest` module can exist per
   session. They now live in `backend_support.py`, `validation_support.py` and `generator_support.py`.

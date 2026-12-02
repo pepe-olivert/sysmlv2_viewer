@@ -249,7 +249,7 @@ dependency files from other directories must be added to the model directory):
 
 ```bash
 docker run --rm --network none --tmpfs /opt/sysml-viewer/src/.cache:uid=1000,gid=1000 \
-  -v "$PWD/release-2026-08/sysml/src:/data:ro" sysmlv2-viewer/backend:0.1.0 sh -c '
+  -v "$PWD/release-2026-08/sysml/src:/data:ro" sysmlv2-viewer/backend:0.1.1 sh -c '
     cd .. && python validation/validate.py pilot "/data/training/08. Items"/*.sysml           # Pilot result
     cd backend && python -m sysml_ir extract --model-dir "/data/training/08. Items" --out /tmp/ir.json  # ANTLR + extraction
     python -c "import json; print(json.load(open(\"/tmp/ir.json\"))[\"summary\"])"'
