@@ -2,7 +2,7 @@
 
 import json
 
-from conftest import DATA
+from validation_support import DATA
 from sysmlval import antlr as antlrmod
 from sysmlval import env as envmod
 from sysmlval import pilot as pilotmod

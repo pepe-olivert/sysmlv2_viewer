@@ -23,6 +23,9 @@ All notable changes to this project are documented in this file. The format foll
   U; ... }` each `{ ... }` is its own namespace, but both `x` parameters were attached to the enclosing feature and
   reported as a duplicate. A body expression is now extracted as an anonymous `Expression` element that owns its
   parameters.
+- **The three Python test suites can run in one pytest session** (the combined command in `compose.yaml`). Their
+  constants and helpers were imported with `from conftest import ...`, and only one `conftest` module can exist per
+  session. They now live in `backend_support.py`, `validation_support.py` and `generator_support.py`.
 
 ## [0.1.0] - 2026-12-02
 

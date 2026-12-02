@@ -10,7 +10,7 @@ import pytest
 from sysml_ir import coverage, extractor
 from sysml_ir.extractor import extract
 from sysml_ir.stdlib import ENV_SEED_INDEX, load_standard_library
-from conftest import parser_release, requires_library
+from backend_support import parser_release, requires_library
 
 
 @pytest.mark.parametrize("release", coverage.RELEASES)

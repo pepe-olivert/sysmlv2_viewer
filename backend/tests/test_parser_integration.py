@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import FIXTURES, MODEL_DIR, REPO_ROOT
+from backend_support import FIXTURES, MODEL_DIR, REPO_ROOT
 from sysml_ir.config import load_config
 from sysml_ir.pipeline import build_ir, discover
 from sysml_ir.validator_adapter import ENV_VAR, SysMLv2ParserAdapter, ValidatorNotFoundError, locate_validator

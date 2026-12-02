@@ -11,7 +11,7 @@ import urllib.request
 
 import pytest
 
-from conftest import BACKEND, library_release, parser_release, requires_library
+from backend_support import BACKEND, library_release, parser_release, requires_library
 from sysml_ir.config import load_config, toolchain_check, toolchain_module
 from sysml_ir.server import ModelService
 from sysml_ir.stdlib import ENV_LIBRARY_RELEASE, ENV_SEED_INDEX, _code_fingerprint, load_standard_library

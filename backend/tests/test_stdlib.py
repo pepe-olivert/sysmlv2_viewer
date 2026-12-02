@@ -8,7 +8,7 @@ import shutil
 
 import pytest
 
-from conftest import index, parser_release, rels, requires_library
+from backend_support import index, parser_release, rels, requires_library
 from sysml_ir.config import load_config
 from sysml_ir.pipeline import build_ir
 from sysml_ir.stdlib import load_manifest, load_standard_library

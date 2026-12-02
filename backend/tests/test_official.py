@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import FIXTURES, MODEL_DIR
+from backend_support import FIXTURES, MODEL_DIR
 from sysml_ir.config import load_config
 from sysml_ir.official import NOT_RUN, OfficialValidation, run_official
 from sysml_ir.server import ModelService, make_handler, pilot_installation

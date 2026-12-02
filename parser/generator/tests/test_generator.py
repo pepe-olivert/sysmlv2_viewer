@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import DATA, GENERATOR, JAR, REPO, requires_inputs, sources
+from generator_support import DATA, GENERATOR, JAR, REPO, requires_inputs, sources
 
 from grammargen import build, emit
 from grammargen.compat import run_worker

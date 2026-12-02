@@ -2,7 +2,7 @@
 
 import json
 
-from conftest import kind, FIXTURES, index, rels, requires_library
+from backend_support import kind, FIXTURES, index, rels, requires_library
 from sysml_ir.config import load_config
 from sysml_ir.pipeline import build_ir
 
@@ -192,7 +192,8 @@ def test_body_expression_parameters_are_scoped_per_body(adapter, tmp_path):
     assert [b["kind"] for b in bodies] == ["Expression", "Expression"]
     assert bodies[0]["id"] != bodies[1]["id"]
     assert all(b["owner"] == "M::C::x" for b in bodies)
-    typing = {r["source"]: r for r in ir["relationships"] if r["type"] == "FeatureTyping" and r["source"] in {p["id"] for p in params}}
+    param_ids = {p["id"] for p in params}
+    typing = {r["source"]: r for r in ir["relationships"] if r["type"] == "FeatureTyping" and r["source"] in param_ids}
     assert {typing[p["id"]]["target"] for p in params} == {"M::P", "M::Q"}
     assert all(r["status"] == "resolved" for r in typing.values())
 
