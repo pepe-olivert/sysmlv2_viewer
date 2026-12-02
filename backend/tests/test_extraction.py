@@ -177,6 +177,26 @@ def test_duplicate_names_get_distinct_ids(adapter, tmp_path):
     assert any(d["code"] == "DUPLICATE_NAME" for d in ir["diagnostics"])
 
 
+def test_body_expression_parameters_are_scoped_per_body(adapter, tmp_path):
+    # each '{ ... }' is its own anonymous Expression: the same parameter name in two bodies is not a duplicate
+    (tmp_path / "m.sysml").write_text(
+        "package M { part def P; part def Q :> P; part s : P[*];\n"
+        "  calc def C { return x = s->select { in v : P; v istype Q }->collect { in v : Q; v }; } }",
+        encoding="utf-8")
+    ir = build_ir(load_config(model_dir=str(tmp_path)), adapter)
+    assert not [d for d in ir["diagnostics"] if d["code"] in ("PARSE_ERROR", "DUPLICATE_NAME")]
+    els = index(ir)
+    params = [e for e in ir["elements"] if e["name"] == "v"]
+    assert len(params) == 2
+    bodies = [els[p["owner"]] for p in params]
+    assert [b["kind"] for b in bodies] == ["Expression", "Expression"]
+    assert bodies[0]["id"] != bodies[1]["id"]
+    assert all(b["owner"] == "M::C::x" for b in bodies)
+    typing = {r["source"]: r for r in ir["relationships"] if r["type"] == "FeatureTyping" and r["source"] in {p["id"] for p in params}}
+    assert {typing[p["id"]]["target"] for p in params} == {"M::P", "M::Q"}
+    assert all(r["status"] == "resolved" for r in typing.values())
+
+
 def test_redefinition_without_declared_name_takes_redefined_name(adapter, tmp_path):
     # KerML effective name: 'attribute :>> c = 1.0;' is named 'c' and replaces the inherited 'c'
     (tmp_path / "m.sysml").write_text(
