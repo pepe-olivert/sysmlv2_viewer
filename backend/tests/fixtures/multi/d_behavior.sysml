@@ -13,6 +13,15 @@ package Beh {
         state On;
         transition onToOff first On accept StopSignal then Off;
     }
+    view flyView {
+        expose Fly::*;
+        render Views::asInterconnectionDiagram;
+        filter @SysML::ActionUsage;
+    }
+    view modesView {
+        expose Modes::**;
+        filter @SysML::StateUsage;
+    }
     item def StartSignal;
     item def StopSignal;
 }

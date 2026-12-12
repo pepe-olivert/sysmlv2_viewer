@@ -31,6 +31,7 @@ HANDLED_ELEMENTS = {
     "ruleComment": "on_comment (attached to the owner, or Annotation relationships)",
     "ruleDocumentation": "on_doc (attached to the owner)",
     "ruleStateActionUsage": "on_state_action (entry/do/exit ActionUsage)",
+    "ruleViewRenderingUsage": "on_view_render (RenderingUsage owned by the view, referencing the rendering)",
 }
 
 NOT_ELEMENT = {
@@ -91,7 +92,6 @@ NOT_ELEMENT = {
     # relevant, not represented: reported at every occurrence
     "ruleFilterPackage": ("unsupported", "filtered import: UNSUPPORTED_CONSTRUCT"),
     "ruleTextualRepresentation": ("unsupported", "rep/language: UNSUPPORTED_CONSTRUCT"),
-    "ruleViewRenderingUsage": ("unsupported", "view render: UNSUPPORTED_CONSTRUCT via ruleViewRenderingMember"),
     "ruleVariantReference": ("unsupported", "variant reference ('variant x;'): UNSUPPORTED_CONSTRUCT"),
     "ruleSpecialization": ("unsupported", "KerML standalone 'specialization ... subtype ...' declaration"),
     "ruleSubclassification": ("unsupported", "KerML standalone 'subclassifier ... specializes ...' declaration"),
@@ -122,8 +122,7 @@ def handling(rule: str, dialect: str) -> tuple[str, str]:
     if rule in NOT_ELEMENT:
         category, note = NOT_ELEMENT[rule]
         if category == "unsupported":
-            reported = rule in UNSUPPORTED_RULES or (dialect == "kerml" and rule in KERML_UNSUPPORTED_RULES) or (
-                rule == "ruleViewRenderingUsage" and "ruleViewRenderingMember" in UNSUPPORTED_RULES)
+            reported = rule in UNSUPPORTED_RULES or (dialect == "kerml" and rule in KERML_UNSUPPORTED_RULES)
             if not reported:
                 return "UNCLASSIFIED", f"declared unsupported but no diagnostic is emitted: {note}"
         return category, note

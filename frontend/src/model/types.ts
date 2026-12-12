@@ -1,4 +1,4 @@
-// TypeScript view of the intermediate representation (backend/schema/ir.schema.json, schemaVersion 1.1.0).
+// TypeScript view of the intermediate representation (backend/schema/ir.schema.json, schemaVersion 1.2.0).
 
 export type ResolutionStatus = 'resolved' | 'library' | 'partial' | 'missing-import' | 'unresolved' | 'ambiguous';
 

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "generator": {
     "name": "sysmlv2_viewer/sysml_ir",
     "version": "0.1.1",
@@ -54,8 +54,8 @@
     },
     {
       "path": "d_behavior.sysml",
-      "sha256": "5917b310e9a9354778d5a01896cae2a608bc214f1fe01d942f133060214726dd",
-      "lines": 18,
+      "sha256": "6efe38861a69eac6f689c9c4974fca5fd622fc0f05f4cfdfd9d430d360e1193c",
+      "lines": 27,
       "status": "parsed",
       "syntaxErrors": 0,
       "rootElements": [
@@ -1129,6 +1129,8 @@
       "ownedElements": [
         "Beh::Fly",
         "Beh::Modes",
+        "Beh::flyView",
+        "Beh::modesView",
         "Beh::StartSignal",
         "Beh::StopSignal"
       ],
@@ -1136,7 +1138,7 @@
         "file": "d_behavior.sysml",
         "line": 1,
         "column": 1,
-        "endLine": 18,
+        "endLine": 27,
         "endColumn": 2
       },
       "keyword": "package",
@@ -1415,6 +1417,148 @@
       "resolution": "resolved"
     },
     {
+      "id": "Beh::flyView",
+      "name": "flyView",
+      "qualifiedName": "Beh::flyView",
+      "kind": "ViewUsage",
+      "category": "usage",
+      "owner": "Beh",
+      "ownedElements": [
+        "Beh::flyView::@RenderingUsage[1]"
+      ],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 16,
+        "column": 5,
+        "endLine": 20,
+        "endColumn": 6
+      },
+      "keyword": "view",
+      "details": {
+        "filters": [
+          {
+            "text": "@SysML::ActionUsage",
+            "line": 19,
+            "column": 9
+          }
+        ],
+        "view": {
+          "rendering": "Views::asInterconnectionDiagram",
+          "exposes": [
+            "Expose:Beh::flyView->Fly"
+          ],
+          "filters": [
+            {
+              "text": "@SysML::ActionUsage",
+              "declaredIn": "Beh::flyView",
+              "supported": true
+            }
+          ],
+          "members": [
+            "Beh::Fly::takeoff",
+            "Beh::Fly::cruise",
+            "Beh::Fly::land"
+          ]
+        }
+      },
+      "owningPackage": "Beh",
+      "relationships": [
+        "Expose:Beh::flyView->Fly"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "effectiveFeatures": [
+          {
+            "id": "Beh::flyView::@RenderingUsage[1]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Beh::flyView::@RenderingUsage[1]",
+      "name": null,
+      "qualifiedName": null,
+      "kind": "RenderingUsage",
+      "category": "usage",
+      "owner": "Beh::flyView",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 18,
+        "column": 9,
+        "endLine": 18,
+        "endColumn": 48
+      },
+      "keyword": "render",
+      "owningPackage": "Beh",
+      "relationships": [
+        "ReferenceSubsetting:Beh::flyView::@RenderingUsage[1]->Views::asInterconnectionDiagram"
+      ],
+      "resolution": "resolved",
+      "derived": {
+        "effectiveTypes": [
+          "Views::GraphicalRendering",
+          "Views::Rendering",
+          "Parts::Part",
+          "Items::Item",
+          "Objects::Object",
+          "Occurrences::Occurrence",
+          "Base::Anything"
+        ],
+        "generals": [
+          "Views::asInterconnectionDiagram"
+        ]
+      }
+    },
+    {
+      "id": "Beh::modesView",
+      "name": "modesView",
+      "qualifiedName": "Beh::modesView",
+      "kind": "ViewUsage",
+      "category": "usage",
+      "owner": "Beh",
+      "ownedElements": [],
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 21,
+        "column": 5,
+        "endLine": 24,
+        "endColumn": 6
+      },
+      "keyword": "view",
+      "details": {
+        "filters": [
+          {
+            "text": "@SysML::StateUsage",
+            "line": 23,
+            "column": 9
+          }
+        ],
+        "view": {
+          "rendering": null,
+          "exposes": [
+            "Expose:Beh::modesView->Modes"
+          ],
+          "filters": [
+            {
+              "text": "@SysML::StateUsage",
+              "declaredIn": "Beh::modesView",
+              "supported": true
+            }
+          ],
+          "members": [
+            "Beh::Modes::Off",
+            "Beh::Modes::On"
+          ]
+        }
+      },
+      "owningPackage": "Beh",
+      "relationships": [
+        "Expose:Beh::modesView->Modes"
+      ],
+      "resolution": "resolved"
+    },
+    {
       "id": "Beh::StartSignal",
       "name": "StartSignal",
       "qualifiedName": "Beh::StartSignal",
@@ -1424,9 +1568,9 @@
       "ownedElements": [],
       "location": {
         "file": "d_behavior.sysml",
-        "line": 16,
+        "line": 25,
         "column": 5,
-        "endLine": 16,
+        "endLine": 25,
         "endColumn": 26
       },
       "keyword": "item def",
@@ -1444,9 +1588,9 @@
       "ownedElements": [],
       "location": {
         "file": "d_behavior.sysml",
-        "line": 17,
+        "line": 26,
         "column": 5,
-        "endLine": 17,
+        "endLine": 26,
         "endColumn": 25
       },
       "keyword": "item def",
@@ -2640,6 +2784,88 @@
       }
     },
     {
+      "id": "Expose:Beh::flyView->Fly",
+      "type": "Expose",
+      "source": "Beh::flyView",
+      "target": "Beh::Fly",
+      "owner": "Beh::flyView",
+      "status": "resolved",
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 17,
+        "column": 9,
+        "endLine": 17,
+        "endColumn": 23
+      },
+      "targetRef": {
+        "text": "Fly",
+        "segments": [
+          "Fly"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "importKind": "namespace",
+        "recursive": false,
+        "visibility": "protected",
+        "importAll": true,
+        "filtered": false,
+        "text": "expose Fly::*"
+      }
+    },
+    {
+      "id": "ReferenceSubsetting:Beh::flyView::@RenderingUsage[1]->Views::asInterconnectionDiagram",
+      "type": "ReferenceSubsetting",
+      "source": "Beh::flyView::@RenderingUsage[1]",
+      "target": "Views::asInterconnectionDiagram",
+      "owner": "Beh::flyView::@RenderingUsage[1]",
+      "status": "resolved",
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 18,
+        "column": 16,
+        "endLine": 18,
+        "endColumn": 47
+      },
+      "targetRef": {
+        "text": "Views::asInterconnectionDiagram",
+        "segments": [
+          "Views::asInterconnectionDiagram"
+        ]
+      },
+      "targetStatus": "resolved"
+    },
+    {
+      "id": "Expose:Beh::modesView->Modes",
+      "type": "Expose",
+      "source": "Beh::modesView",
+      "target": "Beh::Modes",
+      "owner": "Beh::modesView",
+      "status": "resolved",
+      "location": {
+        "file": "d_behavior.sysml",
+        "line": 22,
+        "column": 9,
+        "endLine": 22,
+        "endColumn": 26
+      },
+      "targetRef": {
+        "text": "Modes",
+        "segments": [
+          "Modes"
+        ]
+      },
+      "targetStatus": "resolved",
+      "attributes": {
+        "importKind": "membership",
+        "recursive": true,
+        "visibility": "protected",
+        "importAll": true,
+        "filtered": false,
+        "text": "expose Modes::**"
+      }
+    },
+    {
       "id": "Import:Reqs->Sys",
       "type": "Import",
       "source": "Reqs",
@@ -2929,7 +3155,7 @@
     "filesParsed": 5,
     "filesParsedWithoutErrors": 5,
     "filesWithSyntaxErrors": 0,
-    "elements": 56,
+    "elements": 59,
     "elementsByKind": {
       "ActionDefinition": 1,
       "ActionUsage": 3,
@@ -2947,6 +3173,7 @@
       "PartUsage": 11,
       "PortDefinition": 1,
       "PortUsage": 2,
+      "RenderingUsage": 1,
       "RequirementDefinition": 1,
       "RequirementUsage": 1,
       "RequirementVerificationUsage": 1,
@@ -2956,14 +3183,16 @@
       "SubjectUsage": 1,
       "SuccessionAsUsage": 1,
       "TransitionUsage": 2,
-      "VerificationCaseDefinition": 1
+      "VerificationCaseDefinition": 1,
+      "ViewUsage": 2
     },
-    "relationships": 39,
+    "relationships": 42,
     "relationshipsByType": {
       "Alias": 1,
       "Connection": 2,
       "Dependency": 1,
       "EntryTransition": 1,
+      "Expose": 2,
       "FeatureTyping": 16,
       "Flow": 1,
       "Import": 4,
@@ -2971,19 +3200,19 @@
       "Interface": 1,
       "PayloadTyping": 1,
       "Redefinition": 1,
-      "ReferenceSubsetting": 2,
+      "ReferenceSubsetting": 3,
       "Satisfy": 1,
       "Succession": 3,
       "Transition": 2,
       "Verify": 1
     },
-    "relationshipsResolved": 34,
+    "relationshipsResolved": 37,
     "relationshipsUnresolved": 5,
-    "relationshipsToLibrary": 1,
+    "relationshipsToLibrary": 2,
     "relationshipsByStatus": {
       "ambiguous": 1,
       "missing-import": 1,
-      "resolved": 34,
+      "resolved": 37,
       "unresolved": 3
     },
     "parseErrors": 0,
@@ -3006,7 +3235,7 @@
       "release": "2026-08",
       "files": 94,
       "elements": 10851,
-      "referencedElements": 25
+      "referencedElements": 39
     }
   },
   "libraries": [
@@ -3296,6 +3525,160 @@
       ]
     },
     {
+      "id": "Items",
+      "name": "Items",
+      "qualifiedName": "Items",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Items.sysml",
+        "line": 1,
+        "column": 1,
+        "endLine": 153,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines the base types for items and related structural elements in the\nSysML language."
+      ]
+    },
+    {
+      "id": "Items::Item",
+      "name": "Item",
+      "qualifiedName": "Items::Item",
+      "kind": "ItemDefinition",
+      "category": "definition",
+      "keyword": "item def",
+      "owner": "Items",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Items.sysml",
+        "line": 24,
+        "column": 2,
+        "endLine": 134,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Item is the most general class of objects that are part of, exist in or flow through a system.\nItem is the base type of all ItemDefinitions."
+      ],
+      "generals": [
+        "Objects::Object"
+      ]
+    },
+    {
+      "id": "Items::items",
+      "name": "items",
+      "qualifiedName": "Items::items",
+      "kind": "ItemUsage",
+      "category": "usage",
+      "keyword": "item",
+      "owner": "Items",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Items.sysml",
+        "line": 146,
+        "column": 2,
+        "endLine": 151,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true,
+        "nonunique": true
+      },
+      "documentation": [
+        "items is the base feature of all ItemUsages."
+      ],
+      "generals": [
+        "Items::Item",
+        "Objects::objects"
+      ]
+    },
+    {
+      "id": "Objects",
+      "name": "Objects",
+      "qualifiedName": "Objects",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Objects.kerml",
+        "line": 1,
+        "column": 1,
+        "endLine": 210,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines classifiers and features that are related to the typing of objects, including link objects."
+      ]
+    },
+    {
+      "id": "Objects::Object",
+      "name": "Object",
+      "qualifiedName": "Objects::Object",
+      "kind": "Structure",
+      "category": "definition",
+      "keyword": "struct",
+      "owner": "Objects",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Objects.kerml",
+        "line": 24,
+        "column": 2,
+        "endLine": 76,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Object is the most general class of structural occurrences that may change over time."
+      ],
+      "generals": [
+        "Occurrences::Occurrence"
+      ]
+    },
+    {
+      "id": "Objects::objects",
+      "name": "objects",
+      "qualifiedName": "Objects::objects",
+      "kind": "Feature",
+      "category": "usage",
+      "keyword": "feature",
+      "owner": "Objects",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Kernel Libraries/Kernel Semantic Library/Objects.kerml",
+        "line": 93,
+        "column": 2,
+        "endLine": 98,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true,
+        "nonunique": true
+      },
+      "documentation": [
+        "objects is a specialization of occurrences restricted to type Object."
+      ],
+      "generals": [
+        "Objects::Object",
+        "Occurrences::occurrences"
+      ]
+    },
+    {
       "id": "Occurrences",
       "name": "Occurrences",
       "qualifiedName": "Occurrences",
@@ -3539,6 +3922,83 @@
       ]
     },
     {
+      "id": "Parts",
+      "name": "Parts",
+      "qualifiedName": "Parts",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Parts.sysml",
+        "line": 1,
+        "column": 1,
+        "endLine": 81,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines the base types for parts and related structural elements in the\nSysML language."
+      ]
+    },
+    {
+      "id": "Parts::Part",
+      "name": "Part",
+      "qualifiedName": "Parts::Part",
+      "kind": "PartDefinition",
+      "category": "definition",
+      "keyword": "part def",
+      "owner": "Parts",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Parts.sysml",
+        "line": 19,
+        "column": 2,
+        "endLine": 72,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Part is the most general class of objects that represent all or a part of a system.\nPart is the base type of all PartDefinitions."
+      ],
+      "generals": [
+        "Items::Item"
+      ]
+    },
+    {
+      "id": "Parts::parts",
+      "name": "parts",
+      "qualifiedName": "Parts::parts",
+      "kind": "PartUsage",
+      "category": "usage",
+      "keyword": "part",
+      "owner": "Parts",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Parts.sysml",
+        "line": 74,
+        "column": 2,
+        "endLine": 79,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true,
+        "nonunique": true
+      },
+      "documentation": [
+        "parts is the base feature of all part properties."
+      ],
+      "generals": [
+        "Parts::Part",
+        "Items::items"
+      ]
+    },
+    {
       "id": "Performances",
       "name": "Performances",
       "qualifiedName": "Performances",
@@ -3717,6 +4177,130 @@
       },
       "generals": [
         "Base::DataValue"
+      ]
+    },
+    {
+      "id": "Views",
+      "name": "Views",
+      "qualifiedName": "Views",
+      "kind": "LibraryPackage",
+      "category": "package",
+      "keyword": "package",
+      "owner": null,
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Views.sysml",
+        "line": 1,
+        "column": 1,
+        "endLine": 164,
+        "endColumn": 2
+      },
+      "modifiers": {
+        "standard": true
+      },
+      "documentation": [
+        "This package defines the base types for views, viewpoints, renderings and related elements\nin the SysML language."
+      ]
+    },
+    {
+      "id": "Views::GraphicalRendering",
+      "name": "GraphicalRendering",
+      "qualifiedName": "Views::GraphicalRendering",
+      "kind": "RenderingDefinition",
+      "category": "definition",
+      "keyword": "rendering def",
+      "owner": "Views",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Views.sysml",
+        "line": 87,
+        "column": 2,
+        "endLine": 92,
+        "endColumn": 3
+      },
+      "documentation": [
+        "A GraphicalRendering is a Rendering of a View into a Graphical format."
+      ],
+      "generals": [
+        "Views::Rendering"
+      ]
+    },
+    {
+      "id": "Views::Rendering",
+      "name": "Rendering",
+      "qualifiedName": "Views::Rendering",
+      "kind": "RenderingDefinition",
+      "category": "definition",
+      "keyword": "rendering def",
+      "owner": "Views",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Views.sysml",
+        "line": 64,
+        "column": 2,
+        "endLine": 78,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true
+      },
+      "documentation": [
+        "Rendering is the base type of all RenderingDefinitions."
+      ],
+      "generals": [
+        "Parts::Part"
+      ]
+    },
+    {
+      "id": "Views::asInterconnectionDiagram",
+      "name": "asInterconnectionDiagram",
+      "qualifiedName": "Views::asInterconnectionDiagram",
+      "kind": "RenderingUsage",
+      "category": "usage",
+      "keyword": "rendering",
+      "owner": "Views",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Views.sysml",
+        "line": 138,
+        "column": 2,
+        "endLine": 144,
+        "endColumn": 3
+      },
+      "documentation": [
+        "asInterconnectionDiagram renders a View as an interconnection\ndiagram, using the graphical notation defined in the SysML specification."
+      ],
+      "generals": [
+        "Views::GraphicalRendering",
+        "Views::renderings"
+      ]
+    },
+    {
+      "id": "Views::renderings",
+      "name": "renderings",
+      "qualifiedName": "Views::renderings",
+      "kind": "RenderingUsage",
+      "category": "usage",
+      "keyword": "rendering",
+      "owner": "Views",
+      "origin": "library",
+      "location": {
+        "file": "sysml.library/Systems Library/Views.sysml",
+        "line": 115,
+        "column": 2,
+        "endLine": 120,
+        "endColumn": 3
+      },
+      "modifiers": {
+        "abstract": true,
+        "nonunique": true
+      },
+      "documentation": [
+        "renderings is the base feature of all RenderingUsages."
+      ],
+      "generals": [
+        "Views::Rendering",
+        "Parts::parts"
       ]
     }
   ]

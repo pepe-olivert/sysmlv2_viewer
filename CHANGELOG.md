@@ -12,6 +12,14 @@ All notable changes to this project are documented in this file. The format foll
   instead of being recorded by name with an `UNSUPPORTED_CONSTRUCT` diagnostic. The Requirements view labels such
   edges «refinement», and the inspector shows the metadata of an element. On a 28-file model with 369 refinements this
   removes all 369 diagnostics; in the official examples it removes one (`Vehicle Example`).
+- **Views: `expose`, `render` and `filter` are extracted and evaluated** (backend). `expose` is a new `Expose`
+  relationship type (IR schema 1.2.0), `render` an anonymous `RenderingUsage` referencing the rendering
+  (`Views::asInterconnectionDiagram`), and `filter` conditions are kept as written. Each view usage gets
+  `details.view`: its rendering, exposes, filters and the exposed members that pass its filters (and those of its
+  view definitions). Filters built from metaclass tests (`@SysML::ActionUsage`, with `and`/`or`/`not`) are evaluated
+  against the metamodel in the standard library, so `@SysML::ActionUsage` also keeps states; other filters are not
+  applied and are reported. Inherited members are not exposed. On a 28-file model with 29 views this removes all 84
+  view diagnostics. A nested view inside a `render` block (`view :>> columnView`) now resolves.
 
 ### Fixed
 
