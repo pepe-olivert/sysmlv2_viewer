@@ -6,4 +6,4 @@ across files -> emit a versioned JSON intermediate representation (IR).
 """
 
 __version__ = "0.1.1"
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "1.2.0"

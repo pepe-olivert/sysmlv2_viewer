@@ -270,14 +270,16 @@ MODIFIER_KEYWORDS = {
     "ordered": "ordered", "nonunique": "nonunique",
 }
 
+# Namespaces whose body may hold 'filter' conditions on what the view exposes
+VIEW_KINDS = {"ViewUsage", "ViewDefinition"}
+
 UNSUPPORTED_RULES = {
     # SysML: only before 'dependency', where it is extracted (on_dependency_metadata); KerML prefixes elsewhere
     "rulePrefixMetadataAnnotation": "Prefix metadata annotation (#Metadata) is recorded by name only",
     "rulePrefixMetadataMember": "Prefix metadata keyword (#Metadata) is recorded by name only",
+    # only in a package body (filters the package's imports); in a view it is extracted (on_view_filter)
     "ruleElementFilterMember": "Element filter condition is not evaluated",
     "ruleFilterPackage": "Filtered import condition is not evaluated (import treated as unfiltered)",
-    "ruleExpose": "View 'expose' is not extracted",
-    "ruleViewRenderingMember": "View 'render' is not extracted",
     "ruleTextualRepresentation": "Textual representation ('rep'/'language') is not extracted",
     "ruleVariantReference": "Variant reference ('variant x;') is not extracted as an element",
 }
@@ -573,6 +575,12 @@ def build_extractor_class(listener_base: type) -> type:
                 self.on_succession_member(ctx, r)
             elif r == "rulePrefixMetadataAnnotation" and self.t.rule(ctx.parentCtx) == "ruleDependency":
                 self.on_dependency_metadata(ctx)
+            elif r == "ruleExpose":
+                self.on_expose(ctx)
+            elif r == "ruleViewRenderingMember":
+                self.on_view_render(ctx)
+            elif r == "ruleElementFilterMember" and self.owner is not None and self.owner.kind in VIEW_KINDS:
+                self.on_view_filter(ctx)
             elif r in UNSUPPORTED_RULES or (self.kerml and r in KERML_UNSUPPORTED_RULES):
                 why = UNSUPPORTED_RULES.get(r) or KERML_UNSUPPORTED_RULES[r]
                 self.diag("info", "UNSUPPORTED_CONSTRUCT", f"{why}: '{self.t.source_text(ctx)[:80]}'", ctx)
@@ -580,7 +588,8 @@ def build_extractor_class(listener_base: type) -> type:
         def exitEveryRule(self, ctx):  # noqa: N802
             r = self.t.rule(ctx)
             if r in PACKAGE_RULES or r in DEFINITION_RULES or r in USAGE_RULES or r in (
-                "ruleEntryActionMember", "ruleDoActionMember", "ruleExitActionMember", "ruleExpressionBody"
+                "ruleEntryActionMember", "ruleDoActionMember", "ruleExitActionMember", "ruleExpressionBody",
+                "ruleViewRenderingMember",
             ):
                 el = self._ctx_elements.get(id(ctx))
                 if el is not None and self._stack[-1] is el:
@@ -1098,31 +1107,62 @@ def build_extractor_class(listener_base: type) -> type:
 
         # ----------------------------------------------------- imports & misc
         def on_import(self, ctx):
+            prefix = self.t.find(ctx, "ruleImportPrefix")
+            pterms = self.t.terminals(prefix) if prefix is not None else []
+            visibility = next((x for x in pterms if x in ("public", "private", "protected")), "public")
+            if self.import_like(ctx, "Import", visibility, "all" in pterms) is not None and self.owner is None:
+                self.diag("warning", "ROOT_IMPORT",
+                          "Import at file root level applies to the file's root namespace", ctx, stage="extraction")
+
+        def on_expose(self, ctx):
+            """'expose X::*;' / 'expose X;' (with '::**' recursion) in a view: an Expose, which is an import of all
+            members regardless of visibility (SysML: Expose::isImportAll = true, visibility protected). It is
+            recorded as its own relationship type so that it takes no part in name resolution."""
+            self.import_like(ctx, "Expose", "protected", True)
+
+        def import_like(self, ctx, rtype: str, visibility: str, import_all: bool) -> Optional[Relationship]:
             t = self.t
             owner = self.owner
-            prefix = t.find(ctx, "ruleImportPrefix")
-            pterms = t.terminals(prefix) if prefix is not None else []
-            visibility = next((x for x in pterms if x in ("public", "private", "protected")), "public")
             mem = t.find(ctx, "ruleImportedMembership")
             ns = t.find(ctx, "ruleImportedNamespace")
             node = ns if ns is not None else mem
             if node is None:
-                return
+                return None
             qn = t.child(node, "ruleQualifiedName")
             terms = t.direct_terminals(node)
             attrs = {
                 "importKind": "namespace" if ns is not None else "membership",
                 "recursive": "**" in terms,
                 "visibility": visibility,
-                "importAll": "all" in pterms,
+                "importAll": import_all,
                 "filtered": t.find(ctx, "ruleFilterPackage") is not None,
                 "text": t.source_text(ctx).rstrip(";").strip(),
             }
-            self.add_rel("Import", ctx, owner, source=owner, target_ref=self.make_ref(qn),
-                         scope=owner, attributes=attrs)
-            if owner is None:
-                self.diag("warning", "ROOT_IMPORT",
-                          "Import at file root level applies to the file's root namespace", ctx, stage="extraction")
+            return self.add_rel(rtype, ctx, owner, source=owner, target_ref=self.make_ref(qn),
+                                scope=owner, attributes=attrs)
+
+        def on_view_render(self, ctx):
+            """'render asInterconnectionDiagram;' in a view: a RenderingUsage owned by the view (through a
+            ViewRenderingMembership) that references the rendering, here the library's
+            Views::asInterconnectionDiagram. 'render rendering r : R;' declares the rendering usage itself."""
+            t = self.t
+            usage = t.child(ctx, "ruleViewRenderingUsage")
+            ident = t.find(usage, "ruleIdentification", DECLARATION_STOP_RULES) if usage is not None else None
+            name, short = self.name_of(ident)
+            el = self.new_element(ctx, "RenderingUsage", "usage", name, short, keyword="render")
+            refs = t.find_all(usage, set(REFERENCE_RULES), DECLARATION_STOP_RULES) if usage is not None else []
+            for ref_ctx in refs:
+                self.add_rel(REFERENCE_RULES[t.rule(ref_ctx)], ref_ctx, el, source=el,
+                             target_ref=self.make_ref(ref_ctx), scope=el.owner, exclude_self=el)
+            self.push(el)
+
+        def on_view_filter(self, ctx):
+            """'filter <condition>;' in a view or view definition: the condition is recorded as written; the view
+            step of the pipeline (views.py) interprets the supported subset (metaclass classification tests)."""
+            expr = self.t.child(ctx, "ruleOwnedExpression")
+            text = self.t.source_text(expr if expr is not None else ctx).strip().rstrip(";").strip()
+            self.owner.details.setdefault("filters", []).append(
+                {"text": text, "line": ctx.start.line, "column": ctx.start.column + 1})
 
         def on_alias(self, ctx):
             t = self.t

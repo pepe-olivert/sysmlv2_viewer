@@ -15,6 +15,7 @@ from .model import Diagnostic, Element, Relationship
 from .resolution import STATUS_ORDER, Resolver, load_implicit_generalizations
 from .stdlib import load_standard_library
 from .validator_adapter import SysMLv2ParserAdapter
+from .views import evaluate_views
 
 
 def discover(model_dir: Path, suffixes=(".sysml",), exclude_dirs=()) -> list[Path]:
@@ -290,6 +291,7 @@ def build_ir(config: ViewerConfig, adapter: Optional[SysMLv2ParserAdapter] = Non
                 f"feature is named '{redef.target.name}' (alias or short name used)",
                 el.location.file, el.location.line, el.location.column, el, None, "resolution"))
     diagnostics.extend(resolver.diagnostics)
+    diagnostics.extend(evaluate_views(elements, resolver))
 
     catalog, cat_diags = link_catalog(config.requirements_catalog, config.base_dir, elements)
     diagnostics.extend(cat_diags)

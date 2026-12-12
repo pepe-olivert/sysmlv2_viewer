@@ -260,3 +260,121 @@ def test_metadata_usage_is_extracted_with_typing_and_redefined_features(adapter,
     assert kind["value"]["literal"] == {"type": "Integer", "value": 2}
     assert rels(ir, "Redefinition", source=kind["id"])[0]["target"] == "M::Method::kind"
     assert "UNSUPPORTED_CONSTRUCT" not in {d["code"] for d in ir["diagnostics"]}
+
+
+VIEWS_MODEL = """package M {
+    private import Views::*;
+    part def Sys;
+    action def A {
+        in x : ScalarValues::Real;
+        action a1;
+        action a2 { action a21; }
+        state s1;
+        part p;
+        first a1 then a2;
+        view actions {
+            expose A::*;
+            render asInterconnectionDiagram;
+            filter @SysML::ActionUsage;
+        }
+    }
+    view nested { expose A::**; filter @SysML::ActionUsage and not (@SysML::StateUsage); }
+    view whole { expose A; }
+    view wholeTree { expose A::**; filter @SysML::PartUsage | @SysML::StateUsage; }
+    view everything { expose M::*; }
+    view def PartsOnly { filter @SysML::PartUsage; }
+    view typed : PartsOnly { expose A::*; }
+    view unsupported { expose A::*; filter @Sys; filter x > 1; }
+}
+"""
+
+
+@requires_library
+def test_view_expose_render_and_filter_are_extracted(adapter, tmp_path):
+    (tmp_path / "m.sysml").write_text(VIEWS_MODEL, encoding="utf-8")
+    ir = build_ir(load_config(model_dir=str(tmp_path)), adapter)
+    assert not [d for d in ir["diagnostics"] if d["code"] in ("PARSE_ERROR", "UNSUPPORTED_CONSTRUCT")]
+    assert ir["summary"]["relationshipsUnresolved"] == 0
+    els = index(ir)
+    view = els["M::A::actions"]
+    expose = rels(ir, "Expose", source=view["id"])[0]
+    assert expose["target"] == "M::A" and expose["status"] == "resolved"
+    assert expose["attributes"]["importKind"] == "namespace" and not expose["attributes"]["recursive"]
+    assert expose["attributes"]["importAll"] is True
+    render = els["M::A::actions::@RenderingUsage[1]"]
+    assert render["kind"] == "RenderingUsage" and render["keyword"] == "render"
+    assert rels(ir, "ReferenceSubsetting", source=render["id"])[0]["target"] == "Views::asInterconnectionDiagram"
+    assert view["details"]["filters"][0]["text"] == "@SysML::ActionUsage"
+    v = view["details"]["view"]
+    assert v["rendering"] == "Views::asInterconnectionDiagram"
+    assert v["exposes"] == [expose["id"]]
+    assert v["filters"] == [{"text": "@SysML::ActionUsage", "declaredIn": view["id"], "supported": True}]
+    # a state is an action (StateUsage specializes ActionUsage); parameters, parts and the view itself are not
+    assert v["members"] == ["M::A::a1", "M::A::a2", "M::A::s1"]
+    # an expose is not an import: names exposed by a view are not visible in it
+    assert not rels(ir, "Import", source=view["id"])
+
+
+@requires_library
+def test_view_members_follow_expose_kind_recursion_and_filters(adapter, tmp_path):
+    (tmp_path / "m.sysml").write_text(VIEWS_MODEL, encoding="utf-8")
+    ir = build_ir(load_config(model_dir=str(tmp_path)), adapter)
+    els = index(ir)
+
+    def members(view_id):
+        return els[view_id]["details"]["view"]["members"]
+
+    assert members("M::nested") == ["M::A::a1", "M::A::a2", "M::A::a2::a21"]
+    assert members("M::whole") == ["M::A"]
+    # views and renderings are part usages too (ViewUsage and RenderingUsage specialize PartUsage)
+    assert members("M::wholeTree") == ["M::A::s1", "M::A::p", "M::A::actions", "M::A::actions::@RenderingUsage[1]"]
+    # unfiltered: every member of M except the view itself (definitions, usages, other views)
+    everything = members("M::everything")
+    assert "M::everything" not in everything and {"M::Sys", "M::A", "M::nested", "M::PartsOnly"} <= set(everything)
+    # the filter of the view definition applies to the views it types
+    typed = els["M::typed"]["details"]["view"]
+    assert typed["filters"] == [{"text": "@SysML::PartUsage", "declaredIn": "M::PartsOnly", "supported": True}]
+    assert typed["members"] == ["M::A::p", "M::A::actions"]  # a view usage is a part usage
+
+
+@requires_library
+def test_unsupported_view_filters_are_reported_and_not_applied(adapter, tmp_path):
+    (tmp_path / "m.sysml").write_text(VIEWS_MODEL, encoding="utf-8")
+    ir = build_ir(load_config(model_dir=str(tmp_path)), adapter)
+    v = index(ir)["M::unsupported"]["details"]["view"]
+    assert [f["supported"] for f in v["filters"]] == [False, False]
+    assert "not a SysML/KerML metaclass" in v["filters"][0]["reason"]
+    assert len(v["members"]) == 7  # x, a1, a2, s1, p, the succession, the 'actions' view
+    notes = [d for d in ir["diagnostics"] if d["code"] == "UNSUPPORTED_DETAIL" and "View filter" in d["message"]]
+    assert [d["line"] for d in notes] == [23, 23]
+
+
+def test_filter_in_a_package_body_is_still_reported(adapter, tmp_path):
+    (tmp_path / "m.sysml").write_text("package M { import N::*; filter true; } package N;", encoding="utf-8")
+    ir = build_ir(load_config(model_dir=str(tmp_path), no_library=True), adapter)
+    assert [d for d in ir["diagnostics"] if d["code"] == "UNSUPPORTED_CONSTRUCT" and "filter" in d["message"]]
+
+
+@requires_library
+def test_views_in_the_multi_fixture(multi_ir):
+    els = index(multi_ir)
+    fly = els["Beh::flyView"]["details"]["view"]
+    assert fly["rendering"] == "Views::asInterconnectionDiagram"
+    assert fly["members"] == ["Beh::Fly::takeoff", "Beh::Fly::cruise", "Beh::Fly::land"]
+    assert els["Beh::modesView"]["details"]["view"]["members"] == ["Beh::Modes::Off", "Beh::Modes::On"]
+
+
+@requires_library
+def test_nested_view_in_a_render_block_resolves(adapter, tmp_path):
+    # the render usage owns its body, so ':>> columnView' is looked up in Views::asElementTable
+    (tmp_path / "m.sysml").write_text(
+        "package T { private import Views::*;\n"
+        "  part def Vehicle;\n"
+        "  view table { expose T::*; render asElementTable { view :>> columnView[1] { render asTextualNotation; } } } }",
+        encoding="utf-8")
+    ir = build_ir(load_config(model_dir=str(tmp_path)), adapter)
+    assert ir["summary"]["relationshipsUnresolved"] == 0
+    column = index(ir)["T::table::@RenderingUsage[1]::columnView"]
+    assert rels(ir, "Redefinition", source=column["id"])[0]["target"] == "Views::asElementTable::columnView"
+    table = index(ir)["T::table"]["details"]["view"]
+    assert table["rendering"] == "Views::asElementTable" and table["members"] == ["T::Vehicle"]

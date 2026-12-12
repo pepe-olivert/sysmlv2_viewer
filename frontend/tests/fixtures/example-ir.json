@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "generator": {
     "name": "sysmlv2_viewer/sysml_ir",
     "version": "0.1.1",
@@ -7771,7 +7771,7 @@
         "VerificationCases",
         "Views"
       ],
-      "cacheHits": 94
+      "cacheHits": 0
     }
   ],
   "libraryElements": [

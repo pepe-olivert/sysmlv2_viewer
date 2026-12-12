@@ -44,7 +44,7 @@ def test_model_endpoint(server):
     status, body = get(base + "/api/model")
     assert status == 200
     ir = json.loads(body)
-    assert ir["schemaVersion"] == "1.1.0" and ir["summary"]["filesDiscovered"] == 5
+    assert ir["schemaVersion"] == "1.2.0" and ir["summary"]["filesDiscovered"] == 5
 
 
 def test_model_is_rebuilt_after_file_change(server):
