@@ -84,7 +84,7 @@ def _fake_installation(monkeypatch, tmp_path, phases, canaries, files=()):
 
 def test_failed_canary_is_never_valid(monkeypatch, tmp_path):
     """A run whose canary did not fire proves nothing about the checks: VALIDATION_NOT_COMPLETED, not VALID."""
-    phases = [(n, n != "canary") for n in ("arguments", "setup", "library", "load-inputs", "validate", "canary")]
+    phases = [(n, n != "canary") for n in ("arguments", "setup", "library", "load-inputs", "transform-inputs", "validate", "canary")]
     _fake_installation(monkeypatch, tmp_path, phases, [{"name": "semantic", "passed": False, "issues": []}])
     r = pilotmod.run_pilot([DATA / "valid.sysml"])
     assert r["status"] == pilotmod.NOT_COMPLETED and r["reason"].startswith("PHASE_FAILED:canary")
@@ -126,7 +126,7 @@ def test_missing_input_is_a_tool_error(monkeypatch, tmp_path):
 
 
 def test_errors_make_a_completed_run_invalid(monkeypatch, tmp_path):
-    phases = [(n, True) for n in ("arguments", "setup", "library", "load-inputs", "validate", "canary")]
+    phases = [(n, True) for n in ("arguments", "setup", "library", "load-inputs", "transform-inputs", "validate", "canary")]
     files = [{"path": "x.sysml", "issues": [{"severity": "ERROR", "code": "validatePortUsageType_", "line": 3}]}]
     _fake_installation(monkeypatch, tmp_path, phases, [{"name": "semantic", "passed": True, "issues": []}], files)
     r = pilotmod.run_pilot([DATA / "valid.sysml"])

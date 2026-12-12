@@ -72,6 +72,20 @@ def test_cross_file_references_resolve_when_files_are_validated_together():
     assert p["status"] == pilotmod.INVALID and p["counts"]["errorsByCategory"]["NAME_RESOLUTION"] >= 1
 
 
+def test_result_does_not_depend_on_input_file_order():
+    # a_behavior.sysml sends via a port that b_structure.sysml declares in a part def; the nested state def has
+    # no featuring context for it (validateConnectorTypeFeaturing). The violation is only visible once
+    # b_structure.sysml is transformed, so a runner that transforms each file just before validating it reports
+    # the model VALID when a_behavior.sysml comes first and INVALID otherwise.
+    files = sorted((DATA / "order_dependence").glob("*.sysml"))
+    results = [pilotmod.run_pilot(order) for order in (files, files[::-1])]
+    for p in results:
+        assert p["status"] == pilotmod.INVALID, p["reason"]
+        assert p["counts"]["semanticConstraints"] == {"validateConnectorTypeFeaturing": 1}
+    issues = [sorted((f["path"], i["line"], i["code"]) for f in p["files"] for i in f["issues"]) for p in results]
+    assert issues[0] == issues[1]
+
+
 def test_paths_are_reported_relative_to_the_given_root():
     p = pilotmod.run_pilot(sorted((DATA / "cross_file").glob("*.sysml")), root=DATA / "cross_file")
     assert [f["path"] for f in p["files"]] == ["a_definitions.sysml", "b_assembly.sysml"]
