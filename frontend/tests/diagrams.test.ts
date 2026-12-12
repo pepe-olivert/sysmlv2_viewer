@@ -4,6 +4,7 @@ import { buildConnections, connectionContexts, portDirection } from '../src/diag
 import { buildPackages } from '../src/diagrams/packages';
 import { buildRequirements, dependencyLabel, requirementRows, requirementTraces, traceSemantics } from '../src/diagrams/requirements';
 import { buildStructure, DEFAULT_STRUCTURE_OPTIONS, defaultStructureRoot } from '../src/diagrams/structure';
+import { buildView, viewUsages } from '../src/diagrams/views';
 import { ModelIndex } from '../src/model/ModelIndex';
 import { example, fixtureLibrary, multi, releaseModel } from './helpers';
 
@@ -208,6 +209,69 @@ describe('behavior diagram', () => {
     expect(transitions).toContainEqual(['Beh::Modes::On', 'Beh::Modes::Off', 'onToOff: StopSignal']);
     expect(g.edges.some((e) => e.kind === 'succession' && e.source === 'Beh::Fly::takeoff' && e.target === 'Beh::Fly::cruise')).toBe(true);
     expect(g.edges.some((e) => e.kind === 'initial' && e.target === 'Beh::Modes::Off')).toBe(true);
+  });
+});
+
+describe('view diagrams (multi fixture: flyView, modesView)', () => {
+  it('lists the view usages of the model', () => {
+    expect(viewUsages(multi()).map((v) => v.id)).toEqual(['Beh::flyView', 'Beh::modesView']);
+  });
+
+  it('draws exactly the exposed and filtered actions with their successions', () => {
+    const g = buildView(multi(), 'Beh::flyView');
+    const boxes = g.nodes.filter((n) => n.variant !== 'pseudo').map((n) => n.id);
+    expect(boxes).toEqual(['Beh::Fly::takeoff', 'Beh::Fly::cruise', 'Beh::Fly::land']);
+    const succ = g.edges.filter((e) => e.kind === 'succession').map((e) => [e.source, e.target]);
+    expect(succ).toEqual([['Beh::Fly::takeoff', 'Beh::Fly::cruise'], ['Beh::Fly::cruise', 'Beh::Fly::land']]);
+    // 'first start; then action takeoff;' -> start pseudo node of Fly (Fly itself is not shown: the view exposes its members)
+    expect(g.edges.find((e) => e.kind === 'initial')).toMatchObject({ source: 'start:Beh::Fly', target: 'Beh::Fly::takeoff' });
+    expect(g.notices).toEqual([]);
+  });
+
+  it('draws the states of a recursive expose with their transitions', () => {
+    const g = buildView(multi(), 'Beh::modesView');
+    expect(g.nodes.filter((n) => n.variant !== 'pseudo').map((n) => n.id)).toEqual(['Beh::Modes::Off', 'Beh::Modes::On']);
+    const transitions = g.edges.filter((e) => e.kind === 'transition').map((e) => [e.source, e.target, e.label]);
+    expect(transitions).toEqual([['Beh::Modes::Off', 'Beh::Modes::On', 'StartSignal'], ['Beh::Modes::On', 'Beh::Modes::Off', 'onToOff: StopSignal']]);
+    expect(g.edges.some((e) => e.kind === 'initial' && e.target === 'Beh::Modes::Off')).toBe(true);
+    // no rendering declared: the default interconnection drawing, no notice
+    expect(g.notices).toEqual([]);
+  });
+
+  it('nests members in the member that owns them, draws connectors as edges at ports and reports what it cannot apply', () => {
+    // a view exposing 'Sys::Vehicle::**' (members set directly: the fixture's views are behavioural)
+    const model: ReturnType<typeof multi>['model'] = JSON.parse(JSON.stringify(multi().model));
+    const V = 'Sys::Vehicle';
+    const members = [V, ...model.elements.filter((e) => e.owner === V).map((e) => e.id)];
+    model.elements.find((e) => e.id === 'Beh::flyView')!.details!.view = {
+      rendering: 'Views::asElementTable', exposes: [], members,
+      filters: [{ text: '@Safety', declaredIn: 'Beh::flyView', supported: false, reason: 'not a metaclass' }] };
+    const g = buildView(new ModelIndex(model), 'Beh::flyView');
+    expect(g.nodes.find((n) => n.id === V)!.variant).toBe('group');
+    expect(g.nodes.filter((n) => n.parent === V).map((n) => n.id)).toEqual([`${V}::engine`, `${V}::tank`, `${V}::wheels`]);
+    // connection, flow and interface usages are edges between the ports they connect, not boxes
+    expect(g.nodes.some((n) => /Connection|Flow|Interface/.test(n.stereotype ?? ''))).toBe(false);
+    const wires = g.edges.map((e) => [e.kind, e.source, e.target, e.sourcePort?.split('::').pop(), e.targetPort?.split('::').pop()]);
+    expect(wires).toEqual(expect.arrayContaining([
+      ['connection', `${V}::tank`, `${V}::engine`, 'fuelOut', 'fuelIn'],
+      ['flow', `${V}::tank`, `${V}::engine`, 'fuelOut', 'fuelIn'],
+      ['interface', `${V}::tank`, `${V}::engine`, 'fuelOut', 'fuelIn'],
+    ]));
+    expect(g.notices).toContain('Rendering Views::asElementTable is not supported; the view is drawn as an interconnection diagram.');
+    expect(g.notices).toContain("Filter '@Safety' is not applied: not a metaclass.");
+    expect(g.notices).toContain('This view exposes nothing.');
+  });
+
+  it('renders asTreeDiagram as boxes with composition edges', () => {
+    const model: ReturnType<typeof multi>['model'] = JSON.parse(JSON.stringify(multi().model));
+    const v = model.elements.find((e) => e.id === 'Beh::modesView')!;
+    const details = v.details!.view as { rendering: string | null; members: string[] };
+    details.rendering = 'Views::asTreeDiagram';
+    details.members = ['Beh::Modes', ...details.members];
+    const g = buildView(new ModelIndex(model), 'Beh::modesView');
+    expect(g.nodes.every((n) => !n.parent)).toBe(true);
+    expect(g.edges.map((e) => [e.kind, e.source, e.target])).toEqual([
+      ['composition', 'Beh::Modes', 'Beh::Modes::Off'], ['composition', 'Beh::Modes', 'Beh::Modes::On']]);
   });
 });
 

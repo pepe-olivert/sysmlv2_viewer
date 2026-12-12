@@ -22,6 +22,8 @@ Put your `.sysml` files in `sysml/`, start the application with Docker, and insp
   table.
 - **Behavior**: actions and states with their modeled successions and transitions.
 - **Packages**: packages, nesting, imports and the cross-package references that resolved.
+- **Views**: each SysML `view` of the model as a diagram of exactly what it exposes (`expose`) and keeps (`filter`
+  on metaclasses such as `@SysML::ActionUsage`), drawn as its `render` asks (interconnection or tree).
 
 **Navigation**: a model explorer with name and kind filters, search, an element and relationship inspector,
 navigation across files, a source view of model and standard-library files at the referenced location, SVG/PNG export

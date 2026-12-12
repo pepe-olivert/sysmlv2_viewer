@@ -31,6 +31,7 @@
   --g-constraint: #be185d;
   --g-case: #4d7c0f;
   --g-package: #8a6d3b;
+  --g-view: #4f46e5;
   --g-other: #6b7280;
   --g-library: #9ca3af;
 
@@ -76,6 +77,7 @@
     --g-constraint: #f472b6;
     --g-case: #a3e635;
     --g-package: #d4b483;
+    --g-view: #818cf8;
     --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
   }
@@ -86,7 +88,7 @@
   --canvas: #161a21; --grid: #252b35; --warn: #f59e0b; --warn-soft: #3a2a0c; --error: #f87171; --error-soft: #3b1515;
   --node-bg: #1f242d; --node-def-bg: #232b38; --g-part: #6d9cff; --g-port: #2dd4bf; --g-item: #eab308;
   --g-attribute: #94a3b8; --g-interface: #22d3ee; --g-connection: #22d3ee; --g-requirement: #a78bfa;
-  --g-action: #4ade80; --g-state: #fb923c; --g-constraint: #f472b6; --g-case: #a3e635; --g-package: #d4b483;
+  --g-action: #4ade80; --g-state: #fb923c; --g-constraint: #f472b6; --g-case: #a3e635; --g-package: #d4b483; --g-view: #818cf8;
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }
@@ -222,7 +224,7 @@ input:focus, select:focus { outline: 2px solid var(--accent-soft); border-color:
 .g-attribute { --gc: var(--g-attribute); } .g-interface { --gc: var(--g-interface); } .g-connection { --gc: var(--g-connection); }
 .g-requirement { --gc: var(--g-requirement); } .g-action { --gc: var(--g-action); } .g-state { --gc: var(--g-state); }
 .g-constraint { --gc: var(--g-constraint); } .g-case { --gc: var(--g-case); } .g-package { --gc: var(--g-package); }
-.g-other { --gc: var(--g-other); } .g-library { --gc: var(--g-library); }
+.g-view { --gc: var(--g-view); } .g-other { --gc: var(--g-other); } .g-library { --gc: var(--g-library); }
 .sx-node.v-state, .sx-node.g-state.v-usage { border-radius: 14px; }
 
 /* edges */

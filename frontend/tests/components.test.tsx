@@ -184,6 +184,31 @@ describe('DiagnosticsPanel', () => {
 describe('App', () => {
   const validPilot = async () => pilotState({ tool: 'pilot', status: 'VALID', reason: 'official parsing, linking and semantic validation completed without errors', pilot: PILOT, files: [], counts: { errors: 0, warnings: 0, infos: 0 } });
 
+  it('shows a SysML view as a diagram of what it exposes and filters, and opens views from the explorer', async () => {
+    render(
+      <ReactFlowProvider>
+        <App loader={async () => multiModel()} pilotLoader={validPilot} />
+      </ReactFlowProvider>,
+    );
+    await screen.findByText('Model Explorer');
+    fireEvent.click(screen.getByRole('button', { name: 'Views' }));
+    const select = screen.getByLabelText('View') as HTMLSelectElement;
+    expect([...select.options].map((o) => o.value)).toEqual(['Beh::flyView', 'Beh::modesView']);
+    expect(screen.getByTestId('view-summary').textContent).toBe(
+      'expose Fly::* · render asInterconnectionDiagram · filter @SysML::ActionUsage — 3 element(s)');
+    await waitFor(() => expect(screen.getByTestId('node-Beh::Fly::takeoff')).toBeTruthy(), { timeout: 5000 });
+    expect(screen.queryByTestId('node-Beh::Modes::Off')).toBeNull();
+
+    // double-click a view in the explorer: it opens in the Views tab, and the inspector shows what it exposes
+    fireEvent.click(screen.getByRole('button', { name: 'Structure' }));
+    fireEvent.doubleClick(screen.getByTestId('tree-Beh::modesView'));
+    await waitFor(() => expect(screen.getByTestId('node-Beh::Modes::Off')).toBeTruthy(), { timeout: 5000 });
+    expect((screen.getByLabelText('View') as HTMLSelectElement).value).toBe('Beh::modesView');
+    const insp = screen.getByTestId('inspector');
+    expect(within(insp).getByTestId('view-exposes').textContent).toBe('expose Modes::**');
+    expect(within(insp).getByTestId('view-members').textContent).toBe('2 element(s)');
+  });
+
   it('loads the model, renders the structure diagram and inspects a clicked element', async () => {
     // like the real fetch, every (re)load yields a new model object
     const loader = vi.fn(async (): Promise<IRModel> => exampleModel());

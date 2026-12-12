@@ -75,6 +75,22 @@ export interface IRRelationship {
   attributes?: Record<string, unknown>;
 }
 
+/** details.view of a view usage (backend/sysml_ir/views.py): what the view exposes, filters and renders. */
+export interface ViewDetails {
+  /** qualified name of the rendering (e.g. Views::asInterconnectionDiagram), as written if unresolved, null if none */
+  rendering: string | null;
+  /** ids of the view's Expose relationships */
+  exposes: string[];
+  filters: { text: string; declaredIn: string; supported: boolean; reason?: string }[];
+  /** exposed elements that pass every supported filter, in model order */
+  members: string[];
+}
+
+export function viewDetails(el: IRElement | undefined): ViewDetails | undefined {
+  const v = el?.details?.view as ViewDetails | undefined;
+  return v && Array.isArray(v.members) ? v : undefined;
+}
+
 export interface IRDiagnostic {
   severity: 'error' | 'warning' | 'info';
   code: string;
