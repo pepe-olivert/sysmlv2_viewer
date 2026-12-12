@@ -11,13 +11,14 @@ import { buildPackages } from './diagrams/packages';
 import { buildRequirements, isRequirement } from './diagrams/requirements';
 import { buildStructure, defaultStructureRoot, partChildren } from './diagrams/structure';
 import type { DiagramGraph, Direction } from './diagrams/types';
+import { buildView, viewUsages } from './diagrams/views';
 import { useModel } from './hooks/useModel';
 import { usePilot } from './hooks/usePilot';
 import { fetchModel, fetchPilot } from './model/api';
 import { kindGroup, type ModelIndex } from './model/ModelIndex';
-import type { IRModel, PilotState, SourceLocation } from './model/types';
+import { viewDetails, type IRModel, type PilotState, type SourceLocation } from './model/types';
 
-export type View = 'structure' | 'connections' | 'requirements' | 'behavior' | 'packages';
+export type View = 'structure' | 'connections' | 'requirements' | 'behavior' | 'packages' | 'views';
 
 const VIEWS: { key: View; label: string }[] = [
   { key: 'structure', label: 'Structure' },
@@ -25,6 +26,7 @@ const VIEWS: { key: View; label: string }[] = [
   { key: 'requirements', label: 'Requirements' },
   { key: 'behavior', label: 'Behavior' },
   { key: 'packages', label: 'Packages' },
+  { key: 'views', label: 'Views' },
 ];
 
 const DEFAULT_DIRECTION: Record<View, Direction> = {
@@ -33,6 +35,7 @@ const DEFAULT_DIRECTION: Record<View, Direction> = {
   requirements: 'DOWN',
   behavior: 'RIGHT',
   packages: 'DOWN',
+  views: 'RIGHT',
 };
 
 /** Which view best shows an element, and how to focus it there. */
@@ -41,6 +44,7 @@ function viewFor(index: ModelIndex, id: string): View {
   if (!el) return 'structure';
   const g = kindGroup(el.kind);
   if (g === 'package') return 'packages';
+  if (el.kind === 'ViewUsage' && viewDetails(el)) return 'views';
   if (isRequirement(el) || g === 'requirement') return 'requirements';
   if (g === 'action' || g === 'state') return 'behavior';
   if (g === 'connection' || g === 'interface') return 'connections';
@@ -79,6 +83,7 @@ export default function App({ loader = fetchModel, pilotLoader = fetchPilot }: A
   const [reqMode, setReqMode] = useState<'graph' | 'table'>('graph');
   const [reqGroup, setReqGroup] = useState(false);
   const [pkgRefs, setPkgRefs] = useState(true);
+  const [viewId, setViewId] = useState<string | null>(null);
 
   const notify = useCallback((msg: string) => {
     setToast(msg);
@@ -91,6 +96,7 @@ export default function App({ loader = fetchModel, pilotLoader = fetchPilot }: A
     if (!structRoot || !index.get(structRoot)) setStructRoot(defaultStructureRoot(index) ?? null);
     const ctxs = connectionContexts(index);
     if (!connContext || !ctxs.includes(connContext)) setConnContext(ctxs[0] ?? null);
+    if (!viewId || !viewDetails(index.get(viewId))) setViewId(viewUsages(index)[0]?.id ?? null);
     if (selectedId && !selectedId.startsWith('rel:') && !index.get(selectedId)) setSelectedId(null);
     if (index.model.summary.parseErrors > 0) setShowDiagnostics(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -98,6 +104,7 @@ export default function App({ loader = fetchModel, pilotLoader = fetchPilot }: A
 
   const contexts = useMemo(() => (index ? connectionContexts(index) : []), [index]);
   const structureRoots = useMemo(() => (index ? index.structureRoots() : []), [index]);
+  const views = useMemo(() => (index ? viewUsages(index) : []), [index]);
 
   const graph: DiagramGraph | null = useMemo(() => {
     if (!index) return null;
@@ -117,8 +124,12 @@ export default function App({ loader = fetchModel, pilotLoader = fetchPilot }: A
         return buildBehavior(index, direction);
       case 'packages':
         return buildPackages(index, { showReferences: pkgRefs, direction });
+      case 'views':
+        return viewId
+          ? buildView(index, viewId, direction)
+          : { nodes: [], edges: [], notices: ['The model has no views (view usages).'], direction };
     }
-  }, [index, view, directions, structRoot, structMode, expandState, showAttributes, showPorts, showDefinitions, connContext, reqMode, reqGroup, pkgRefs]);
+  }, [index, view, directions, structRoot, structMode, expandState, showAttributes, showPorts, showDefinitions, connContext, reqMode, reqGroup, pkgRefs, viewId]);
 
   const relatedRelIds = useMemo(() => {
     if (!index || !selectedId) return new Set<string>();
@@ -148,6 +159,11 @@ export default function App({ loader = fetchModel, pilotLoader = fetchPilot }: A
         return;
       }
       const target = viewFor(index, id);
+      if (target === 'views') {
+        setViewId(id);
+        setView('views');
+        return;
+      }
       if (target === 'structure' && kindGroup(el.kind) === 'part' && el.category !== 'relationship') {
         if (structRoot && structRoot !== id) setStructHistory((h) => [...h, structRoot]);
         setStructRoot(id);
@@ -347,6 +363,19 @@ export default function App({ loader = fetchModel, pilotLoader = fetchPilot }: A
             {view === 'packages' && (
               <label><input type="checkbox" checked={pkgRefs} onChange={(e) => setPkgRefs(e.target.checked)} /> show resolved cross-package references</label>
             )}
+            {view === 'views' && (
+              <>
+                <label>
+                  View
+                  <select value={viewId ?? ''} onChange={(e) => setViewId(e.target.value)} aria-label="View">
+                    {views.map((v) => (
+                      <option key={v.id} value={v.id}>{v.qualifiedName ?? v.id}</option>
+                    ))}
+                  </select>
+                </label>
+                {viewId && <ViewSummary index={index} viewId={viewId} />}
+              </>
+            )}
             {view === 'behavior' && <span style={{ color: 'var(--text-3)', fontSize: 12 }}>Actions, states and their explicitly modeled transitions / successions.</span>}
             <span className="spacer" />
             <span style={{ color: 'var(--text-3)', fontSize: 11 }}>
@@ -414,4 +443,20 @@ function collapseAll(graph: DiagramGraph | null): Record<string, boolean> {
   const out: Record<string, boolean> = {};
   for (const n of graph?.nodes ?? []) if (n.expandable) out[n.id] = false;
   return out;
+}
+
+function ViewSummary({ index, viewId }: { index: ModelIndex; viewId: string }) {
+  const v = viewDetails(index.get(viewId));
+  if (!v) return null;
+  const exposes = v.exposes.map((id) => String(index.relById.get(id)?.attributes?.text ?? '')).filter(Boolean);
+  const parts = [
+    ...exposes,
+    v.rendering ? `render ${v.rendering.split('::').pop()}` : null,
+    ...v.filters.map((f) => `filter ${f.text}${f.supported ? '' : ' (not applied)'}`),
+  ].filter(Boolean);
+  return (
+    <span style={{ color: 'var(--text-3)', fontSize: 12 }} data-testid="view-summary">
+      {parts.join(' · ')} — {v.members.length} element(s)
+    </span>
+  );
 }

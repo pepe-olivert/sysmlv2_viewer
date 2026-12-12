@@ -14,6 +14,7 @@ export type KindGroup =
   | 'state'
   | 'constraint'
   | 'case'
+  | 'view'
   | 'other';
 
 export const KIND_GROUPS: { key: KindGroup; label: string }[] = [
@@ -29,6 +30,7 @@ export const KIND_GROUPS: { key: KindGroup; label: string }[] = [
   { key: 'state', label: 'States' },
   { key: 'constraint', label: 'Constraints' },
   { key: 'case', label: 'Cases' },
+  { key: 'view', label: 'Views' },
   { key: 'other', label: 'Other' },
 ];
 
@@ -41,6 +43,7 @@ export function kindGroup(kind: string): KindGroup {
   if (kind.startsWith('Interface')) return 'interface';
   if (/Connection|Binding|Succession|Allocation|Message|Flow/.test(kind)) return 'connection';
   if (/Requirement|Concern|Satisfy|Viewpoint/.test(kind)) return 'requirement';
+  if (/^(View|Rendering)(Usage|Definition)$/.test(kind)) return 'view';
   if (/Action|Perform|Calculation|Node$/.test(kind)) return 'action';
   if (/State|Transition|Exhibit/.test(kind)) return 'state';
   if (/Constraint/.test(kind)) return 'constraint';

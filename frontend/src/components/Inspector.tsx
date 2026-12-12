@@ -1,6 +1,6 @@
 import { isRequirement, requirementTraces, traceSemantics } from '../diagrams/requirements';
 import { kindLabel, type ModelIndex } from '../model/ModelIndex';
-import type { IRRelationship, SourceLocation } from '../model/types';
+import { viewDetails, type IRRelationship, type SourceLocation } from '../model/types';
 import { ElementIcon } from './ModelExplorer';
 
 interface Props {
@@ -140,6 +140,7 @@ export function Inspector({ index, selectedId, onSelect, onShowSource, onCopy }:
   const diags = index.diagnosticsByElement.get(el.id) ?? [];
   const modifiers = Object.entries(el.modifiers ?? {});
   const details = el.details ?? {};
+  const view = viewDetails(el);
 
   return (
     <aside className="panel right" aria-label="Inspector">
@@ -175,6 +176,17 @@ export function Inspector({ index, selectedId, onSelect, onShowSource, onCopy }:
             {el.value && (<><dt>Value</dt><dd className="mono">{el.value.operator} {el.value.expression}{el.value.literal ? ` (${el.value.literal.type})` : ''}</dd></>)}
             {!!modifiers.length && (<><dt>Modifiers</dt><dd className="mono">{modifiers.map(([k, v]) => (v === true ? k : `${k}=${v}`)).join(', ')}</dd></>)}
             {Array.isArray(details.metadataKeywords) && !!details.metadataKeywords.length && (<><dt>Metadata</dt><dd className="mono" data-testid="metadata-keywords">{details.metadataKeywords.map((m) => `#${String(m)}`).join(' ')}</dd></>)}
+            {view && (
+              <>
+                <dt>Exposes</dt>
+                <dd className="mono" data-testid="view-exposes">{view.exposes.length ? view.exposes.map((id) => <div key={id}>{String(index.relById.get(id)?.attributes?.text ?? id)}</div>) : '—'}</dd>
+                <dt>Render</dt>
+                <dd className="mono">{view.rendering ?? '—'}</dd>
+                {!!view.filters.length && (<><dt>Filters</dt><dd className="mono">{view.filters.map((f) => <div key={`${f.declaredIn}:${f.text}`}>filter {f.text}{f.supported ? '' : <small> (not applied: {f.reason})</small>}</div>)}</dd></>)}
+                <dt>Shows</dt>
+                <dd data-testid="view-members">{view.members.length} element(s)</dd>
+              </>
+            )}
             {typeof details.payload === 'object' && details.payload && (<><dt>Payload</dt><dd className="mono">{String((details.payload as { text: string }).text)}</dd></>)}
             {['trigger', 'guard', 'effect'].filter((k) => details[k]).map((k) => (<span key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd className="mono">{String(details[k])}</dd></span>))}
           </dl>

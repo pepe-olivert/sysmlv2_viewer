@@ -20,6 +20,11 @@ All notable changes to this project are documented in this file. The format foll
   against the metamodel in the standard library, so `@SysML::ActionUsage` also keeps states; other filters are not
   applied and are reported. Inherited members are not exposed. On a 28-file model with 29 views this removes all 84
   view diagnostics. A nested view inside a `render` block (`view :>> columnView`) now resolves.
+- **Views tab** (frontend). Every view usage of the model can be opened as a diagram of exactly the elements it
+  exposes and keeps: nested by ownership, with ports on parts and the modeled connections, flows, successions,
+  transitions and dependencies between them (connector usages are edges). `asTreeDiagram` is drawn as a tree; other
+  renderings and filters that are not applied are listed as notices. Double-clicking a view in the explorer opens it;
+  the inspector shows its exposes, rendering and filters, and views have their own kind group and color.
 
 ### Fixed
 
