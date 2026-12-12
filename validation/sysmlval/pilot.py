@@ -185,7 +185,7 @@ def run_pilot(files: Iterable[Path], timeout: float = 600.0, root: Optional[Path
     for name in ("arguments", "setup", "library"):
         if name in phases and not phases[name]["completed"]:
             return _result(TOOL_ERROR, f"PHASE_FAILED:{name}: {phases[name].get('error', '')[:500]}", **base)
-    for name in ("setup", "library", "load-inputs", "validate", "canary"):
+    for name in ("setup", "library", "load-inputs", "transform-inputs", "validate", "canary"):
         if name not in phases:
             return _result(NOT_COMPLETED, f"PHASE_MISSING:{name}", **base)
         if not phases[name]["completed"]:

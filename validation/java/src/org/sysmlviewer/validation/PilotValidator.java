@@ -12,11 +12,14 @@
  *      SysMLInteractive.loadLibrary() does it.
  *   3. All input files loaded as input resources and added to the Xtext index,
  *      so cross-file (package-name based) references resolve.
- *   4. For every input resource the language's IResourceValidator is called with
+ *   4. ElementUtil.transformAll (implicit relationships) is run on every input
+ *      before any of them is validated, so the result does not depend on the
+ *      order of the input files.
+ *   5. For every input resource the language's IResourceValidator is called with
  *      CheckMode.ALL. For SysML/KerML this is KerMLResourceValidator, which runs
- *      ElementUtil.transformAll (implicit relationships), resolves all proxies
+ *      ElementUtil.transformAll (a no-op after step 4), resolves all proxies
  *      (linking) and then runs every @Check method of the composite EValidator.
- *   5. A canary model with a known semantic violation is validated in the same
+ *   6. A canary model with a known semantic violation is validated in the same
  *      JVM/ResourceSet. If the expected SysMLValidator issue is not produced,
  *      semantic validation is reported as not demonstrably executed.
  *
@@ -65,11 +68,12 @@ import org.eclipse.xtext.validation.Issue;
 import org.omg.kerml.xtext.KerMLStandaloneSetup;
 import org.omg.sysml.lang.sysml.SysMLPackage;
 import org.omg.sysml.lang.sysml.util.SysMLLibraryUtil;
+import org.omg.sysml.util.ElementUtil;
 import org.omg.sysml.xtext.SysMLStandaloneSetup;
 
 public final class PilotValidator {
 
-	public static final String RUNNER_VERSION = "1.0.0";
+	public static final String RUNNER_VERSION = "1.1.0";
 
 	static final String KERNEL_LIBRARIES_DIRECTORY = "Kernel Libraries";
 	static final String SYSTEMS_LIBRARY_DIRECTORY = "Systems Library";
@@ -223,7 +227,24 @@ public final class PilotValidator {
 			return 3;
 		}
 
-		// 4. validation (syntax + linking + semantic) for each input
+		// 4. transform every input before validating any of them. KerMLResourceValidator
+		//    runs ElementUtil.transformAll on the resource it validates, which adds the
+		//    implicit relationships (implied specializations, featurings, ...) of that
+		//    resource only. Validating resource-by-resource would let a check in one file
+		//    see another input either transformed or not depending on whether that file
+		//    was validated earlier, so results would depend on the order of the inputs.
+		//    transformAll is idempotent, so the validator's own call becomes a no-op.
+		try {
+			for (Resource r : inputResources) {
+				ElementUtil.transformAll(r, false);
+			}
+			phase("transform-inputs", true, null, null);
+		} catch (Throwable t) {
+			phase("transform-inputs", false, stackTrace(t), null);
+			return 3;
+		}
+
+		// 5. validation (syntax + linking + semantic) for each input
 		boolean validateOk = true;
 		for (int i = 0; i < inputResources.size(); i++) {
 			Resource r = inputResources.get(i);
@@ -240,7 +261,7 @@ public final class PilotValidator {
 		}
 		phase("validate", validateOk, validateOk ? null : "validator threw for one or more inputs", null);
 
-		// 5. canaries: prove that linking and semantic (@Check) validation run in this
+		// 6. canaries: prove that linking and semantic (@Check) validation run in this
 		//    configuration. They are validated after the inputs, so they cannot affect them.
 		boolean canariesOk = true;
 		List<Map<String, Object>> canaries = new ArrayList<>();

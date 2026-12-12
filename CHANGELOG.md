@@ -13,6 +13,14 @@ All notable changes to this project are documented in this file. The format foll
   edges «refinement», and the inspector shows the metadata of an element. On a 28-file model with 369 refinements this
   removes all 369 diagnostics; in the official examples it removes one (`Vehicle Example`).
 
+### Fixed
+
+- **Pilot validation no longer depends on the order of the input files.** The runner validated the files one at a
+  time, and the Pilot adds a file's implicit relationships only when that file is validated, so a check could see
+  another file with or without them. A model could be VALID in one order and INVALID in another: on a 28-file model
+  the same files gave 16 or 68 errors. The runner (version 1.1.0) now transforms every input before validating any of
+  them, and reports this as a `transform-inputs` phase. Both orders now give the complete result (68 errors).
+
 ## [0.1.1] - 2026-12-02
 
 Patch release: performance of large models and two fixes. No change to the supported language subset, the
