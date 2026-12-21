@@ -11,7 +11,7 @@ import pytest
 from backend_support import index, parser_release, rels, requires_library
 from sysml_ir.config import load_config
 from sysml_ir.pipeline import build_ir
-from sysml_ir.stdlib import load_manifest, load_standard_library
+from sysml_ir.stdlib import ENV_SEED_INDEX, load_manifest, load_standard_library
 
 REAL_FILE = "Kernel Libraries/Kernel Data Type Library/ScalarValues.kerml"
 BASE_FILE = "Kernel Libraries/Kernel Semantic Library/Base.kerml"
@@ -167,6 +167,34 @@ def test_unknown_release_is_unverified(adapter, tmp_path, monkeypatch):
     loaded = load_standard_library(cfg.standard_library, adapter)
     assert loaded.info["status"] == "loaded-unverified"
     assert [d.code for d in loaded.diagnostics] == ["STANDARD_LIBRARY_UNVERIFIED"]
+
+
+@requires_library
+def test_library_cache_entries_are_written_whole(adapter, tmp_path, monkeypatch):
+    monkeypatch.delenv(ENV_SEED_INDEX, raising=False)  # parse, not read from the image's prebuilt index
+    cfg = load_config(model_dir=str(tmp_path), library_path=str(small_library(tmp_path)))
+    cfg.standard_library.cache_dir = tmp_path / "cache"
+    assert load_standard_library(cfg.standard_library, adapter).info["cacheHits"] == 0
+    written = sorted(p.name for p in (tmp_path / "cache").iterdir())
+    assert len(written) == 2 and all(n.endswith(".pickle") for n in written)  # no temporary file left behind
+    assert load_standard_library(cfg.standard_library, adapter).info["cacheHits"] == 2
+
+
+@requires_library
+def test_failed_library_cache_write_keeps_the_extraction(adapter, tmp_path, monkeypatch):
+    import sysml_ir.stdlib as stdlib
+
+    def no_space(*_args, **_kwargs):
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.delenv(ENV_SEED_INDEX, raising=False)
+    monkeypatch.setattr(stdlib.pickle, "dump", no_space)
+    cfg = load_config(model_dir=str(tmp_path), library_path=str(small_library(tmp_path)))
+    cfg.standard_library.cache_dir = tmp_path / "cache"
+    loaded = load_standard_library(cfg.standard_library, adapter)
+    assert loaded.info["files"] == 2 and loaded.info["parseErrors"] == 0
+    assert any(e.name == "Real" for e in loaded.elements)
+    assert list((tmp_path / "cache").iterdir()) == []  # neither a partial entry nor a temporary file
 
 
 @requires_library

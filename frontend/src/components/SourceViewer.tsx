@@ -15,9 +15,13 @@ export function SourceViewer({ loc, onClose, onCopy }: Props) {
   const hl = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let current = true; // the text of a file asked for earlier never replaces the one shown now
     setText(null);
     setError(null);
-    fetchSource(loc.file).then(setText, (e: unknown) => setError(String(e)));
+    fetchSource(loc.file).then((t) => current && setText(t), (e: unknown) => current && setError(String(e)));
+    return () => {
+      current = false;
+    };
   }, [loc.file]);
   useEffect(() => {
     hl.current?.scrollIntoView({ block: 'center' });

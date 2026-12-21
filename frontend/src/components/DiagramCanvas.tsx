@@ -60,6 +60,7 @@ export const DiagramCanvas = forwardRef<CanvasHandle, Props>(function DiagramCan
   const [layoutTick, setLayoutTick] = useState(0);
   const [hideNotices, setHideNotices] = useState(false);
   const fitPending = useRef(false);
+  const viewMoved = useRef(false); // the person zoomed or panned since the last layout
   const wrapper = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -81,6 +82,7 @@ export const DiagramCanvas = forwardRef<CanvasHandle, Props>(function DiagramCan
         setSkipped(res.skippedEdges.map((e) => `${e.kind} ${e.source} → ${e.target}`));
         setMoved(new Set());
         fitPending.current = true;
+        viewMoved.current = false;
         onLayoutDone?.(res.nodes.length);
       })
       .catch((err: unknown) => {
@@ -107,6 +109,29 @@ export const DiagramCanvas = forwardRef<CanvasHandle, Props>(function DiagramCan
       requestAnimationFrame(() => rf.fitView({ padding: 0.12, duration: 200, maxZoom: 1.2 }));
     }
   }, [nodes, rf]);
+
+  // the area got another size (a panel was opened, closed or resized, or the window changed): keep the whole diagram in
+  // it, unless the person zoomed, panned or focused an element since the last layout
+  useEffect(() => {
+    const el = wrapper.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    let size = '';
+    let timer = 0;
+    const ro = new ResizeObserver(() => {
+      const now = `${el.clientWidth}x${el.clientHeight}`;
+      const first = !size;
+      if (now === size) return;
+      size = now;
+      if (first) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => !viewMoved.current && rf.fitView({ padding: 0.12, maxZoom: 1.2 }), 120);
+    });
+    ro.observe(el);
+    return () => {
+      window.clearTimeout(timer);
+      ro.disconnect();
+    };
+  }, [rf]);
 
   const parentOf = useMemo(() => new Map(nodes.map((n) => [n.id, n.parentId])), [nodes]);
   const isMoved = useCallback(
@@ -164,12 +189,16 @@ export const DiagramCanvas = forwardRef<CanvasHandle, Props>(function DiagramCan
   useImperativeHandle(
     ref,
     () => ({
-      fit: () => rf.fitView({ padding: 0.12, duration: 200, maxZoom: 1.2 }),
+      fit: () => {
+        viewMoved.current = false;
+        rf.fitView({ padding: 0.12, duration: 200, maxZoom: 1.2 });
+      },
       relayout: () => setLayoutTick((t) => t + 1),
       focus: (id: string) => {
         const node = nodes.filter((n) => n.id === id);
         const target = node.length ? node : nodes.filter((n) => n.data.d.elementId === id);
         if (!target.length) return false;
+        viewMoved.current = true;
         rf.fitView({ nodes: target.map((n) => ({ id: n.id })), padding: 0.6, duration: 300, maxZoom: 1.3 });
         return true;
       },
@@ -220,6 +249,9 @@ export const DiagramCanvas = forwardRef<CanvasHandle, Props>(function DiagramCan
             if (owner) onSelect(`rel:${owner}`);
           }}
           onPaneClick={() => onSelect(null)}
+          onMoveStart={(e) => {
+            if (e) viewMoved.current = true;
+          }}
           connectionMode={ConnectionMode.Loose}
           nodesConnectable={false}
           elementsSelectable
