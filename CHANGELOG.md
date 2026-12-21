@@ -33,6 +33,16 @@ All notable changes to this project are documented in this file. The format foll
   another file with or without them. A model could be VALID in one order and INVALID in another: on a 28-file model
   the same files gave 16 or 68 errors. The runner (version 1.1.0) now transforms every input before validating any of
   them, and reports this as a `transform-inputs` phase. Both orders now give the complete result (68 errors).
+- **Standard-library cache entries are written atomically.** An entry is written to a private temporary file and then
+  renamed, so a build that shares the cache never reads a truncated entry; a failed write (disk full, read-only cache)
+  leaves the extraction unchanged and no file behind.
+- **A slow earlier answer no longer replaces a later one** in the frontend: a reload of the model, or the source view
+  of a file, ignores the answer of a request that a newer one replaced (its result and its error).
+
+### Changed
+
+- **The diagram is fitted again when its area changes size** (a panel opened, closed or resized, or the window
+  resized), unless the person has zoomed, panned or focused an element since the last layout. "Fit" resets this.
 
 ## [0.1.1] - 2026-12-02
 

@@ -199,11 +199,18 @@ def load_standard_library(cfg: Optional[LibraryConfig], adapter: SysMLv2ParserAd
             if cache_file is not None:
                 limit = sys.getrecursionlimit()
                 sys.setrecursionlimit(max(limit, 20000))
+                # written to a private temporary file and renamed, so a concurrent build that shares the cache never
+                # reads a truncated entry (it reads the previous complete file or the new one)
+                tmp = cache_file.with_name(f".{cache_file.name}.{os.getpid()}.tmp")
                 try:
-                    with cache_file.open("wb") as fh:
+                    with tmp.open("wb") as fh:
                         pickle.dump(result, fh, protocol=pickle.HIGHEST_PROTOCOL)
+                    os.replace(tmp, cache_file)
+                except OSError:
+                    pass          # the cache is an optimisation: a failed write leaves the extraction as it is
                 finally:
                     sys.setrecursionlimit(limit)
+                    tmp.unlink(missing_ok=True)       # nothing left behind after a failed write
         elements, relationships, roots, errors, notes = result
         for severity, code, message, line, col in notes:
             load.extraction_diagnostics.append(Diagnostic(severity, code, message, ir_path, line, col, stage="library"))
